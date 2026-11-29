@@ -1,6 +1,7 @@
 name: Build mod jar
 on:
   push:
+    branches: [soulcontinent]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,20 +14,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v3
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon --stacktrace
-      - uses: actions/upload-artifact@v4
+          set -o pipefail
+          ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
+      - name: Publish build log
         if: always()
-        with:
-          name: soulcontinent-jar
-          path: build/libs/*.jar
+        run: |
+          mkdir -p /tmp/logrepo && cp build.log /tmp/logrepo/build.log
+          cd /tmp/logrepo
+          git init -q -b soulcontinent-log
+          git config user.email "actions@github.com"; git config user.name "github-actions"
+          git add build.log; git commit -qm "build log ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" soulcontinent-log
       - name: Release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
+          tag_name: soulcontinent-build-${{ github.run_number }}
           name: Soul Continent build ${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           files: build/libs/*.jar
