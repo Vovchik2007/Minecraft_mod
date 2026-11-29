@@ -82,6 +82,9 @@ public final class SoulManager {
         p.connection.send(new ClientboundSetTitleTextPacket(title));
         p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
         p.sendSystemMessage(Component.translatable("msg.soulcontinent.awakened", d.soul.displayName(), d.innate).withStyle(ChatFormatting.LIGHT_PURPLE));
+        // Трактат алхимика в подарок новому мастеру души
+        if (!p.getInventory().contains(new net.minecraft.world.item.ItemStack(com.soulcontinent.registry.ModItems.PILL_BOOK.get())))
+            p.getInventory().add(new net.minecraft.world.item.ItemStack(com.soulcontinent.registry.ModItems.PILL_BOOK.get()));
         if (d.innate >= 10) {
             p.server.getPlayerList().broadcastSystemMessage(Component.translatable("msg.soulcontinent.full_innate", p.getDisplayName()).withStyle(ChatFormatting.GOLD), false);
         } else if (d.innate == 0) {
@@ -132,11 +135,13 @@ public final class SoulManager {
 
         // Медитация: культивация силы души
         if (d.meditating) {
-            if (d.isAbsorbing()) {
+            if (d.isAbsorbing() || !onCushion(p)) {
+                // Медитировать можно только сидя на подушке
+                if (!d.isAbsorbing()) p.displayClientMessage(Component.translatable("msg.soulcontinent.meditate_stop").withStyle(ChatFormatting.AQUA), true);
                 d.meditating = false;
                 dirty = true;
             } else {
-                boolean moving = p.getDeltaMovement().horizontalDistanceSqr() > 0.003;
+                boolean moving = false;
                 if (p.tickCount % 20 == 0) {
                     double env = environmentMultiplier(p);
                     double gain = (1.5 + d.innate * 0.6) * env * (moving ? 0.5 : 1.0) * meditationBonus(p);
@@ -167,11 +172,30 @@ public final class SoulManager {
         if (dirty || p.tickCount % 20 == 0) sync(p);
     }
 
-    /** Курильница рядом (×1.5) и подушка медитации под ногами (×2). */
+    /** Игрок сидит на подушке для медитации. */
+    public static boolean onCushion(net.minecraft.world.entity.player.Player p) {
+        var cushion = com.soulcontinent.registry.ModBlocks.MEDITATION_CUSHION.get();
+        return p.level().getBlockState(p.blockPosition()).is(cushion) || p.level().getBlockState(p.blockPosition().below()).is(cushion);
+    }
+
+    /** Начать медитацию (подушка под ногами обязательна). */
+    public static void startMeditation(ServerPlayer p, SoulData d) {
+        if (!d.awakened) {
+            p.displayClientMessage(Component.translatable("msg.soulcontinent.not_awakened").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        if (!onCushion(p)) {
+            p.displayClientMessage(Component.translatable("msg.soulcontinent.need_cushion").withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        d.meditating = true;
+        p.displayClientMessage(Component.translatable("msg.soulcontinent.meditate_start").withStyle(ChatFormatting.AQUA), true);
+        sync(p);
+    }
+
+    /** Курильница рядом (×1.5) и аура места. */
     private static double meditationBonus(ServerPlayer p) {
         double m = 1.0;
-        if (p.level().getBlockState(p.blockPosition()).is(com.soulcontinent.registry.ModBlocks.MEDITATION_CUSHION.get())
-                || p.level().getBlockState(p.blockPosition().below()).is(com.soulcontinent.registry.ModBlocks.MEDITATION_CUSHION.get())) m *= 2.0;
         net.minecraft.core.BlockPos c = p.blockPosition();
         outer:
         for (int dx = -6; dx <= 6; dx++) for (int dy = -2; dy <= 2; dy++) for (int dz = -6; dz <= 6; dz++) {
@@ -305,6 +329,12 @@ public final class SoulManager {
             String species = ring.getSpecies();
             ring.discard();
             d.addRing(age, species);
+            com.soulcontinent.entity.Mutation ringMu = com.soulcontinent.entity.Mutation.ofSpecies(species);
+            if (ringMu != com.soulcontinent.entity.Mutation.NONE) {
+                p.sendSystemMessage(Component.translatable("msg.soulcontinent.mutant_ring", ringMu.displayName())
+                        .withStyle(s -> s.withColor(ringMu.color).withBold(true)));
+                SoulFX.fx(level, SoulFX.Fx.GLYPH_CIRCLE, p.position(), Vec3.ZERO, ringMu.color, 4, 60, p.getId());
+            }
             d.absorbEntity = -1;
             int bonus = 1 + (age >= 10000 ? 1 : 0) + (age >= 100000 ? 2 : 0);
             d.xp = 0;
@@ -357,9 +387,10 @@ public final class SoulManager {
             case NEXT -> d.selected = d.rings.isEmpty() ? 0 : (d.selected + 1) % d.rings.size();
             case PREV -> d.selected = d.rings.isEmpty() ? 0 : (d.selected - 1 + d.rings.size()) % d.rings.size();
             case MEDITATE -> {
-                d.meditating = !d.meditating;
-                p.displayClientMessage(Component.translatable(d.meditating ? "msg.soulcontinent.meditate_start" : "msg.soulcontinent.meditate_stop")
-                        .withStyle(ChatFormatting.AQUA), true);
+                if (d.meditating) {
+                    d.meditating = false;
+                    p.displayClientMessage(Component.translatable("msg.soulcontinent.meditate_stop").withStyle(ChatFormatting.AQUA), true);
+                } else startMeditation(p, d);
             }
             case CAST -> cast(p, d);
             case BONE_SKILL -> BoneSkills.cast(p, d);
@@ -415,7 +446,18 @@ public final class SoulManager {
             spd = d.level * 0.0012;
             // Каждое кольцо даёт характеристики по своему возрасту (10 лет ×1 … 100 000 лет ×5.6)
             for (int i = 0; i < d.rings.size(); i++) {
-                double pw = RingAge.power(d.rings.get(i));
+                com.soulcontinent.entity.Mutation mu = d.ringMutation(i);
+                double pw = RingAge.power(d.rings.get(i)) * mu.ringMult;
+                switch (mu) {
+                    case GIANT -> { hp += 2.0 * pw; kb += 0.05 * pw; }
+                    case BLOODLUST -> atk += 0.3 * pw;
+                    case CRYSTAL -> { arm += 0.5 * pw; tgh += 0.2 * pw; }
+                    case STORM, SPECTRAL -> spd += 0.006 * pw;
+                    case INFERNO, VOID -> atk += 0.2 * pw;
+                    case FROST -> { tgh += 0.25 * pw; hp += 0.5 * pw; }
+                    case GOLDEN -> { hp += 1.0 * pw; atk += 0.15 * pw; arm += 0.2 * pw; }
+                    default -> {}
+                }
                 hp += 1.6 * pw;
                 atk += 0.35 * pw;
                 arm += 0.45 * pw;

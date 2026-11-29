@@ -99,17 +99,12 @@ public class ClientEvents {
             SoulAvatars.renderTransformed(p, v, event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), event.getPartialTick());
             return;
         }
-        boolean walking = p.walkAnimation.speed(event.getPartialTick()) > 0.08f;
-        if ((v.meditating && !walking) || v.absorbing) {
+        if (v.meditating || v.absorbing) {
             model.rightArmPose = ClientPoses.MEDITATE;
             model.leftArmPose = ClientPoses.MEDITATE;
             event.getPoseStack().pushPose();
             event.getPoseStack().translate(0, -0.62, 0);
             SITTING.add(p.getId());
-        } else if (v.meditating) {
-            // медитация на ходу: руки сложены в печать, ноги идут
-            model.rightArmPose = ClientPoses.MEDITATE;
-            model.leftArmPose = ClientPoses.MEDITATE;
         } else if (v.pose >= 0 && now < v.poseUntil) {
             var pose = ClientPoses.byIndex(v.pose);
             if (pose != null) {

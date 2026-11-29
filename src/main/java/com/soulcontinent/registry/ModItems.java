@@ -87,6 +87,7 @@ public class ModItems {
     public static final RegistryObject<Item> SOUL_LANTERN = block("soul_lantern", ModBlocks.SOUL_LANTERN);
     public static final RegistryObject<Item> REBIRTH_ALTAR = ITEMS.register("rebirth_altar", () -> new BlockItem(ModBlocks.REBIRTH_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SHATTER_ALTAR = ITEMS.register("shatter_altar", () -> new BlockItem(ModBlocks.SHATTER_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> PILL_BOOK = ITEMS.register("pill_book", () -> new com.soulcontinent.item.PillBookItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RETURN_TALISMAN = ITEMS.register("return_talisman", () -> new ReturnTalismanItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
     // Оружие и снаряжение

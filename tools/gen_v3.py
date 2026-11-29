@@ -219,6 +219,17 @@ for (x, y) in [(7, 10), (11, 9), (4, 11), (9, 13), (5.5, 13.5), (12, 12)]:
     sak += [box([x, y, 7.2], [x + 2, y + 2, 8.8], 0), box([x + 0.6, y + 0.6, 7.1], [x + 1.4, y + 1.4, 8.9], 2, shade_=False)]
 proj("soul_sakura", [(255, 180, 210), (255, 225, 240), (255, 250, 200), (220, 120, 160), (90, 50, 40)], 323, sak)
 
+# ================================================================ Трактат алхимика (книга рецептов пилюль)
+bk = palette_tex("pill_book", [(120, 40, 30), (160, 60, 40), (80, 24, 20), (240, 200, 90),
+                               (245, 236, 210), (220, 205, 170), (60, 140, 110), (255, 120, 60)] + [(120, 40, 30)] * 8, 309)
+model3d("pill_book", bk, [
+    box([3, 1, 6.5], [13, 15, 7.3], 0), box([3, 1, 9.7], [13, 15, 10.5], 0), box([2.5, 1, 6.5], [3.3, 15, 10.5], 2),
+    box([3.3, 1.5, 7.3], [12.6, 14.5, 9.7], 4), box([12.6, 1.5, 7.3], [12.8, 14.5, 9.7], 5),
+    box([5, 4, 6.3], [11, 12, 6.5], 3), box([6.5, 6, 6.2], [9.5, 10, 6.35], 6, shade_=False),
+    box([7.3, 7, 6.1], [8.7, 9, 6.25], 7, shade_=False),
+    box([2.6, 3, 6.4], [3.4, 4, 10.6], 3), box([2.6, 12, 6.4], [3.4, 13, 10.6], 3),
+])
+
 # ================================================================ рецепты
 def shaped(name, pattern, key, result, count=1):
     wjson(os.path.join(D, f"recipes/{name}.json"), {"type": "minecraft:crafting_shaped", "pattern": pattern,
@@ -229,6 +240,7 @@ shaped("meditation_cushion", ["WWW", "SGS"], {"W": "#minecraft:wool", "S": "mine
 shaped("soul_lantern", ["NNN", "PCP", "NNN"], {"N": "minecraft:iron_nugget", "P": M + "spirit_planks", "C": M + "soul_crystal"}, M + "soul_lantern")
 shaped("rebirth_altar", ["GLG", "SCS", "SSS"], {"G": "minecraft:gold_ingot", "L": M + "ice_lotus", "S": M + "soul_stone", "C": M + "beast_core_black"}, M + "rebirth_altar")
 shaped("shatter_altar", ["ORO", "SCS", "SSS"], {"O": "minecraft:obsidian", "R": M + "beast_core_red", "S": M + "soul_stone", "C": "minecraft:diamond"}, M + "shatter_altar")
+shaped("pill_book", [" O ", "LBL", " C "], {"O": M + "moon_orchid", "L": "minecraft:leather", "B": "minecraft:book", "C": M + "soul_crystal"}, M + "pill_book")
 shaped("return_talisman", [" G ", "EJE", " P "], {"G": "minecraft:gold_nugget", "E": "minecraft:ender_pearl", "J": M + "soul_crystal", "P": "minecraft:paper"}, M + "return_talisman", 2)
 
 # лут храмов: пилюли теперь варят, в сундуках — ингредиенты и редкие пилюли

@@ -101,6 +101,10 @@ public class SoulData {
         return index >= 0 && index < rings.size() ? rings.get(index) : 0;
     }
 
+    public com.soulcontinent.entity.Mutation ringMutation(int index) {
+        return com.soulcontinent.entity.Mutation.ofSpecies(ringSpeciesAt(index));
+    }
+
     public String ringSpeciesAt(int index) {
         return index >= 0 && index < ringSpecies.size() ? ringSpecies.get(index) : "moon_wolf";
     }

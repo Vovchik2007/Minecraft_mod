@@ -34,6 +34,7 @@ public final class ClientFx {
     /** Текущая сила тряски камеры. */
     private static float shake;
     private static long shakeUntil;
+    private static long shakeStart;
 
     public static void add(FxPacket p) {
         Minecraft mc = Minecraft.getInstance();
@@ -44,8 +45,13 @@ public final class ClientFx {
                 if (mc.player != null && mc.player.position().distanceTo(new Vec3(p.x, p.y, p.z)) < 24 + p.scale * 10) {
                     double dist = mc.player.position().distanceTo(new Vec3(p.x, p.y, p.z));
                     float k = (float) Math.max(0.2, 1 - dist / (24 + p.scale * 10));
-                    shake = Math.max(shake, p.scale * k);
-                    shakeUntil = Math.max(shakeUntil, now + p.duration);
+                    // Тряска считается по реальному времени, а не по времени мира:
+                    // иначе после смены мира (меньшее время) она не прекращалась
+                    long nowMs = System.currentTimeMillis();
+                    if (shakeUntil < nowMs) shake = 0;
+                    shake = Math.min(1.5f, Math.max(shake, p.scale * k));
+                    shakeUntil = Math.max(shakeUntil, nowMs + Math.min(p.duration, 40) * 50L);
+                    shakeStart = nowMs;
                 }
                 return;
             }
@@ -65,21 +71,22 @@ public final class ClientFx {
     public static void clear() {
         ACTIVE.clear();
         shake = 0;
+        shakeUntil = 0;
     }
 
     /** Смещение камеры: (pitch, yaw, roll). */
     public static float[] cameraShake(float partial) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || shake <= 0) return null;
-        long now = mc.level.getGameTime();
-        if (now > shakeUntil) {
+        if (shake <= 0) return null;
+        long nowMs = System.currentTimeMillis();
+        if (nowMs >= shakeUntil) {
             shake = 0;
             return null;
         }
-        float t = now + partial;
-        float left = Mth.clamp((shakeUntil - t) / 10f, 0, 1);
+        float t = (nowMs - shakeStart) / 50f;
+        // плавное затухание к концу тряски
+        float left = Mth.clamp((shakeUntil - nowMs) / 500f, 0, 1);
         float s = shake * left;
-        return new float[]{(float) Math.sin(t * 2.7) * 1.6f * s, (float) Math.cos(t * 3.3) * 1.2f * s, (float) Math.sin(t * 4.1) * 1.4f * s};
+        return new float[]{(float) Math.sin(t * 2.7) * 1.6f * s, (float) Math.cos(t * 3.3) * 1.2f * s, (float) Math.sin(t * 4.1) * 0.8f * s};
     }
 
     public static void render(PoseStack pose, MultiBufferSource buf, Vec3 cam, float partial) {

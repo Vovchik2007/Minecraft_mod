@@ -51,6 +51,10 @@ public class SpiritBeastEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> AGE = SynchedEntityData.defineId(SpiritBeastEntity.class, EntityDataSerializers.INT);
     /** Анимация способности: >0 пока идёт (рык, рывок, плевок…). */
     private static final EntityDataAccessor<Integer> ABILITY = SynchedEntityData.defineId(SpiritBeastEntity.class, EntityDataSerializers.INT);
+    /** Мутация (эволюция) зверя: индекс в {@link Mutation}. */
+    private static final EntityDataAccessor<Integer> MUTATION = SynchedEntityData.defineId(SpiritBeastEntity.class, EntityDataSerializers.INT);
+    /** Шанс мутации при рождении. */
+    public static final float MUTATION_CHANCE = 0.10f;
 
     private static final UUID AGE_HP = UUID.fromString("7a1e0d1c-1111-4c2a-9f00-00000000a001");
     private static final UUID AGE_DMG = UUID.fromString("7a1e0d1c-1111-4c2a-9f00-00000000a002");
@@ -96,6 +100,7 @@ public class SpiritBeastEntity extends PathfinderMob {
         super.defineSynchedData();
         this.entityData.define(AGE, 10);
         this.entityData.define(ABILITY, 0);
+        this.entityData.define(MUTATION, 0);
     }
 
     /** Флаг вида по типу сущности — нужен до того, как поле species присвоено. */
@@ -166,18 +171,34 @@ public class SpiritBeastEntity extends PathfinderMob {
         }
     }
 
+    public Mutation getMutation() {
+        int i = this.entityData.get(MUTATION);
+        return i >= 0 && i < Mutation.values().length ? Mutation.values()[i] : Mutation.NONE;
+    }
+
+    public void setMutation(Mutation m) {
+        this.entityData.set(MUTATION, m.ordinal());
+        applyAgeAttributes(getBeastAge());
+        refreshDimensions();
+        if (m != Mutation.NONE) this.xpReward = this.xpReward * 2;
+        if (m != Mutation.NONE && !level().isClientSide && bossBar == null && getBeastAge() >= 1000) {
+            bossBar = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
+        }
+    }
+
     private void applyAgeAttributes(int age) {
+        Mutation mu = getMutation();
         double f = age / 10.0;
-        double hp = species.baseHealth * Math.pow(f, 0.42);
-        double dmg = species.baseDamage * Math.pow(f, 0.26);
-        double arm = Math.min(24, Math.log10(age) * 3.0);
+        double hp = species.baseHealth * Math.pow(f, 0.42) * mu.hp;
+        double dmg = species.baseDamage * Math.pow(f, 0.26) * mu.dmg;
+        double arm = Math.min(30, Math.log10(age) * 3.0 + mu.armor);
         setMod(Attributes.MAX_HEALTH, AGE_HP, hp - 24);
         setMod(Attributes.ATTACK_DAMAGE, AGE_DMG, dmg - 4);
         setMod(Attributes.ARMOR, AGE_ARM, arm);
         var spd = getAttribute(Attributes.MOVEMENT_SPEED);
         if (spd != null) {
             spd.removeModifier(AGE_SPD);
-            spd.addPermanentModifier(new AttributeModifier(AGE_SPD, "age_speed", species.speed - 0.3 + Math.min(0.08, Math.log10(age) * 0.012), AttributeModifier.Operation.ADDITION));
+            spd.addPermanentModifier(new AttributeModifier(AGE_SPD, "age_speed", species.speed - 0.3 + Math.min(0.08, Math.log10(age) * 0.012) + mu.speed, AttributeModifier.Operation.ADDITION));
         }
         setHealth(getMaxHealth());
     }
@@ -195,13 +216,13 @@ public class SpiritBeastEntity extends PathfinderMob {
         double l = Math.log10(Math.max(10, getBeastAge()));
         float s = (float) (0.7 + 0.27 * (l - 1));
         if (getBeastAge() >= 100000) s *= 1.2f;
-        return s;
+        return s * getMutation().scale;
     }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (AGE.equals(key)) refreshDimensions();
+        if (AGE.equals(key) || MUTATION.equals(key)) refreshDimensions();
     }
 
     public int getAbilityTicks() {
@@ -215,7 +236,9 @@ public class SpiritBeastEntity extends PathfinderMob {
     @Override
     public Component getName() {
         if (hasCustomName()) return super.getName();
-        MutableComponent c = getType().getDescription().copy();
+        MutableComponent c = Component.empty();
+        if (getMutation() != Mutation.NONE) c.append(Component.literal("✦ "));
+        c.append(getType().getDescription().copy());
         c.append(Component.literal(" · "));
         c.append(Component.translatable("beast.soulcontinent.years", RingAge.format(getBeastAge())));
         int color = RingAge.glowColor(getBeastAge());
@@ -239,6 +262,8 @@ public class SpiritBeastEntity extends PathfinderMob {
             int age = ContinentMap.rollBeastAge(level.getLevel(), blockPosition().getX(), blockPosition().getZ(), random);
             setBeastAge(Math.max(age, species.minAge + random.nextInt(Math.max(1, species.minAge / 2 + 1))));
         }
+        if (tag != null && tag.contains("Mutation")) setMutation(Mutation.byId(tag.getString("Mutation")));
+        else if (random.nextFloat() < MUTATION_CHANCE) setMutation(Mutation.roll(random));
         return r;
     }
 
@@ -270,8 +295,10 @@ public class SpiritBeastEntity extends PathfinderMob {
                 level().addParticle(SoulParticleOptions.flare(ringColor(), 0.25f + tier * 0.08f, 24),
                         getRandomX(0.8), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.8), 0, 0.02, 0);
             }
+            mutationParticles();
             return;
         }
+        mutationTick();
         int ab = getAbilityTicks();
         if (ab > 0) this.entityData.set(ABILITY, ab - 1);
         if (abilityCooldown > 0) abilityCooldown--;
@@ -303,6 +330,90 @@ public class SpiritBeastEntity extends PathfinderMob {
                 abilityCooldown = Math.max(40, 160 - RingAge.tier(age) * 25) + random.nextInt(40);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ мутации
+
+    private void mutationParticles() {
+        Mutation m = getMutation();
+        if (m == Mutation.NONE) return;
+        double x = getRandomX(0.9), y = getY() + random.nextDouble() * getBbHeight(), z = getRandomZ(0.9);
+        level().addParticle(SoulParticleOptions.flare(m.color, 0.35f, 30), x, y, z, 0, 0.03, 0);
+        var pt = switch (m) {
+            case INFERNO -> net.minecraft.core.particles.ParticleTypes.FLAME;
+            case FROST -> net.minecraft.core.particles.ParticleTypes.SNOWFLAKE;
+            case STORM -> net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK;
+            case VOID -> net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL;
+            case BLOODLUST -> net.minecraft.core.particles.ParticleTypes.DAMAGE_INDICATOR;
+            case CRYSTAL -> net.minecraft.core.particles.ParticleTypes.END_ROD;
+            case SPECTRAL -> net.minecraft.core.particles.ParticleTypes.SOUL;
+            case GOLDEN -> net.minecraft.core.particles.ParticleTypes.WAX_ON;
+            case GIANT -> net.minecraft.core.particles.ParticleTypes.CRIT;
+            default -> null;
+        };
+        if (pt != null && random.nextInt(2) == 0) level().addParticle(pt, getRandomX(0.7), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.7), 0, 0.02, 0);
+    }
+
+    private void mutationTick() {
+        Mutation m = getMutation();
+        if (m == Mutation.NONE) return;
+        if (bossBar != null && tickCount % 10 == 0) bossBar.setProgress(getHealth() / getMaxHealth());
+        ServerLevel sl = (ServerLevel) level();
+        LivingEntity target = getTarget();
+        float dmg = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+        switch (m) {
+            case STORM -> {
+                if (target != null && tickCount % 70 == 0 && distanceTo(target) < 18) {
+                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(sl);
+                    if (bolt != null) { bolt.moveTo(target.position()); bolt.setVisualOnly(true); sl.addFreshEntity(bolt); }
+                    target.hurt(damageSources().lightningBolt(), dmg * 0.6f);
+                }
+            }
+            case INFERNO -> {
+                if (tickCount % 30 == 0) for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(2.5), e -> e != this && !(e instanceof SpiritBeastEntity))) {
+                    e.setSecondsOnFire(4);
+                }
+                clearFire();
+            }
+            case FROST -> {
+                if (tickCount % 20 == 0) for (Player pl : sl.getEntitiesOfClass(Player.class, getBoundingBox().inflate(5))) {
+                    pl.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+                    pl.setTicksFrozen(Math.min(pl.getTicksFrozen() + 30, 200));
+                }
+            }
+            case VOID -> {
+                if (target != null && tickCount % 120 == 0 && distanceTo(target) > 3 && distanceTo(target) < 20) {
+                    Vec3 behind = target.position().subtract(target.getLookAngle().multiply(1, 0, 1).normalize().scale(2));
+                    SoulFX.burst(sl, position().add(0, 1, 0), 30, 0.4, m.color, 0.5f);
+                    teleportTo(behind.x, target.getY(), behind.z);
+                    SoulFX.burst(sl, position().add(0, 1, 0), 30, 0.4, m.color, 0.5f);
+                    level().playSound(null, getX(), getY(), getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1f, 0.6f);
+                }
+            }
+            case GOLDEN -> {
+                if (tickCount % 40 == 0) heal(getMaxHealth() * 0.02f);
+            }
+            default -> {}
+        }
+    }
+
+    @Override
+    public boolean fireImmune() {
+        return getMutation() == Mutation.INFERNO || super.fireImmune();
+    }
+
+    @Override
+    public boolean hurt(DamageSource src, float amount) {
+        Mutation m = getMutation();
+        if (!level().isClientSide && m == Mutation.SPECTRAL && random.nextFloat() < 0.25f && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            ((ServerLevel) level()).sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, getX(), getY() + 1, getZ(), 12, 0.4, 0.5, 0.4, 0.02);
+            return false;
+        }
+        boolean r = super.hurt(src, amount);
+        if (r && m == Mutation.CRYSTAL && src.getEntity() instanceof LivingEntity att && att != this) {
+            att.hurt(damageSources().thorns(this), amount * 0.25f);
+        }
+        return r;
     }
 
     private boolean useAbility(LivingEntity target, double dist, int age) {
@@ -464,6 +575,22 @@ public class SpiritBeastEntity extends PathfinderMob {
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean r = super.doHurtTarget(target);
+        if (r && level() instanceof ServerLevel msl && target instanceof LivingEntity lt) {
+            float dmg = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
+            switch (getMutation()) {
+                case BLOODLUST -> heal(dmg * 0.3f);
+                case VOID -> lt.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
+                case FROST -> { lt.setTicksFrozen(Math.max(lt.getTicksFrozen(), 160)); lt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2)); }
+                case INFERNO -> lt.setSecondsOnFire(6);
+                case GIANT -> {
+                    if (random.nextInt(3) == 0) {
+                        ShockwaveEntity.spawn(msl, this, position(), 4.5f, dmg * 0.5f, getMutation().color, 14, ShockwaveEntity.WAVE);
+                        SoulFX.fx(msl, SoulFX.Fx.SHAKE, position(), Vec3.ZERO, 0, 0.5f, 10, -1);
+                    }
+                }
+                default -> {}
+            }
+        }
         if (r && level() instanceof ServerLevel sl && RingAge.tier(getBeastAge()) >= 2) {
             SoulFX.burst(sl, target.position().add(0, target.getBbHeight() * 0.6, 0), 8, 0.2, ringColor(), 0.4f);
         }
@@ -479,7 +606,8 @@ public class SpiritBeastEntity extends PathfinderMob {
         int age = getBeastAge();
         SoulRingEntity ring = new SoulRingEntity(com.soulcontinent.registry.ModEntities.SOUL_RING.get(), sl);
         ring.setRingAge(age);
-        ring.setSpecies(species.id);
+        Mutation mu = getMutation();
+        ring.setSpecies(mu == Mutation.NONE ? species.id : species.id + "#" + mu.id());
         ring.moveTo(getX(), getY() + getBbHeight() * 0.6 + 0.6, getZ());
         sl.addFreshEntity(ring);
         SoulFX.column(sl, position(), 4, 40, RingAge.glowColor(age));
@@ -505,6 +633,11 @@ public class SpiritBeastEntity extends PathfinderMob {
         if (random.nextFloat() < 0.5f + tier * 0.1f) spawnAtLocation(new ItemStack(ModItems.BEAST_HIDE.get(), 1 + random.nextInt(1 + tier)));
         if (tier >= 2) spawnAtLocation(new ItemStack(ModItems.BEAST_BLOOD.get(), 1 + random.nextInt(tier)));
         if (tier >= 1 && random.nextFloat() < 0.3f + tier * 0.15f) spawnAtLocation(new ItemStack(ModItems.SOUL_CRYSTAL.get(), 1 + random.nextInt(tier + 1)));
+        if (getMutation() != Mutation.NONE) {
+            spawnAtLocation(new ItemStack(ModItems.SOUL_CRYSTAL.get(), 2 + random.nextInt(3)));
+            spawnAtLocation(new ItemStack(ModItems.BEAST_CORES.get(Math.min(4, tier + 1)).get()));
+            if (getMutation() == Mutation.GOLDEN) spawnAtLocation(new ItemStack(ModItems.GOLD_SOUL_COIN.get(), 8 + random.nextInt(12)));
+        }
         // Ядро зверя духа цвета его кольца и монеты душ
         if (random.nextFloat() < 0.18f + tier * 0.08f) spawnAtLocation(new ItemStack(ModItems.BEAST_CORES.get(tier).get()));
         int coins = 1 + random.nextInt(2 + tier * 2);
@@ -531,6 +664,7 @@ public class SpiritBeastEntity extends PathfinderMob {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("BeastAge", getBeastAge());
+        tag.putString("Mutation", getMutation().id());
     }
 
     @Override
@@ -540,13 +674,15 @@ public class SpiritBeastEntity extends PathfinderMob {
             int age = tag.getInt("BeastAge");
             float hp = getHealth();
             setBeastAge(age);
+            if (tag.contains("Mutation")) this.entityData.set(MUTATION, Mutation.byId(tag.getString("Mutation")).ordinal());
+            applyAgeAttributes(age);
             if (tag.contains("Health")) setHealth(Math.min(hp, getMaxHealth()));
         }
     }
 
     @Override
     public boolean removeWhenFarAway(double dist) {
-        return getBeastAge() < 10000 && !hasCustomName();
+        return getBeastAge() < 10000 && !hasCustomName() && getMutation() == Mutation.NONE;
     }
 
     // ------------------------------------------------------------------ звуки

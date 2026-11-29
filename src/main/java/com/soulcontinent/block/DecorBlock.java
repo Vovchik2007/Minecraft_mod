@@ -45,6 +45,21 @@ public class DecorBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
+    public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.player.Player player,
+                                                    net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        if (kind != Kind.CUSHION || !player.getItemInHand(hand).isEmpty()) return net.minecraft.world.InteractionResult.PASS;
+        if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            // Садимся в центр подушки и начинаем медитацию
+            sp.teleportTo(pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5);
+            sp.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            var d = com.soulcontinent.soul.SoulCapability.get(sp);
+            if (!d.meditating) com.soulcontinent.soul.SoulManager.startMeditation(sp, d);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource rnd) {
         double x = pos.getX() + 0.5, y = pos.getY(), z = pos.getZ() + 0.5;
         switch (kind) {

@@ -50,6 +50,13 @@ public class SoulRingRenderer extends EntityRenderer<SoulRingEntity> {
             RingDraw.annulus(pose, buf.getBuffer(net.minecraft.client.renderer.RenderType.eyes(RingDraw.RING_GLOW)),
                     radius * 1.25f, width * 0.8f, 0xFFB040, alpha * (0.5f + 0.3f * Mth.sin(t * 0.2f)), -t * 0.03f, 0f);
         }
+        com.soulcontinent.entity.Mutation mu = com.soulcontinent.entity.Mutation.ofSpecies(e.getSpecies());
+        if (mu != com.soulcontinent.entity.Mutation.NONE) {
+            // Кольцо мутанта: второй пояс иероглифов цвета мутации и пульсирующий ореол
+            RingDraw.glyphBand(pose, buf.getBuffer(net.minecraft.client.renderer.RenderType.eyes(RingDraw.GLYPHS)), radius * 1.12f, 0.22f, mu.color, alpha, -t * 0.02f);
+            RingDraw.annulus(pose, buf.getBuffer(net.minecraft.client.renderer.RenderType.eyes(RingDraw.RING_GLOW)),
+                    radius * 1.4f, width * 0.6f, mu.color, alpha * (0.5f + 0.4f * Mth.sin(t * 0.25f)), t * 0.05f, 0f);
+        }
         pose.popPose();
         super.render(e, yaw, partial, pose, buf, light);
     }

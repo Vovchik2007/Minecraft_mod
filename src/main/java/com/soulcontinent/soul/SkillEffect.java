@@ -565,7 +565,23 @@ public enum SkillEffect {
             case LIFE -> { e.hurt(src.playerAttack(p), amount * 0.9f); p.heal(amount * 0.2f); }
             case MOON -> { e.hurt(src.playerAttack(p), p.level().isNight() ? amount * 1.4f : amount); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0)); }
         }
+        // Особая сила кольца мутанта
+        com.soulcontinent.entity.Mutation mu = SoulCapability.get(p).ringMutation(ring);
+        switch (mu) {
+            case GIANT -> e.setDeltaMovement(e.getDeltaMovement().add(0, 0.5, 0));
+            case BLOODLUST -> p.heal(amount * 0.15f);
+            case CRYSTAL -> p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 0));
+            case STORM -> { if (p.getRandom().nextInt(3) == 0) e.hurt(src.lightningBolt(), amount * 0.4f); }
+            case INFERNO -> e.setSecondsOnFire(6);
+            case FROST -> { e.setTicksFrozen(Math.max(e.getTicksFrozen(), 200)); e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3)); }
+            case SPECTRAL -> e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+            case VOID -> e.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1));
+            case GOLDEN -> e.hurt(src.magic(), amount * 0.25f);
+            default -> {}
+        }
         if (p.level() instanceof ServerLevel sl) {
+            if (mu != com.soulcontinent.entity.Mutation.NONE)
+                sl.sendParticles(com.soulcontinent.particle.SoulParticleOptions.flare(mu.color, 0.5f, 20), e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ(), 6, 0.3, 0.3, 0.3, 0.05);
             sl.sendParticles(aspect.particle(), e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ(), 8, 0.3, 0.3, 0.3, 0.03);
         }
     }

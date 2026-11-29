@@ -29,6 +29,7 @@ public class ModCreativeTabs {
                 out.accept(ModItems.SPIRIT_GRASS.get());
                 for (var h : new net.minecraftforge.registries.RegistryObject[]{ModItems.MOON_ORCHID, ModItems.BLOOD_GINSENG, ModItems.ICE_LOTUS, ModItems.FLAME_LILY,
                         ModItems.SKY_PEONY, ModItems.GHOST_MUSHROOM, ModItems.SNOW_CHRYSANTHEMUM, ModItems.SUN_GRASS}) out.accept((net.minecraft.world.item.Item) h.get());
+                out.accept(ModItems.PILL_BOOK.get());
                 out.accept(ModItems.ALCHEMY_CAULDRON.get());
                 out.accept(ModItems.INCENSE_BURNER.get());
                 out.accept(ModItems.MEDITATION_CUSHION.get());

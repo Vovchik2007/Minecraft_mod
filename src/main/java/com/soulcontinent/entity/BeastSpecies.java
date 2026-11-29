@@ -85,6 +85,7 @@ public enum BeastSpecies {
     }
 
     public static BeastSpecies byId(String id) {
+        if (id != null && id.indexOf('#') >= 0) id = id.substring(0, id.indexOf('#'));
         for (BeastSpecies s : values()) if (s.id.equals(id)) return s;
         return MOON_WOLF;
     }

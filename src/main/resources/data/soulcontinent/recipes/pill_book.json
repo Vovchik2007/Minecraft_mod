@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " O ",
+  "LBL",
+  " C "
+ ],
+ "key": {
+  "O": {
+   "item": "soulcontinent:moon_orchid"
+  },
+  "L": {
+   "item": "minecraft:leather"
+  },
+  "B": {
+   "item": "minecraft:book"
+  },
+  "C": {
+   "item": "soulcontinent:soul_crystal"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:pill_book",
+  "count": 1
+ }
+}
