@@ -133,12 +133,6 @@ public class AlchemyCauldronBlockEntity extends BlockEntity {
     }
 
     /** Рецепты (порядок ингредиентов не важен). */
-    /** Цвет зелья во время варки (для рендера). */
-    public int brewColor() {
-        PillItem.Kind k = recipe();
-        return k == null ? 0x6A5A40 : k.color;
-    }
-
     public PillItem.Kind recipe() {
         if (count(ModItems.FLAME_LILY.get()) > 0 && count(ModItems.SKY_PEONY.get()) > 0 && maxCore() >= 3) return PillItem.Kind.BREAKTHROUGH;
         if (count(ModItems.ICE_LOTUS.get()) > 0 && maxCore() >= 2) return PillItem.Kind.MERIDIAN;
