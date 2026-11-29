@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "WWW",
+  "SGS"
+ ],
+ "key": {
+  "W": {
+   "tag": "minecraft:wool"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "G": {
+   "item": "minecraft:gold_nugget"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:meditation_cushion",
+  "count": 1
+ }
+}

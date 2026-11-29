@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "ORO",
+  "SCS",
+  "SSS"
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "R": {
+   "item": "soulcontinent:beast_core_red"
+  },
+  "S": {
+   "item": "soulcontinent:soul_stone"
+  },
+  "C": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:shatter_altar",
+  "count": 1
+ }
+}

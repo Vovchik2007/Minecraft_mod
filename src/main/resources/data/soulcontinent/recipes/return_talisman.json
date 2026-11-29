@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " G ",
+  "EJE",
+  " P "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_nugget"
+  },
+  "E": {
+   "item": "minecraft:ender_pearl"
+  },
+  "J": {
+   "item": "soulcontinent:soul_crystal"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:return_talisman",
+  "count": 2
+ }
+}

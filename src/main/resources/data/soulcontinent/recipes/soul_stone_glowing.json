@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "CSC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "soulcontinent:soul_crystal"
+    },
+    "S": {
+      "item": "soulcontinent:soul_stone"
+    }
+  },
+  "result": {
+    "item": "soulcontinent:soul_stone_glowing",
+    "count": 1
+  }
+}

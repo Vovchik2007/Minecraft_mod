@@ -1,0 +1,142 @@
+package com.soulcontinent.registry;
+
+import com.soulcontinent.SoulContinent;
+import com.soulcontinent.entity.BeastSpecies;
+import com.soulcontinent.item.*;
+import com.soulcontinent.soul.SoulBoneType;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.*;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+public class ModItems {
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, SoulContinent.MODID);
+
+    // Блоки
+    public static final RegistryObject<Item> AWAKENING_ALTAR = ITEMS.register("awakening_altar",
+            () -> new BlockItem(ModBlocks.AWAKENING_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> SOUL_STONE = block("soul_stone", ModBlocks.SOUL_STONE);
+    public static final RegistryObject<Item> SOUL_STONE_GLOWING = block("soul_stone_glowing", ModBlocks.SOUL_STONE_GLOWING);
+    public static final RegistryObject<Item> SPIRIT_LOG = block("spirit_log", ModBlocks.SPIRIT_LOG);
+    public static final RegistryObject<Item> SPIRIT_PLANKS = block("spirit_planks", ModBlocks.SPIRIT_PLANKS);
+    public static final RegistryObject<Item> SPIRIT_LEAVES_AZURE = block("spirit_leaves_azure", ModBlocks.SPIRIT_LEAVES_AZURE);
+    public static final RegistryObject<Item> SPIRIT_LEAVES_VIOLET = block("spirit_leaves_violet", ModBlocks.SPIRIT_LEAVES_VIOLET);
+    public static final RegistryObject<Item> SPIRIT_LEAVES_GOLD = block("spirit_leaves_gold", ModBlocks.SPIRIT_LEAVES_GOLD);
+    public static final RegistryObject<Item> SPIRIT_LEAVES_CRIMSON = block("spirit_leaves_crimson", ModBlocks.SPIRIT_LEAVES_CRIMSON);
+    public static final RegistryObject<Item> SPIRIT_GRASS = block("spirit_grass", ModBlocks.SPIRIT_GRASS);
+
+    // Духовные травы: блок-растение + съедобный предмет
+    public static final RegistryObject<Item> MOON_ORCHID = herb("moon_orchid", ModBlocks.MOON_ORCHID, SpiritHerbItem.Kind.MOON_ORCHID);
+    public static final RegistryObject<Item> BLOOD_GINSENG = herb("blood_ginseng", ModBlocks.BLOOD_GINSENG, SpiritHerbItem.Kind.BLOOD_GINSENG);
+    public static final RegistryObject<Item> ICE_LOTUS = herb("ice_lotus", ModBlocks.ICE_LOTUS, SpiritHerbItem.Kind.ICE_LOTUS);
+    public static final RegistryObject<Item> FLAME_LILY = herb("flame_lily", ModBlocks.FLAME_LILY, SpiritHerbItem.Kind.FLAME_LILY);
+    public static final RegistryObject<Item> SKY_PEONY = herb("sky_peony", ModBlocks.SKY_PEONY, SpiritHerbItem.Kind.SKY_PEONY);
+    public static final RegistryObject<Item> GHOST_MUSHROOM = herb("ghost_mushroom", ModBlocks.GHOST_MUSHROOM, SpiritHerbItem.Kind.GHOST_MUSHROOM);
+    public static final RegistryObject<Item> SNOW_CHRYSANTHEMUM = herb("snow_chrysanthemum", ModBlocks.SNOW_CHRYSANTHEMUM, SpiritHerbItem.Kind.SNOW_CHRYSANTHEMUM);
+    public static final RegistryObject<Item> SUN_GRASS = herb("sun_grass", ModBlocks.SUN_GRASS, SpiritHerbItem.Kind.SUN_GRASS);
+
+    // Инструменты мастера души
+    public static final RegistryObject<Item> SOUL_ORB = ITEMS.register("soul_orb",
+            () -> new SoulOrbItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> SOUL_SCROLL = ITEMS.register("soul_scroll",
+            () -> new SoulScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
+    // Трофеи зверей духа
+    public static final RegistryObject<Item> BEAST_HIDE = ITEMS.register("beast_hide", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BEAST_BLOOD = ITEMS.register("beast_blood", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> BEAST_MEAT = ITEMS.register("beast_meat",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationMod(0.4f).meat().build())));
+    public static final RegistryObject<Item> COOKED_BEAST_MEAT = ITEMS.register("cooked_beast_meat",
+            () -> new SoulFoodItem(new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationMod(0.9f).meat().build()), 15));
+    public static final RegistryObject<Item> SOUL_CRYSTAL = ITEMS.register("soul_crystal", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
+    /** Ядра зверей духа по цвету кольца: белое, жёлтое, фиолетовое, чёрное, красное. */
+    public static final List<RegistryObject<Item>> BEAST_CORES = new ArrayList<>();
+    static {
+        String[] names = {"white", "yellow", "purple", "black", "red"};
+        Rarity[] r = {Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE, Rarity.EPIC, Rarity.EPIC};
+        for (int i = 0; i < 5; i++) {
+            final int t = i;
+            BEAST_CORES.add(ITEMS.register("beast_core_" + names[i], () -> new BeastCoreItem(t, new Item.Properties().rarity(r[t]))));
+        }
+    }
+
+    // Монеты душ — валюта континента
+    public static final RegistryObject<Item> COPPER_SOUL_COIN = ITEMS.register("copper_soul_coin", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SILVER_SOUL_COIN = ITEMS.register("silver_soul_coin", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> GOLD_SOUL_COIN = ITEMS.register("gold_soul_coin", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
+    // Пилюли
+    public static final RegistryObject<Item> SOUL_POWER_PILL = ITEMS.register("soul_power_pill", () -> new PillItem(PillItem.Kind.SOUL_POWER));
+    public static final RegistryObject<Item> MERIDIAN_PILL = ITEMS.register("meridian_pill", () -> new PillItem(PillItem.Kind.MERIDIAN));
+    public static final RegistryObject<Item> RECOVERY_PILL = ITEMS.register("recovery_pill", () -> new PillItem(PillItem.Kind.RECOVERY));
+    public static final RegistryObject<Item> TEMPERING_PILL = ITEMS.register("tempering_pill", () -> new PillItem(PillItem.Kind.BODY_TEMPERING));
+    public static final RegistryObject<Item> BREAKTHROUGH_PILL = ITEMS.register("breakthrough_pill", () -> new PillItem(PillItem.Kind.BREAKTHROUGH));
+
+    // Алхимия, ритуалы, быт мастера души (объёмные блоки)
+    public static final RegistryObject<Item> ALCHEMY_CAULDRON = block("alchemy_cauldron", ModBlocks.ALCHEMY_CAULDRON);
+    public static final RegistryObject<Item> INCENSE_BURNER = block("incense_burner", ModBlocks.INCENSE_BURNER);
+    public static final RegistryObject<Item> MEDITATION_CUSHION = block("meditation_cushion", ModBlocks.MEDITATION_CUSHION);
+    public static final RegistryObject<Item> SOUL_LANTERN = block("soul_lantern", ModBlocks.SOUL_LANTERN);
+    public static final RegistryObject<Item> REBIRTH_ALTAR = ITEMS.register("rebirth_altar", () -> new BlockItem(ModBlocks.REBIRTH_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> SHATTER_ALTAR = ITEMS.register("shatter_altar", () -> new BlockItem(ModBlocks.SHATTER_ALTAR.get(), new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> RETURN_TALISMAN = ITEMS.register("return_talisman", () -> new ReturnTalismanItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+
+    // Оружие и снаряжение
+    public static final RegistryObject<Item> SPIRIT_BLADE = ITEMS.register("spirit_blade",
+            () -> new SwordItem(ModTiers.SPIRIT_STEEL, 5, -2.2f, new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> THROWING_NEEDLES = ITEMS.register("throwing_needles",
+            () -> new NeedleItem(new Item.Properties().stacksTo(32)));
+    public static final RegistryObject<Item> HIDE_HELMET = armor("beast_hide_helmet", ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> HIDE_CHESTPLATE = armor("beast_hide_chestplate", ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> HIDE_LEGGINGS = armor("beast_hide_leggings", ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> HIDE_BOOTS = armor("beast_hide_boots", ArmorItem.Type.BOOTS);
+
+    // Проекции орудийных боевых душ (для рендера в руке и истинного тела)
+    public static final RegistryObject<Item> SOUL_HAMMER = ITEMS.register("soul_hammer", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_BLADE = ITEMS.register("soul_blade", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_MIRROR = ITEMS.register("soul_mirror", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_LILY = ITEMS.register("soul_lily", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_VINE = ITEMS.register("soul_vine", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> SOUL_HOE = ITEMS.register("soul_hoe", () -> new Item(new Item.Properties().stacksTo(1)));
+    static {
+        for (String t : new String[]{"soul_spear", "soul_bow", "soul_bell", "soul_fan", "soul_chain", "soul_staff", "soul_brush", "soul_shield",
+                "soul_rose", "soul_lotus", "soul_bamboo", "soul_sunflower", "soul_sakura"}) {
+            ITEMS.register(t, () -> new Item(new Item.Properties().stacksTo(1)));
+        }
+    }
+
+    public static final Map<SoulBoneType, RegistryObject<Item>> SOUL_BONES = new EnumMap<>(SoulBoneType.class);
+    static {
+        for (SoulBoneType t : SoulBoneType.values()) {
+            SOUL_BONES.put(t, ITEMS.register("soul_bone_" + t.id, () -> new SoulBoneItem(t)));
+        }
+    }
+
+    public static final Map<BeastSpecies, RegistryObject<Item>> EGGS = new EnumMap<>(BeastSpecies.class);
+    static {
+        for (BeastSpecies sp : BeastSpecies.values()) {
+            int dark = ((sp.color >> 1) & 0x7F7F7F);
+            EGGS.put(sp, ITEMS.register(sp.id + "_spawn_egg", () -> new ForgeSpawnEggItem(ModEntities.BEASTS.get(sp), sp.color, dark, new Item.Properties())));
+        }
+    }
+
+    private static RegistryObject<Item> block(String name, RegistryObject<? extends net.minecraft.world.level.block.Block> b) {
+        return ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
+    }
+
+    private static RegistryObject<Item> herb(String name, RegistryObject<? extends net.minecraft.world.level.block.Block> b, SpiritHerbItem.Kind kind) {
+        return ITEMS.register(name, () -> new SpiritHerbItem(b.get(), kind));
+    }
+
+    private static RegistryObject<Item> armor(String name, ArmorItem.Type type) {
+        return ITEMS.register(name, () -> new ArmorItem(ModTiers.BEAST_HIDE, type, new Item.Properties()));
+    }
+}

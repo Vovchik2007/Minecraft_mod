@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "NNN",
+  "PCP",
+  "NNN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:iron_nugget"
+  },
+  "P": {
+   "item": "soulcontinent:spirit_planks"
+  },
+  "C": {
+   "item": "soulcontinent:soul_crystal"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:soul_lantern",
+  "count": 1
+ }
+}

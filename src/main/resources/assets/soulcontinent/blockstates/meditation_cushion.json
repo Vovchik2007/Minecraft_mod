@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/meditation_cushion"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/meditation_cushion",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/meditation_cushion",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/meditation_cushion",
+   "y": 270
+  }
+ }
+}

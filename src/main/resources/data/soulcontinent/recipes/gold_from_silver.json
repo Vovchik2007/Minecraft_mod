@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  },
+  {
+   "item": "soulcontinent:silver_soul_coin"
+  }
+ ],
+ "result": {
+  "item": "soulcontinent:gold_soul_coin",
+  "count": 1
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GLG",
+  "SCS",
+  "SSS"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "L": {
+   "item": "soulcontinent:ice_lotus"
+  },
+  "S": {
+   "item": "soulcontinent:soul_stone"
+  },
+  "C": {
+   "item": "soulcontinent:beast_core_black"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:rebirth_altar",
+  "count": 1
+ }
+}

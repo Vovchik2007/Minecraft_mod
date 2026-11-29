@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "soulcontinent:gold_soul_coin"
+  }
+ ],
+ "result": {
+  "item": "soulcontinent:silver_soul_coin",
+  "count": 9
+ }
+}

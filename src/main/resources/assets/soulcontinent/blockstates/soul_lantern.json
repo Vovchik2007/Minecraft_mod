@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/soul_lantern"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/soul_lantern",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/soul_lantern",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/soul_lantern",
+   "y": 270
+  }
+ }
+}

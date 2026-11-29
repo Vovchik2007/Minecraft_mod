@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "soulcontinent:spirit_log"
+  }
+ ],
+ "result": {
+  "item": "soulcontinent:spirit_planks",
+  "count": 4
+ }
+}

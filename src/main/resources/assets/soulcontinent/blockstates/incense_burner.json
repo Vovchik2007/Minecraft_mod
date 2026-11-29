@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/incense_burner"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/incense_burner",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/incense_burner",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/incense_burner",
+   "y": 270
+  }
+ }
+}

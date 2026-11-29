@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "soulcontinent:beast_meat"
+  },
+  "result": "soulcontinent:cooked_beast_meat",
+  "experience": 0.35,
+  "cookingtime": 100
+}

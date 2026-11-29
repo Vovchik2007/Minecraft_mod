@@ -1,0 +1,13 @@
+{
+ "replace": false,
+ "values": [
+  "soulcontinent:awakening_altar",
+  "soulcontinent:soul_stone",
+  "soulcontinent:soul_stone_glowing",
+  "soulcontinent:alchemy_cauldron",
+  "soulcontinent:incense_burner",
+  "soulcontinent:soul_lantern",
+  "soulcontinent:rebirth_altar",
+  "soulcontinent:shatter_altar"
+ ]
+}

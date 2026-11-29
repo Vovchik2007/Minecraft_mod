@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "HHH",
+  "H H",
+  "H H"
+ ],
+ "key": {
+  "H": {
+   "item": "soulcontinent:beast_hide"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:beast_hide_leggings",
+  "count": 1
+ }
+}

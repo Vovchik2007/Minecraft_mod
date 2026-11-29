@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " S ",
+  "CCC",
+  "I I"
+ ],
+ "key": {
+  "S": {
+   "item": "soulcontinent:sun_grass"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "I": {
+   "item": "minecraft:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:incense_burner",
+  "count": 1
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "soulcontinent:block/spirit_log_top",
+  "side": "soulcontinent:block/spirit_log"
+ }
+}
