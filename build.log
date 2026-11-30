@@ -1,0 +1,122 @@
+Downloading https://services.gradle.org/distributions/gradle-8.1.1-bin.zip
+...........10%............20%............30%............40%............50%............60%............70%............80%...........90%............100%
+
+Welcome to Gradle 8.1.1!
+
+Here are the highlights of this release:
+ - Stable configuration cache
+ - Experimental Kotlin DSL assignment syntax
+ - Building with Java 20
+
+For more details see https://docs.gradle.org/8.1.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. See https://docs.gradle.org/8.1.1/userguide/gradle_daemon.html#sec:disabling_the_daemon.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+Setting up MCP environment
+Initializing steps
+Executing steps
+ > Running 'downloadManifest'
+ > Running 'downloadJson'
+ > Running 'downloadClient'
+ > Running 'downloadServer'
+ > Running 'extractServer'
+ > Running 'downloadClientMappings'
+ > Running 'mergeMappings'
+ > Running 'stripClient'
+ > Running 'stripServer'
+ > Running 'merge'
+ > Running 'listLibraries'
+ > Running 'rename'
+Stopping at requested step: /home/runner/.gradle/caches/forge_gradle/mcp_repo/de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/joined/rename/output.jar
+[17:13:43] [main/INFO]: Writing debug log file accesstransform.log
+[17:13:43] [main/INFO]: Access Transformer processor running version 8.2.14
+[17:13:43] [main/INFO]: Command line arguments [--inJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-injected.jar, --outJar, /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar, --logFile, accesstransform.log, --atFile, /home/runner/work/Minecraft_mod/Minecraft_mod/build/_atJar_4/parent_at.cfg]
+[17:13:43] [main/INFO]: Reading from /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0/forge-1.20.1-47.3.0-injected.jar
+[17:13:43] [main/INFO]: Writing to /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar
+[17:13:43] [main/INFO]: Transformer file /home/runner/work/Minecraft_mod/Minecraft_mod/build/_atJar_4/parent_at.cfg
+[17:13:43] [main/WARN]: Found existing output jar /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar, overwriting
+[17:13:47] [main/INFO]: JAR transformation complete /home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.3.0_mapped_official_1.20.1/forge-1.20.1-47.3.0_mapped_official_1.20.1.jar
+Creating SRG -> MCP TSRG
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :downloadMcpConfig
+> Task :extractSrg
+> Task :createMcpToSrg
+> Task :reobfJar
+> Task :jarJar SKIPPED
+> Task :reobfJarJar SKIPPED
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+
+BUILD SUCCESSFUL in 2m 25s
+7 actionable tasks: 7 executed
+java.lang.UnsupportedOperationException: Reflective setAccessible(true) disabled
+	at jdk.internal.reflect.Reflection.newIllegalAccessException(Reflection.java:392) ~[?:?] {}
+[17:15:06] [Server thread/INFO] [minecraft/DedicatedServer]: Done (17.839s)! For help, type "help"
+[17:15:08] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at -1296 -2000
+[17:15:10] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 2448 -3280
+[17:15:11] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at -1328 1264
+[17:15:12] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 3088 1648
+[17:15:15] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 2704 -208
+[17:15:16] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 3952 -2576
+[17:15:18] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 5366 655
+[17:15:19] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 1104 1360
+[17:15:20] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 3 at -2597 -1025
+[17:15:21] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 1 at -2734 -723
+[17:15:21] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 0 at -2396 -974
+[17:15:22] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 4 at -1993 -2194
+[17:15:23] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 2 at -612 155
+[17:15:28] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok floating city
+[17:15:28] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok trader offers 15
+[17:15:28] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE beasts ok 52/52
+[17:15:10] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 2448 -3280
+[17:15:11] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at -1328 1264
+[17:15:12] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 3088 1648
+[17:15:15] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 2704 -208
+[17:15:16] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 3952 -2576
+[17:15:18] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 5366 655
+[17:15:19] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok structure at 1104 1360
+[17:15:20] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 3 at -2597 -1025
+[17:15:21] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 1 at -2734 -723
+[17:15:21] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 0 at -2396 -974
+[17:15:22] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 4 at -1993 -2194
+[17:15:23] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok site type 2 at -612 155
+[17:15:28] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok floating city
+[17:15:28] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE ok trader offers 15
+[17:15:28] [Server thread/INFO] [co.so.SoulContinent/]: SMOKE beasts ok 52/52
+[17:15:28] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[17:15:28] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[17:15:28] [Server thread/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@6eb83e5e
+[17:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:15:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:15:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[17:15:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[17:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:15:39] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+See https://docs.gradle.org/8.1.1/userguide/command_line_interface.html#sec:command_line_warnings
+
+BUILD SUCCESSFUL in 1m 23s
+10 actionable tasks: 7 executed, 3 up-to-date
