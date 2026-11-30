@@ -57,12 +57,12 @@ public class SoulRingRenderer extends EntityRenderer<SoulRingEntity> {
             RingDraw.glyphBand(pose, eyes, radius * 0.86f, 0.2f, 0xFFF2A0, alpha, -t * 0.04f);
             RingDraw.annulus(pose, buf.getBuffer(net.minecraft.client.renderer.RenderType.eyes(RingDraw.RING_GLOW)), radius * 1.6f, width * 1.6f, 0xFFB000,
                     alpha * (0.6f + 0.3f * Mth.sin(t * 0.2f)), t * 0.02f, 0f);
-            for (int k = 0; k < 12; k++) {
+            for (int ray = 0; ray < 12; ray++) {
                 pose.pushPose();
-                pose.mulPose(Axis.YP.rotationDegrees(k * 30 + t * 1.5f));
+                pose.mulPose(Axis.YP.rotationDegrees(ray * 30 + t * 1.5f));
                 pose.translate(radius * 1.3f, 0, 0);
                 pose.mulPose(Axis.ZP.rotationDegrees(90));
-                RingDraw.beam(pose, buf.getBuffer(net.minecraft.client.renderer.RenderType.eyes(RingDraw.BEAM)), 0.6f + 0.25f * Mth.sin(t * 0.3f + k), 0.06f, 0xFFD040, alpha, t * 0.1f);
+                RingDraw.beam(pose, buf.getBuffer(net.minecraft.client.renderer.RenderType.eyes(RingDraw.BEAM)), 0.6f + 0.25f * Mth.sin(t * 0.3f + ray), 0.06f, 0xFFD040, alpha, t * 0.1f);
                 pose.popPose();
             }
         }
