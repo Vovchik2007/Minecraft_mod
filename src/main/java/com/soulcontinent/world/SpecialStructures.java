@@ -40,6 +40,15 @@ public final class SpecialStructures {
                 any = true;
             }
         }
+        // Редкие локации мира: руины секты, кристальная пещера, кладбище зверей, духовный источник, лагерь охотников
+        for (int ci = -1; ci <= 1; ci++) for (int cj = -1; cj <= 1; cj++) {
+            int cellX = Math.floorDiv(x0, CELL) + ci, cellZ = Math.floorDiv(z0, CELL) + cj;
+            Site site = Site.at(cellX, cellZ);
+            if (site != null && Math.abs(site.x - (x0 + 8)) < Site.R + 16 && Math.abs(site.z - (z0 + 8)) < Site.R + 16) {
+                new SiteBuilder(level, site).chunk(x0, z0);
+                any = true;
+            }
+        }
         int ix = ContinentLayoutData.SEA_ISLE_X, iz = ContinentLayoutData.SEA_ISLE_Z;
         int reach = ISLE_CORE + 70;
         if (Math.abs(ix - (x0 + 8)) < reach && Math.abs(iz - (z0 + 8)) < reach) {
@@ -47,6 +56,130 @@ public final class SpecialStructures {
             any = true;
         }
         return any;
+    }
+
+    public static final int CELL = 416;
+
+    /** Редкая локация в ячейке мира (детерминированно по сиду ячейки). */
+    record Site(int type, int x, int z, int base) {
+        static final int R = 18;
+        static final int TYPES = 5;
+
+        static Site at(int cx, int cz) {
+            long h = cx * 341873128712L + cz * 132897987541L + 0x5EED;
+            h ^= (h >>> 29);
+            h *= 0x9E3779B97F4A7C15L;
+            if (Math.floorMod(h, 100) >= 38) return null;
+            int x = cx * CELL + 60 + (int) Math.floorMod(h >>> 8, CELL - 120);
+            int z = cz * CELL + 60 + (int) Math.floorMod(h >>> 20, CELL - 120);
+            if (ContinentLayout.cityAt(x, z, 60) != null) return null;
+            if (Math.hypot(x - ContinentLayoutData.SEA_ISLE_X, z - ContinentLayoutData.SEA_ISLE_Z) < ContinentLayoutData.SEA_ISLE_R + 300) return null;
+            for (int i = 0; i < GodTombs.count(); i++) if (Math.hypot(x - GodTombs.x(i), z - GodTombs.z(i)) < 120) return null;
+            int base = (int) Math.round(ContinentMap.baseHeight(x, z)) + 1;
+            if (base < 64) return null; // не в море
+            return new Site((int) Math.floorMod(h >>> 40, TYPES), x, z, base);
+        }
+    }
+
+    static final class SiteBuilder extends Col {
+        final Site s;
+
+        SiteBuilder(WorldGenLevel level, Site s) {
+            super(level);
+            this.s = s;
+        }
+
+        long rnd(int a, int b) {
+            long h = (x * 73856093L) ^ (z * 19349663L) ^ (a * 83492791L) ^ b;
+            return Math.floorMod(h * 0x9E3779B97F4A7C15L >>> 17, 1000);
+        }
+
+        @Override
+        void column() {
+            int lx = x - s.x, lz = z - s.z, ax = Math.abs(lx), az = Math.abs(lz);
+            double d = Math.sqrt(lx * lx + lz * lz);
+            if (d > Site.R) return;
+            int b = s.base;
+            switch (s.type) {
+                case 0 -> { // Руины древней секты
+                    fill(b - 3, b - 1, Blocks.STONE_BRICKS.defaultBlockState());
+                    set(b - 1, rnd(1, 0) < 300 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState() : rnd(2, 0) < 200 ? Blocks.CRACKED_STONE_BRICKS.defaultBlockState() : Blocks.STONE_BRICKS.defaultBlockState());
+                    fill(b, b + 12, Blocks.AIR.defaultBlockState());
+                    int m = Math.max(ax, az);
+                    if (m == 14 && rnd(3, 0) < 700) fill(b, b + (int) (rnd(4, 0) % 5), Blocks.MOSSY_STONE_BRICKS.defaultBlockState());
+                    if ((ax == 9 || ax == 3) && (az == 9 || az == 3)) { int hh = 2 + (int) (rnd(5, 0) % 7); fill(b, b + hh, Blocks.CHISELED_STONE_BRICKS.defaultBlockState()); if (hh > 6) set(b + hh + 1, Blocks.SOUL_LANTERN.defaultBlockState()); }
+                    if (m <= 2) set(b, Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState());
+                    if (lx == 0 && lz == 0) set(b + 1, ModBlocks.ANCESTRAL_TABLET.get().defaultBlockState());
+                    if ((lx == 5 && lz == -5) || (lx == -6 && lz == 6)) chest(b, "chests/sect_ruins", Direction.NORTH);
+                    if (rnd(6, 0) < 40 && m < 13) set(b, Blocks.MOSS_CARPET.defaultBlockState());
+                    if (lx == 7 && lz == 0) set(b, ModBlocks.TRAINING_DUMMY.get().defaultBlockState());
+                }
+                case 1 -> { // Кристальная пещера: купол из аметиста и кальцита
+                    double dome = Math.sqrt(Math.max(0, Site.R * Site.R - d * d)) * 0.6;
+                    int top = b + (int) dome;
+                    fill(b - 4, b - 1, Blocks.CALCITE.defaultBlockState());
+                    if (d > Site.R - 2.5) fill(b, top, Blocks.AMETHYST_BLOCK.defaultBlockState());
+                    else {
+                        fill(b, top - 1, Blocks.AIR.defaultBlockState());
+                        set(top, rnd(7, 0) < 200 ? Blocks.BUDDING_AMETHYST.defaultBlockState() : Blocks.AMETHYST_BLOCK.defaultBlockState());
+                        if (rnd(8, 0) < 80) set(top - 1, Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(net.minecraft.world.level.block.AmethystClusterBlock.FACING, Direction.DOWN));
+                        if (rnd(9, 0) < 60) set(b, Blocks.AMETHYST_CLUSTER.defaultBlockState());
+                        else if (rnd(10, 0) < 50) set(b, ModBlocks.STAR_MOSS.get().defaultBlockState());
+                        if (rnd(11, 0) < 30) set(b - 1, ModBlocks.SOUL_STONE_GLOWING.get().defaultBlockState());
+                    }
+                    if (az <= 1 && lz > 0 && d > Site.R - 3) fill(b, b + 2, Blocks.AIR.defaultBlockState()); // вход
+                    if (lx == 0 && lz == 0) { set(b, ModBlocks.GATHERING_ARRAY.get().defaultBlockState()); }
+                    if ((lx == 4 && lz == -6) || (lx == -5 && lz == -3)) chest(b, "chests/crystal_cavern", Direction.SOUTH);
+                }
+                case 2 -> { // Кладбище зверей: рёбра гигантских скелетов
+                    set(b - 1, rnd(12, 0) < 500 ? Blocks.SOUL_SOIL.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState());
+                    fill(b, b + 14, Blocks.AIR.defaultBlockState());
+                    // позвоночник по оси X и рёбра-арки
+                    if (az <= 0 && ax <= 13) set(b + 4, Blocks.BONE_BLOCK.defaultBlockState());
+                    if (ax % 3 == 0 && ax <= 12) {
+                        int rib = (int) Math.round(Math.sqrt(Math.max(0, 25 - (lz * lz) * 0.9)));
+                        if (Math.abs(lz) <= 5 && rib > 0) set(b + rib - 1, Blocks.BONE_BLOCK.defaultBlockState());
+                    }
+                    if (lx == 15 && az <= 2) fill(b, b + 3, Blocks.BONE_BLOCK.defaultBlockState());
+                    if (lx == 16 && az <= 1) set(b + 4, Blocks.BONE_BLOCK.defaultBlockState());
+                    if (rnd(13, 0) < 25 && d > 7) set(b, Blocks.SKELETON_SKULL.defaultBlockState());
+                    if (rnd(14, 0) < 30) set(b, Blocks.SOUL_FIRE.defaultBlockState());
+                    if ((lx == -3 && lz == 7) || (lx == 4 && lz == -8)) chest(b, "chests/beast_graveyard", Direction.NORTH);
+                }
+                case 3 -> { // Духовный источник: светящийся пруд и редкие травы
+                    set(b - 1, Blocks.GRASS_BLOCK.defaultBlockState());
+                    fill(b, b + 6, Blocks.AIR.defaultBlockState());
+                    if (d < 6) { fill(b - 3, b - 2, Blocks.PRISMARINE.defaultBlockState()); set(b - 1, Blocks.WATER.defaultBlockState()); if (rnd(15, 0) < 150) set(b, Blocks.LILY_PAD.defaultBlockState()); if (d < 1) set(b - 2, Blocks.SEA_LANTERN.defaultBlockState()); }
+                    else if (d < 7) set(b - 1, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
+                    else if (rnd(16, 0) < 120) {
+                        net.minecraft.world.level.block.Block[] herbs = {ModBlocks.JADE_GINSENG.get(), ModBlocks.MOON_ORCHID.get(), ModBlocks.EIGHT_PETAL_LOTUS.get(),
+                                ModBlocks.SKY_PEONY.get(), ModBlocks.DRAGON_FERN.get(), ModBlocks.BLOOD_GINSENG.get()};
+                        set(b, herbs[(int) (rnd(17, 0) % herbs.length)].defaultBlockState());
+                    }
+                    if (lx == 0 && lz == -8) set(b, ModBlocks.MEDITATION_CUSHION.get().defaultBlockState());
+                    if (lx == 0 && lz == -9) set(b, ModBlocks.STONE_LANTERN.get().defaultBlockState());
+                }
+                default -> { // Лагерь охотников за душами
+                    set(b - 1, Blocks.COARSE_DIRT.defaultBlockState());
+                    fill(b, b + 5, Blocks.AIR.defaultBlockState());
+                    for (int k = 0; k < 3; k++) {
+                        double a = k * 2.1;
+                        int tx = (int) (Math.cos(a) * 9), tz = (int) (Math.sin(a) * 9);
+                        int ux = lx - tx, uz = lz - tz;
+                        if (Math.abs(ux) <= 2 && Math.abs(uz) <= 2) {
+                            int hh = 3 - Math.max(Math.abs(ux), 0);
+                            if (Math.abs(uz) == 2 || Math.abs(ux) == 2) set(b + Math.max(0, hh - 1), Blocks.WHITE_WOOL.defaultBlockState());
+                            if (ux == 0) set(b + 2, Blocks.BROWN_WOOL.defaultBlockState());
+                            if (ux == 0 && uz == 0) chest(b, "chests/hunter_guild", Direction.NORTH);
+                        }
+                    }
+                    if (lx == 0 && lz == 0) set(b, Blocks.CAMPFIRE.defaultBlockState());
+                    if (d > 2.5 && d < 3.5 && rnd(18, 0) < 300) set(b, Blocks.SPRUCE_SLAB.defaultBlockState());
+                    if (lx == 4 && lz == 0) set(b, ModBlocks.WEAPON_RACK.get().defaultBlockState());
+                    if (lx == -4 && lz == 1) set(b, ModBlocks.BEAST_TRAP.get().defaultBlockState());
+                }
+            }
+        }
     }
 
     /** Общие помощники колонок. */
@@ -195,6 +328,7 @@ public final class SpecialStructures {
             b.setCustomName(Component.translatable("entity.soulcontinent.tomb_guardian", b.getType().getDescription()));
             b.setCustomNameVisible(true);
             b.setPersistenceRequired();
+            b.getPersistentData().putBoolean("sc_guardian", true);
             level.addFreshEntityWithPassengers(b);
         }
     }

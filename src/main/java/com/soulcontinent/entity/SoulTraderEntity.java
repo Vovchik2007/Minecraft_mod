@@ -63,7 +63,22 @@ public class SoulTraderEntity extends WanderingTrader {
     public void aiStep() {
         super.aiStep();
         setDespawnDelay(0);
+        // торговец живёт в своей лавке: не уходит дальше 5 блоков от места появления
+        if (!hasRestriction()) restrictTo(blockPosition(), 5);
+        if (!level().isClientSide && getRestrictCenter().distSqr(blockPosition()) > 64 && tickCount % 40 == 0)
+            getNavigation().moveTo(getRestrictCenter().getX() + 0.5, getRestrictCenter().getY(), getRestrictCenter().getZ() + 0.5, 0.5);
     }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        // убираем «бродячие» цели: торговец не уходит за край города
+        goalSelector.getAvailableGoals().removeIf(g -> g.getGoal() instanceof net.minecraft.world.entity.ai.goal.MoveTowardsRestrictionGoal
+                || g.getGoal().getClass().getSimpleName().contains("Wander"));
+        goalSelector.addGoal(6, new net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal(this, 0.35));
+    }
+
+
 
     @Override
     public boolean removeWhenFarAway(double dist) {

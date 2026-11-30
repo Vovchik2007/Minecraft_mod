@@ -11,7 +11,7 @@ public final class SoulFX {
 
     /** Объёмные клиентские эффекты (рисуются мешами, а не частицами). */
     public enum Fx {
-        SLASH, BEAM, PILLAR, GLYPH_CIRCLE, SPHERE, RING_BURST, SHAKE, SOUL_RISE, CAST_POSE, CLAWS, FIST, WINGS_GUST, ULTIMATE, WAVE
+        SLASH, BEAM, PILLAR, GLYPH_CIRCLE, SPHERE, RING_BURST, SHAKE, SOUL_RISE, CAST_POSE, CLAWS, FIST, WINGS_GUST, ULTIMATE, WAVE, FLOAT_RISE, FLOAT_SINK, SPIRAL
     }
 
     public static void fx(ServerLevel level, Fx type, Vec3 pos, Vec3 dir, int color, float scale, int duration, int entityId) {

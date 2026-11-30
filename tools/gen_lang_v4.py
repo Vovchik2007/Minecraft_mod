@@ -182,6 +182,64 @@ for k, (r, e) in MSG4.items(): put(f"msg.{M}.{k}", r, e)
 put(f"screen.{M}.tt_divine", "Божественное кольцо: наследие «%s» (сила ×2)", "Divine ring: legacy of the %s (power ×2)")
 put(f"region.{M}.sea_god_isle", "Остров Бога Моря", "Sea God Island")
 
+# ================================================================ v5
+for k, r, e, tr, te in [
+ ("eight_petal_lotus", "Восьмилепестковый огненный лотос", "Eight-Petal Fire Lotus", "Редчайшая трава: огромный опыт и закалка", "Rarest herb: huge XP and tempering"),
+ ("wind_reed", "Ветряной тростник", "Wind Reed", "Скорость; ингредиент пилюли шага ветра", "Speed; Wind Step pill ingredient"),
+ ("star_moss", "Звёздный мох", "Star Moss", "Восстанавливает силу души; пилюля ясного разума", "Restores soul power; Clear Mind pill"),
+ ("dragon_fern", "Папоротник драконьей чешуи", "Dragon Scale Fern", "Сила; ингредиент божественной пилюли", "Strength; Divine Essence ingredient"),
+ ("jade_ginseng", "Нефритовый женьшень", "Jade Ginseng", "Лечение и опыт; пилюля железной кожи", "Healing and XP; Iron Skin pill"),
+ ("frost_crystal_flower", "Морозный кристальник", "Frost Crystal Flower", "Стойкость; пилюля расширения меридиан", "Resistance; Meridian Expansion pill"),
+ ("sand_sunbloom", "Солнцецвет песков", "Sand Sunbloom", "Сытость и опыт; пилюля закалки костей", "Food and XP; Bone Forging pill"),
+ ("night_poison_lily", "Ночная ядовитая лилия", "Night Poison Lily", "Ядовита, но даёт много опыта", "Poisonous, but gives lots of XP")]:
+    put(f"block.{M}.{k}", r, e)
+    put(f"tooltip.{M}.herb.{k}", tr, te)
+for k, r, e in [("beast_fang", "Клык зверя духа", "Spirit Beast Fang"), ("beast_claw", "Коготь зверя духа", "Spirit Beast Claw"),
+                ("spirit_pelt", "Шкура зверя духа", "Spirit Pelt"), ("spirit_feather", "Перо зверя духа", "Spirit Feather"),
+                ("serpent_scale", "Чешуя зверя духа", "Spirit Scale"), ("spirit_horn", "Рог зверя духа", "Spirit Horn"),
+                ("shell_fragment", "Осколок панциря", "Shell Fragment"), ("spirit_silk", "Духовный шёлк", "Spirit Silk"),
+                ("venom_stinger", "Ядовитое жало", "Venom Stinger"), ("ink_sac_abyss", "Мешок чернил бездны", "Abyss Ink Sac"),
+                ("sea_pearl", "Жемчужина моря", "Sea Pearl"), ("dragon_scale", "Драконья чешуя", "Dragon Scale"),
+                ("phoenix_plume", "Огненное перо феникса", "Phoenix Plume"), ("crystal_shard", "Кристальный осколок зверя", "Beast Crystal Shard")]:
+    put(f"item.{M}.{k}", r, e)
+put(f"tooltip.{M}.beast_part", "Часть зверя духа: ингредиент пилюль, ценится скупщиками", "Spirit beast part: pill ingredient, valued by traders")
+for k, r, e, tr, te in [
+ ("clear_mind_pill", "Пилюля ясного разума", "Clear Mind Pill", "clear_mind", "Сила души, спешка, ночное зрение и опыт"),
+ ("iron_skin_pill", "Пилюля железной кожи", "Iron Skin Pill", "iron_skin", "Сильная стойкость и поглощение урона"),
+ ("wind_step_pill", "Пилюля шага ветра", "Wind Step Pill", "wind_step", "Скорость, прыгучесть и плавное падение"),
+ ("meridian_expansion_pill", "Пилюля расширения меридиан", "Meridian Expansion Pill", "meridian_expansion", "Надолго повышает предел возраста кольца"),
+ ("bone_forging_pill", "Пилюля закалки костей", "Bone Forging Pill", "bone_forging", "Мощная закалка тела и больше здоровья"),
+ ("divine_essence_pill", "Пилюля божественной сущности", "Divine Essence Pill", "divine_essence", "Огромный опыт, шанс +1 врождённой силы")]:
+    put(f"item.{M}.{k}", r, e)
+    put(f"tooltip.{M}.pill.{tr}", te, te)
+BOOK5 = {
+ "r.clear_mind": ("Звёздный мох и мешок чернил бездны (или жемчужина моря).", "Star Moss and an Abyss Ink Sac (or Sea Pearl)."),
+ "r.iron_skin": ("Нефритовый женьшень и осколок панциря (или чешуя).", "Jade Ginseng and a Shell Fragment (or Scale)."),
+ "r.wind_step": ("Ветряной тростник и перо зверя духа.", "Wind Reed and a Spirit Feather."),
+ "r.meridian_expansion": ("Морозный кристальник, кристальный осколок и фиолетовое ядро.", "Frost Crystal Flower, Crystal Shard and a purple core."),
+ "r.bone_forging": ("Клык или коготь зверя и солнцецвет песков.", "A beast fang or claw and a Sand Sunbloom."),
+ "r.divine_essence": ("Восьмилепестковый лотос, папоротник драконьей чешуи и красное ядро.", "Eight-Petal Lotus, Dragon Fern and a red core."),
+}
+for k, (r, e) in BOOK5.items():
+    put(f"book.{M}.{k}", r, e)
+    put(f"book.{M}.{k}.extra", "Травы растут в особых биомах и в Парящем городе.", "These herbs grow in special biomes and the Floating City.")
+for k, r, e in [("cloud_kirin", "Облачный цилинь", "Cloud Qilin"), ("storm_roc", "Грозовая птица Пэн", "Storm Roc")]:
+    put(f"entity.{M}.{k}", r, e)
+    put(f"item.{M}.{k}_spawn_egg", f"Яйцо призыва: {r}", f"{e} Spawn Egg")
+put(f"entity.{M}.forest_lord", "Повелитель леса: %s (%s)", "Forest Lord: %s (%s)")
+put(f"entity.{M}.floating_beast", "Небесный страж: %s", "Sky Warden: %s")
+put(f"region.{M}.floating_city", "Парящий город", "Floating City")
+M5 = {
+ "lord_awakens": ("Земля дрожит... В сердце леса пробудился %s! Зверь миллиона лет.", "The ground trembles... %s awakens in the forest's heart! A million-year beast."),
+ "lord_slain": ("Повелитель леса пал: %s. Его золотое кольцо ждёт достойного.", "A forest lord has fallen: %s. Its golden ring awaits the worthy."),
+ "floating_warn_appear": ("Через день из-под земли поднимется Парящий город (X %s, Z %s)!", "In one day the Floating City will rise from the ground (X %s, Z %s)!"),
+ "floating_rise": ("Парящий город поднимается в небо над X %s, Z %s!", "The Floating City rises into the sky above X %s, Z %s!"),
+ "floating_warn_leave": ("Через день Парящий город (X %s, Z %s) опустится под землю и исчезнет!", "In one day the Floating City (X %s, Z %s) will sink and vanish!"),
+ "floating_sink": ("Парящий город (X %s, Z %s) уходит под землю...", "The Floating City (X %s, Z %s) sinks below the earth..."),
+ "floating_status": ("Парящий город: X %s, Z %s, фаза %s, до смены фазы ~%s мин.", "Floating City: X %s, Z %s, phase %s, ~%s min until change."),
+}
+for k, (r, e) in M5.items(): put(f"msg.{M}.{k}", r, e)
+
 #@@MORE@@
 
 json.dump(ru, open(os.path.join(A, "ru_ru.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

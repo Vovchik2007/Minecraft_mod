@@ -1,161 +1,162 @@
 {
-  "has_precipitation": true,
-  "temperature": 0.9,
-  "downfall": 0.5,
-  "effects": {
-    "sky_color": 8040703,
-    "fog_color": 13163775,
-    "water_color": 4163300,
-    "water_fog_color": 329011,
-    "mood_sound": {
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 6000,
-      "block_search_extent": 8,
-      "offset": 2.0
-    },
-    "grass_color": 10408298,
-    "foliage_color": 8370232
+ "has_precipitation": true,
+ "temperature": 0.9,
+ "downfall": 0.5,
+ "effects": {
+  "sky_color": 8040703,
+  "fog_color": 13163775,
+  "water_color": 4163300,
+  "water_fog_color": 329011,
+  "mood_sound": {
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000,
+   "block_search_extent": 8,
+   "offset": 2.0
   },
-  "spawners": {
-    "monster": [
-      {
-        "type": "soulcontinent:moon_rabbit",
-        "weight": 6,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "soulcontinent:iron_boar",
-        "weight": 1,
-        "minCount": 1,
-        "maxCount": 1
-      },
-      {
-        "type": "soulcontinent:wind_hawk",
-        "weight": 2,
-        "minCount": 1,
-        "maxCount": 2
-      }
-    ],
-    "creature": [
-      {
-        "type": "minecraft:sheep",
-        "weight": 12,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:pig",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:chicken",
-        "weight": 10,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:cow",
-        "weight": 8,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:horse",
-        "weight": 5,
-        "minCount": 2,
-        "maxCount": 4
-      }
-    ],
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "weight": 10,
-        "minCount": 8,
-        "maxCount": 8
-      }
-    ],
-    "underground_water_creature": [],
-    "water_creature": [],
-    "water_ambient": [],
-    "misc": [],
-    "axolotls": []
-  },
-  "spawn_costs": {},
-  "carvers": {
-    "air": [
-      "minecraft:cave",
-      "minecraft:cave_extra_underground",
-      "minecraft:canyon"
-    ]
-  },
-  "features": [
-    [],
-    [
-      "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface"
-    ],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep"
-    ],
-    [
-      "soulcontinent:city"
-    ],
-    [],
-    [
-      "minecraft:ore_dirt",
-      "minecraft:ore_gravel",
-      "minecraft:ore_granite_upper",
-      "minecraft:ore_granite_lower",
-      "minecraft:ore_diorite_upper",
-      "minecraft:ore_diorite_lower",
-      "minecraft:ore_andesite_upper",
-      "minecraft:ore_andesite_lower",
-      "minecraft:ore_tuff",
-      "minecraft:ore_coal_upper",
-      "minecraft:ore_coal_lower",
-      "minecraft:ore_iron_upper",
-      "minecraft:ore_iron_middle",
-      "minecraft:ore_iron_small",
-      "minecraft:ore_gold",
-      "minecraft:ore_gold_lower",
-      "minecraft:ore_redstone",
-      "minecraft:ore_redstone_lower",
-      "minecraft:ore_diamond",
-      "minecraft:ore_diamond_large",
-      "minecraft:ore_diamond_buried",
-      "minecraft:ore_lapis",
-      "minecraft:ore_lapis_buried",
-      "minecraft:ore_copper",
-      "minecraft:disk_sand",
-      "minecraft:disk_clay",
-      "minecraft:disk_gravel"
-    ],
-    [
-      "minecraft:glow_lichen"
-    ],
-    [
-      "minecraft:spring_water",
-      "minecraft:spring_lava"
-    ],
-    [
-      "minecraft:trees_cherry",
-      "minecraft:trees_meadow",
-      "minecraft:flower_cherry",
-      "minecraft:flower_meadow",
-      "minecraft:patch_grass_plain",
-      "minecraft:patch_tall_grass_2",
-      "minecraft:patch_melon",
-      "soulcontinent:herbs_sun_grass"
-    ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
+  "grass_color": 10408298,
+  "foliage_color": 8370232
+ },
+ "spawners": {
+  "monster": [
+   {
+    "type": "soulcontinent:moon_rabbit",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 3
+   },
+   {
+    "type": "soulcontinent:iron_boar",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+   },
+   {
+    "type": "soulcontinent:wind_hawk",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:sheep",
+    "weight": 12,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:pig",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:chicken",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:cow",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:horse",
+    "weight": 5,
+    "minCount": 2,
+    "maxCount": 4
+   }
+  ],
+  "ambient": [
+   {
+    "type": "minecraft:bat",
+    "weight": 10,
+    "minCount": 8,
+    "maxCount": 8
+   }
+  ],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": [],
+  "axolotls": []
+ },
+ "spawn_costs": {},
+ "carvers": {
+  "air": [
+   "minecraft:cave",
+   "minecraft:cave_extra_underground",
+   "minecraft:canyon"
   ]
+ },
+ "features": [
+  [],
+  [
+   "minecraft:lake_lava_underground",
+   "minecraft:lake_lava_surface"
+  ],
+  [
+   "minecraft:amethyst_geode"
+  ],
+  [
+   "minecraft:monster_room",
+   "minecraft:monster_room_deep"
+  ],
+  [
+   "soulcontinent:city"
+  ],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_granite_lower",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_diorite_lower",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_andesite_lower",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_iron_small",
+   "minecraft:ore_gold",
+   "minecraft:ore_gold_lower",
+   "minecraft:ore_redstone",
+   "minecraft:ore_redstone_lower",
+   "minecraft:ore_diamond",
+   "minecraft:ore_diamond_large",
+   "minecraft:ore_diamond_buried",
+   "minecraft:ore_lapis",
+   "minecraft:ore_lapis_buried",
+   "minecraft:ore_copper",
+   "minecraft:disk_sand",
+   "minecraft:disk_clay",
+   "minecraft:disk_gravel"
+  ],
+  [
+   "minecraft:glow_lichen"
+  ],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "minecraft:trees_cherry",
+   "minecraft:trees_meadow",
+   "minecraft:flower_cherry",
+   "minecraft:flower_meadow",
+   "minecraft:patch_grass_plain",
+   "minecraft:patch_tall_grass_2",
+   "minecraft:patch_melon",
+   "soulcontinent:herbs_sun_grass",
+   "soulcontinent:herbs_wind_reed"
+  ],
+  [
+   "minecraft:freeze_top_layer"
+  ]
+ ]
 }

@@ -131,6 +131,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void hudUltimate(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+        com.soulcontinent.client.fx.SkillFxPlus.renderHud(event.getGuiGraphics(), event.getPartialTick());
         com.soulcontinent.client.fx.UltimateClient.renderHud(event.getGuiGraphics(), event.getPartialTick());
     }
 
@@ -287,25 +288,70 @@ public class ClientEvents {
         return 1 - (1 - x) * (1 - x) * (1 - x);
     }
 
+    /**
+     * Истинное тело (7-е кольцо): столп света с небес и волны при явлении, двойной вращающийся круг печатей,
+     * огромная душа за спиной с двумя светящимися оболочками, орбиты колец рун и энергетические ленты вокруг тела.
+     */
     private static void drawTrueBody(PoseStack pose, MultiBufferSource buf, Player p, ClientSoulCache.Visual v, float t, float partial, float since, boolean firstPerson) {
         float grow = easeOut(Mth.clamp(since / 25f, 0, 1));
         float bodyYaw = Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot);
+        int col = v.soul.color;
+        // круги печатей на земле
         pose.pushPose();
-        pose.mulPose(Axis.YP.rotationDegrees(t * 0.5f));
-        RingDraw.groundQuad(pose, buf.getBuffer(RenderType.eyes(RingDraw.CIRCLE)), 3.5f * grow, v.soul.color, 0.7f);
+        pose.translate(0, 0.06, 0);
+        pose.mulPose(Axis.YP.rotationDegrees(t * 0.6f));
+        RingDraw.groundQuad(pose, buf.getBuffer(RenderType.eyes(RingDraw.CIRCLE)), 4.8f * grow, col, 0.85f);
+        pose.mulPose(Axis.YP.rotationDegrees(-t * 1.5f));
+        RingDraw.groundQuad(pose, buf.getBuffer(RenderType.eyes(RingDraw.CIRCLE)), 2.6f * grow, 0xFFFFFF, 0.55f);
+        RingDraw.annulus(pose, buf.getBuffer(RenderType.eyes(RingDraw.RING_GLOW)), 5.2f * grow, 0.5f, col, 0.7f, t * 0.01f, 0);
         pose.popPose();
+        // явление: столп света и расходящиеся волны
+        if (since < 40) {
+            float k = 1 - since / 40f;
+            RingDraw.beam(pose, buf.getBuffer(RenderType.eyes(RingDraw.BEAM)), 90, 0.8f + 2.5f * k, col, k, t * 0.1f);
+            RingDraw.beam(pose, buf.getBuffer(RenderType.eyes(RingDraw.BEAM)), 90, 0.3f + 1.2f * k, 0xFFFFFF, k, -t * 0.15f);
+            for (int w = 0; w < 3; w++) {
+                float ws = Mth.clamp((since - w * 6) / 20f, 0, 1);
+                if (ws > 0 && ws < 1) RingDraw.annulus(pose, buf.getBuffer(RenderType.eyes(RingDraw.RING_GLOW)), 1 + ws * 9, 0.8f * (1 - ws), 0xFFFFFF, 1 - ws, 0, 0.1f);
+            }
+        }
+        // ленты энергии вокруг мастера
+        if (!firstPerson) {
+            var rib = buf.getBuffer(RenderType.eyes(com.soulcontinent.client.fx.SkillFxPlus.RIBBON));
+            for (int k = 0; k < 3; k++)
+                com.soulcontinent.client.fx.SkillFxPlus.helix(pose, rib, 1.1f * grow, 2.6f, 1.3f, k == 2 ? 0xFFFFFF : col, 0.75f, t * 0.08f + k * Mth.TWO_PI / 3, 0.25f, t * 0.02f);
+        }
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(180f - bodyYaw));
         if (v.soul.avatar != null) {
-            // звериная душа: игрок сам превращается в зверя (см. preRenderPlayer) — здесь только призрачный отблеск
+            // звериная душа: мастер сам стал зверем (см. preRenderPlayer); от первого лица — призрачный отблеск впереди
             if (firstPerson) {
                 pose.translate(0, 0.2, 2.6);
                 SoulAvatars.renderSoul(v.soul, pose, buf, 2.0f * grow, t, 0.35f);
             }
         } else {
-            pose.translate(0, 2.2 + Mth.sin(t * 0.06f) * 0.2f, firstPerson ? 2.5 : 1.2);
-            pose.mulPose(Axis.YP.rotationDegrees(t * 1.5f));
-            SoulAvatars.renderSoul(v.soul, pose, buf, 2.4f * grow, t, 1f);
+            float bob = Mth.sin(t * 0.06f) * 0.2f;
+            pose.translate(0, 2.4 + bob, firstPerson ? 2.8 : 1.5);
+            // орбиты рун вокруг души
+            for (int k = 0; k < 3; k++) {
+                pose.pushPose();
+                pose.mulPose(Axis.XP.rotationDegrees(55 + k * 35));
+                pose.mulPose(Axis.ZP.rotationDegrees(t * (1.5f + k)));
+                RingDraw.torus(pose, buf.getBuffer(RenderType.eyes(RingDraw.TUBE)), 2.2f * grow, 0.05f, k == 1 ? 0xFFFFFF : col, 0.8f, t * 0.04f);
+                RingDraw.glyphBand(pose, buf.getBuffer(RenderType.eyes(RingDraw.GLYPHS)), 2.2f * grow, 0.3f, col, 0.6f, -t * 0.01f);
+                pose.popPose();
+            }
+            pose.mulPose(Axis.YP.rotationDegrees(t * 1.2f));
+            float sc = 3.0f * grow;
+            SoulAvatars.renderSoul(v.soul, pose, buf, sc, t, 1f);
+            // две светящиеся оболочки (мягкое свечение вокруг души)
+            SoulAvatars.renderSoul(v.soul, pose, buf, sc * 1.07f, t, 0.35f);
+            SoulAvatars.renderSoul(v.soul, pose, buf, sc * 1.16f, t, 0.15f);
+            // сияние позади
+            pose.pushPose();
+            pose.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
+            RingDraw.billboard(pose, buf.getBuffer(RenderType.eyes(RingDraw.ORB)), 3.4f * grow, col, 0.55f + 0.15f * Mth.sin(t * 0.1f));
+            pose.popPose();
         }
         pose.popPose();
     }

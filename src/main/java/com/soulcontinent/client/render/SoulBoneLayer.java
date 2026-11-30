@@ -59,7 +59,15 @@ public class SoulBoneLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
             }
             if (t == SoulBoneType.EXTERNAL) {
                 BeastSpecies sp = v.boneSpecies(t);
-                renderExternal(sp == null ? BeastSpecies.External.TAIL : sp.external, pose, solid, glow, light, p, pm, limbSwing, limbAmount, age, tint, gr, gg, gb);
+                // внешняя кость принимает облик и цвет зверя-источника; светится его цветом
+                int sc = sp == null ? 0xFFFFFF : sp.color;
+                float sr = ((sc >> 16) & 255) / 255f, sg = ((sc >> 8) & 255) / 255f, sb = (sc & 255) / 255f;
+                float big = sp != null && (sp.name().contains("DRAGON") || sp.name().contains("PHOENIX")) ? 1.35f : 1f;
+                pose.pushPose();
+                if (big != 1f) { pose.translate(0, 0.2, 0); pose.scale(big, big, big); }
+                renderExternal(sp == null ? BeastSpecies.External.TAIL : sp.external, pose, solid, glow, light, p, pm, limbSwing, limbAmount, age,
+                        sr * 0.6f + 0.4f, sr * pulse, sg * pulse, sb * pulse, sg * 0.6f + 0.4f, sb * 0.6f + 0.4f);
+                pose.popPose();
                 continue;
             }
             pose.pushPose();
@@ -72,7 +80,8 @@ public class SoulBoneLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
 
     private void renderExternal(BeastSpecies.External ext, PoseStack pose, VertexConsumer solid, VertexConsumer glow, int light,
                                 AbstractClientPlayer p, PlayerModel<AbstractClientPlayer> pm, float limbSwing, float limbAmount, float age,
-                                float tint, float gr, float gg, float gb) {
+                                float tr, float gr, float gg, float gb, float tg, float tb) {
+        float tint = tg;
         boolean airborne = !p.onGround() || p.getAbilities().flying;
         ModelPart[] parts;
         switch (ext) {
@@ -116,7 +125,7 @@ public class SoulBoneLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
             case HORNS -> {
                 pose.pushPose();
                 pm.head.translateAndRotate(pose);
-                m.horns.render(pose, solid, light, OverlayTexture.NO_OVERLAY, 1f, tint, tint * 0.92f, 1f);
+                m.horns.render(pose, solid, light, OverlayTexture.NO_OVERLAY, tr, tg, tb, 1f);
                 m.horns.render(pose, glow, 0xF000F0, OverlayTexture.NO_OVERLAY, gr, gg, gb, 1f);
                 pose.popPose();
                 return;
@@ -126,7 +135,7 @@ public class SoulBoneLayer extends RenderLayer<AbstractClientPlayer, PlayerModel
         pose.pushPose();
         pm.body.translateAndRotate(pose);
         for (ModelPart part : parts) {
-            part.render(pose, solid, light, OverlayTexture.NO_OVERLAY, 1f, tint, tint * 0.92f, 1f);
+            part.render(pose, solid, light, OverlayTexture.NO_OVERLAY, tr, tg, tb, 1f);
             part.render(pose, glow, 0xF000F0, OverlayTexture.NO_OVERLAY, gr, gg, gb, 1f);
         }
         pose.popPose();

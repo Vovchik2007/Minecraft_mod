@@ -1175,6 +1175,50 @@ public final class BeastLayers {
         return LayerDefinition.create(mesh, 128, 64);
     }
 
+    public static LayerDefinition createCloudKirin() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        java.util.Map<String, PartDefinition> p = new java.util.HashMap<>();
+        p.put("root", root);
+        p.put("body", p.get("root").addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-5F, -5F, -10F, 10F, 10F, 20F), PartPose.offsetAndRotation(0F, 9F, 0F, 0F, 0F, 0F)));
+        p.put("leg_fl", p.get("root").addOrReplaceChild("leg_fl", CubeListBuilder.create().texOffs(108, 30).addBox(-2F, 0F, -2F, 4F, 11F, 4F), PartPose.offsetAndRotation(-2.8F, 13F, -7F, 0F, 0F, 0F)));
+        p.put("leg_fr", p.get("root").addOrReplaceChild("leg_fr", CubeListBuilder.create().texOffs(0, 48).addBox(-2F, 0F, -2F, 4F, 11F, 4F), PartPose.offsetAndRotation(2.8F, 13F, -7F, 0F, 0F, 0F)));
+        p.put("leg_bl", p.get("root").addOrReplaceChild("leg_bl", CubeListBuilder.create().texOffs(16, 48).addBox(-2F, 0F, -2F, 4F, 11F, 4F), PartPose.offsetAndRotation(-2.8F, 13F, 7F, 0F, 0F, 0F)));
+        p.put("leg_br", p.get("root").addOrReplaceChild("leg_br", CubeListBuilder.create().texOffs(32, 48).addBox(-2F, 0F, -2F, 4F, 11F, 4F), PartPose.offsetAndRotation(2.8F, 13F, 7F, 0F, 0F, 0F)));
+        p.put("head", p.get("root").addOrReplaceChild("head", CubeListBuilder.create().texOffs(48, 48).addBox(-3.5F, -3.5F, -8F, 7F, 7F, 8F), PartPose.offsetAndRotation(0F, 7F, -10F, 0F, 0F, 0F)));
+        p.put("snout", p.get("head").addOrReplaceChild("snout", CubeListBuilder.create().texOffs(0, 63).addBox(-2.5F, -1F, -12F, 5F, 4F, 4F), PartPose.offsetAndRotation(0F, 0F, 0F, 0F, 0F, 0F)));
+        p.put("jaw", p.get("head").addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(22, 63).addBox(-2F, 0F, -3.5F, 4F, 1F, 3F), PartPose.offsetAndRotation(0F, 3F, -8F, 0F, 0F, 0F)));
+        p.put("tail", p.get("root").addOrReplaceChild("tail", CubeListBuilder.create().texOffs(76, 30).addBox(-1F, -1F, 0F, 2F, 2F, 14F), PartPose.offsetAndRotation(0F, 5.5F, 9.5F, -0.6F, 0F, 0F)));
+        p.put("tail_tip", p.get("tail").addOrReplaceChild("tail_tip", CubeListBuilder.create().texOffs(106, 48).addBox(-0.5F, -0.5F, 0F, 1F, 1F, 8F), PartPose.offsetAndRotation(0F, 0F, 13.5F, 0F, 0F, 0F)));
+        p.put("horn", p.get("head").addOrReplaceChild("horn", CubeListBuilder.create().texOffs(18, 63).addBox(-0.5F, -6F, -0.5F, 1F, 6F, 1F), PartPose.offsetAndRotation(0F, -4F, -3F, -0.4F, 0F, 0F)));
+        p.put("mane", p.get("head").addOrReplaceChild("mane", CubeListBuilder.create().texOffs(78, 48).addBox(-2F, -2F, -1F, 4F, 3F, 10F), PartPose.offsetAndRotation(0F, -3F, 1F, 0.4F, 0F, 0F)));
+        p.put("cloud_l", p.get("body").addOrReplaceChild("cloud_l", CubeListBuilder.create().texOffs(0, 30).addBox(-2F, -1F, -8F, 3F, 2F, 16F), PartPose.offsetAndRotation(-5F, 4F, 0F, 0F, 0F, 0F)));
+        p.put("cloud_r", p.get("body").addOrReplaceChild("cloud_r", CubeListBuilder.create().texOffs(38, 30).addBox(-1F, -1F, -8F, 3F, 2F, 16F), PartPose.offsetAndRotation(5F, 4F, 0F, 0F, 0F, 0F)));
+        p.put("scales", p.get("body").addOrReplaceChild("scales", CubeListBuilder.create().texOffs(60, 0).addBox(-4F, -1F, -9F, 8F, 1F, 18F), PartPose.offsetAndRotation(0F, -5F, 0F, 0F, 0F, 0F)));
+        return LayerDefinition.create(mesh, 128, 128);
+    }
+
+    public static LayerDefinition createStormRoc() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        java.util.Map<String, PartDefinition> p = new java.util.HashMap<>();
+        p.put("root", root);
+        p.put("body", p.get("root").addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-4.5F, -4.5F, -6.5F, 9F, 9F, 13F), PartPose.offsetAndRotation(0F, 10F, 0F, 0F, 0F, 0F)));
+        p.put("neck", p.get("root").addOrReplaceChild("neck", CubeListBuilder.create().texOffs(4, 46).addBox(-1.5F, -6F, -1.5F, 3F, 6F, 3F), PartPose.offsetAndRotation(0F, 6.5F, -5.5F, 0F, 0F, 0F)));
+        p.put("head", p.get("root").addOrReplaceChild("head", CubeListBuilder.create().texOffs(92, 0).addBox(-3F, -6F, -4.5F, 6F, 6F, 7F), PartPose.offsetAndRotation(0F, 0.5F, -6.5F, 0F, 0F, 0F)));
+        p.put("beak", p.get("head").addOrReplaceChild("beak", CubeListBuilder.create().texOffs(16, 46).addBox(-1F, -1F, -4F, 2F, 2F, 4F), PartPose.offsetAndRotation(0F, -3F, -4.5F, 0F, 0F, 0F)));
+        p.put("jaw", p.get("head").addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(28, 46).addBox(-0.5F, 0F, -3F, 1F, 1F, 3F), PartPose.offsetAndRotation(0F, -2F, -4.5F, 0F, 0F, 0F)));
+        p.put("wing_l", p.get("root").addOrReplaceChild("wing_l", CubeListBuilder.create().texOffs(0, 22).addBox(-20F, 0F, -2F, 20F, 1F, 12F), PartPose.offsetAndRotation(-4.5F, 6.5F, -2F, 0F, 0F, 0F)));
+        p.put("wing_l_tip", p.get("wing_l").addOrReplaceChild("wing_l_tip", CubeListBuilder.create().texOffs(0, 35).addBox(-17F, 0F, -1F, 17F, 1F, 10F), PartPose.offsetAndRotation(-20F, 0F, 0F, 0F, 0F, 0F)));
+        p.put("wing_r", p.get("root").addOrReplaceChild("wing_r", CubeListBuilder.create().texOffs(64, 22).addBox(0F, 0F, -2F, 20F, 1F, 12F), PartPose.offsetAndRotation(4.5F, 6.5F, -2F, 0F, 0F, 0F)));
+        p.put("wing_r_tip", p.get("wing_r").addOrReplaceChild("wing_r_tip", CubeListBuilder.create().texOffs(54, 35).addBox(0F, 0F, -1F, 17F, 1F, 10F), PartPose.offsetAndRotation(20F, 0F, 0F, 0F, 0F, 0F)));
+        p.put("tail", p.get("root").addOrReplaceChild("tail", CubeListBuilder.create().texOffs(44, 0).addBox(-5F, 0F, 0F, 10F, 1F, 14F), PartPose.offsetAndRotation(0F, 9F, 5.5F, -0.2F, 0F, 0F)));
+        p.put("leg_l", p.get("root").addOrReplaceChild("leg_l", CubeListBuilder.create().texOffs(122, 35).addBox(-0.5F, 0F, -0.5F, 1F, 9F, 1F).texOffs(36, 46).addBox(-1.5F, 8F, -2F, 3F, 1F, 3F), PartPose.offsetAndRotation(-1.5F, 15F, 1F, 0F, 0F, 0F)));
+        p.put("leg_r", p.get("root").addOrReplaceChild("leg_r", CubeListBuilder.create().texOffs(0, 46).addBox(-0.5F, 0F, -0.5F, 1F, 9F, 1F).texOffs(48, 46).addBox(-1.5F, 8F, -2F, 3F, 1F, 3F), PartPose.offsetAndRotation(1.5F, 15F, 1F, 0F, 0F, 0F)));
+        p.put("crest", p.get("head").addOrReplaceChild("crest", CubeListBuilder.create().texOffs(108, 35).addBox(-0.5F, -5F, -1F, 1F, 5F, 6F), PartPose.offsetAndRotation(0F, -6F, 0F, 0.5F, 0F, 0F)));
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
     /** Диспетчер по id вида. */
     public static LayerDefinition create(String id) {
         return switch (id) {
@@ -1228,6 +1272,8 @@ public final class BeastLayers {
             case "lantern_jelly" -> createLanternJelly();
             case "golden_koi" -> createGoldenKoi();
             case "sea_crab" -> createSeaCrab();
+            case "cloud_kirin" -> createCloudKirin();
+            case "storm_roc" -> createStormRoc();
             default -> createMoonWolf();
         };
     }

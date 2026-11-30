@@ -69,6 +69,7 @@ public enum Aspect {
             case SKY_PYTHON -> THUNDER;
             case ICE_BEAR, ICE_SCORPION, ICE_PHOENIX -> FROST;
             case FIRE_PHOENIX, LAVA_LIZARD -> FIRE;
+            case CLOUD_KIRIN, STORM_ROC -> THUNDER;
             case DEEP_WHALE, BLOOD_SHARK, SPIRIT_SEAHORSE, KRAKEN, ABYSS_RAY, LANTERN_JELLY, GOLDEN_KOI, SEA_CRAB -> WATER;
         };
     }

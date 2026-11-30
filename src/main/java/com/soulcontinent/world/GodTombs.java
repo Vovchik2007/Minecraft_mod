@@ -108,7 +108,9 @@ public final class GodTombs {
             p.sendSystemMessage(Component.translatable("msg.soulcontinent.legacy_has", Component.translatable("god.soulcontinent." + d.godLegacy)).withStyle(ChatFormatting.GRAY));
             return;
         }
-        if (!sl.getEntitiesOfClass(SpiritBeastEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(32)).isEmpty()) {
+        // Мешают только живые стражи гробницы (обычные звери снаружи не в счёт)
+        if (!sl.getEntitiesOfClass(SpiritBeastEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(40, 12, 40),
+                b -> b.isAlive() && b.getPersistentData().getBoolean("sc_guardian")).isEmpty()) {
             p.sendSystemMessage(Component.translatable("msg.soulcontinent.legacy_guardians").withStyle(ChatFormatting.RED));
             return;
         }

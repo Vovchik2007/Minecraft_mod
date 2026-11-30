@@ -472,6 +472,8 @@ public enum SkillEffect {
         int col = c.color;
         int glow = RingAge.glowColor(age);
         float pw = (float) Math.min(3.0, 0.7 + c.power * 0.08);
+        // Вихрь энергии души вокруг мастера на каждом навыке (растёт с номером кольца)
+        SoulFX.fx(c.level, SoulFX.Fx.SPIRAL, pos, Vec3.ZERO, col, 0.9f + c.ring * 0.25f, 26 + c.ring * 3, p.getId(), c.ring);
         switch (this) {
             case DASH_STRIKE -> {
                 SoulFX.fx(c.level, SoulFX.Fx.SLASH, eye.add(look.scale(2)), look, col, 2.5f * pw, 10, -1, 0);

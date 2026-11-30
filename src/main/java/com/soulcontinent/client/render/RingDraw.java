@@ -34,9 +34,7 @@ public final class RingDraw {
      */
     public static void soulRing(PoseStack pose, MultiBufferSource buf, float radius, float width, int color, int glow, float alpha, float spin) {
         // 1) объёмное ядро кольца (тор) с бегущим узором
-        torus(pose, buf.getBuffer(RenderType.entityTranslucentEmissive(TUBE)), radius, width * 0.42f, color, alpha, spin * 2f);
-        // 2) светящаяся оболочка
-        torus(pose, buf.getBuffer(RenderType.eyes(TUBE)), radius, width * 0.62f, glow, alpha * 0.55f, -spin);
+        torus(pose, buf.getBuffer(RenderType.eyes(TUBE)), radius, width * 0.42f, color, alpha, spin * 2f);
         // 3) плоский ореол
         annulus(pose, buf.getBuffer(RenderType.eyes(RING_GLOW)), radius, width * 2.6f, glow, alpha * 0.5f, -spin * 0.5f, 0f);
         // 4) пояс иероглифов, вращающийся навстречу кольцу
@@ -45,8 +43,9 @@ public final class RingDraw {
 
     /** Тор (объёмное кольцо): major — радиус кольца, minor — толщина трубки. */
     public static void torus(PoseStack pose, VertexConsumer vc, float major, float minor, int color, float alpha, float uOffset) {
-        int seg = Math.max(32, (int) (major * 36));
-        int sides = 8;
+        // Умеренная детализация: раньше 9 колец давали ~20 тыс. полигонов и лаги при высвобождении
+        int seg = Math.max(20, Math.min(56, (int) (major * 14)));
+        int sides = 6;
         float r = ((color >> 16) & 255) / 255f, g = ((color >> 8) & 255) / 255f, b = (color & 255) / 255f;
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
@@ -75,7 +74,7 @@ public final class RingDraw {
 
     /** Вертикальный пояс иероглифов вокруг кольца (видно с обеих сторон). */
     public static void glyphBand(PoseStack pose, VertexConsumer vc, float radius, float height, int color, float alpha, float uOffset) {
-        int seg = Math.max(32, (int) (radius * 36));
+        int seg = Math.max(24, Math.min(64, (int) (radius * 16)));
         float r = ((color >> 16) & 255) / 255f, g = ((color >> 8) & 255) / 255f, b = (color & 255) / 255f;
         Matrix4f m = pose.last().pose();
         Matrix3f n = pose.last().normal();
@@ -167,7 +166,7 @@ public final class RingDraw {
 
     /** Кольцо (плоское, в плоскости XZ) из сегментов. */
     public static void annulus(PoseStack pose, VertexConsumer vc, float radius, float width, int color, float alpha, float uOffset, float y) {
-        int seg = Math.max(24, (int) (radius * 28));
+        int seg = Math.max(24, Math.min(72, (int) (radius * 14)));
         float r = ((color >> 16) & 255) / 255f, g = ((color >> 8) & 255) / 255f, b = (color & 255) / 255f;
         float ri = Math.max(0.01f, radius - width / 2), ro = radius + width / 2;
         Matrix4f m = pose.last().pose();

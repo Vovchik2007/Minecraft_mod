@@ -30,6 +30,12 @@ public class ModCreativeTabs {
                 for (var h : new net.minecraftforge.registries.RegistryObject[]{ModItems.MOON_ORCHID, ModItems.BLOOD_GINSENG, ModItems.ICE_LOTUS, ModItems.FLAME_LILY,
                         ModItems.SKY_PEONY, ModItems.GHOST_MUSHROOM, ModItems.SNOW_CHRYSANTHEMUM, ModItems.SUN_GRASS}) out.accept((net.minecraft.world.item.Item) h.get());
                 out.accept(ModItems.PILL_BOOK.get());
+                for (var it : new net.minecraft.world.item.Item[]{ModItems.EIGHT_PETAL_LOTUS.get(), ModItems.WIND_REED.get(), ModItems.STAR_MOSS.get(), ModItems.DRAGON_FERN.get(),
+                        ModItems.JADE_GINSENG.get(), ModItems.FROST_CRYSTAL_FLOWER.get(), ModItems.SAND_SUNBLOOM.get(), ModItems.NIGHT_POISON_LILY.get(),
+                        ModItems.BEAST_FANG.get(), ModItems.BEAST_CLAW.get(), ModItems.SPIRIT_PELT.get(), ModItems.SPIRIT_FEATHER.get(), ModItems.SERPENT_SCALE.get(),
+                        ModItems.SPIRIT_HORN.get(), ModItems.SHELL_FRAGMENT.get(), ModItems.SPIRIT_SILK.get(), ModItems.VENOM_STINGER.get(), ModItems.INK_SAC_ABYSS.get(),
+                        ModItems.SEA_PEARL.get(), ModItems.DRAGON_SCALE.get(), ModItems.PHOENIX_PLUME.get(), ModItems.CRYSTAL_SHARD.get()})
+                    out.accept(it);
                 out.accept(ModItems.SECT_BANNER.get());
                 out.accept(ModItems.WAR_DRUM.get());
                 out.accept(ModItems.SPIRIT_FOUNTAIN.get());

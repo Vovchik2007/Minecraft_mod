@@ -77,6 +77,35 @@ public class ModItems {
     public static final RegistryObject<Item> SOUL_POWER_PILL = ITEMS.register("soul_power_pill", () -> new PillItem(PillItem.Kind.SOUL_POWER));
     public static final RegistryObject<Item> MERIDIAN_PILL = ITEMS.register("meridian_pill", () -> new PillItem(PillItem.Kind.MERIDIAN));
     public static final RegistryObject<Item> RECOVERY_PILL = ITEMS.register("recovery_pill", () -> new PillItem(PillItem.Kind.RECOVERY));
+    // v4: травы, части зверей, пилюли
+    public static final RegistryObject<Item> EIGHT_PETAL_LOTUS = herb("eight_petal_lotus", ModBlocks.EIGHT_PETAL_LOTUS, SpiritHerbItem.Kind.EIGHT_PETAL_LOTUS);
+    public static final RegistryObject<Item> WIND_REED = herb("wind_reed", ModBlocks.WIND_REED, SpiritHerbItem.Kind.WIND_REED);
+    public static final RegistryObject<Item> STAR_MOSS = herb("star_moss", ModBlocks.STAR_MOSS, SpiritHerbItem.Kind.STAR_MOSS);
+    public static final RegistryObject<Item> DRAGON_FERN = herb("dragon_fern", ModBlocks.DRAGON_FERN, SpiritHerbItem.Kind.DRAGON_FERN);
+    public static final RegistryObject<Item> JADE_GINSENG = herb("jade_ginseng", ModBlocks.JADE_GINSENG, SpiritHerbItem.Kind.JADE_GINSENG);
+    public static final RegistryObject<Item> FROST_CRYSTAL_FLOWER = herb("frost_crystal_flower", ModBlocks.FROST_CRYSTAL_FLOWER, SpiritHerbItem.Kind.FROST_CRYSTAL_FLOWER);
+    public static final RegistryObject<Item> SAND_SUNBLOOM = herb("sand_sunbloom", ModBlocks.SAND_SUNBLOOM, SpiritHerbItem.Kind.SAND_SUNBLOOM);
+    public static final RegistryObject<Item> NIGHT_POISON_LILY = herb("night_poison_lily", ModBlocks.NIGHT_POISON_LILY, SpiritHerbItem.Kind.NIGHT_POISON_LILY);
+    public static final RegistryObject<Item> BEAST_FANG = ITEMS.register("beast_fang", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> BEAST_CLAW = ITEMS.register("beast_claw", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SPIRIT_PELT = ITEMS.register("spirit_pelt", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SPIRIT_FEATHER = ITEMS.register("spirit_feather", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SERPENT_SCALE = ITEMS.register("serpent_scale", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SPIRIT_HORN = ITEMS.register("spirit_horn", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SHELL_FRAGMENT = ITEMS.register("shell_fragment", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SPIRIT_SILK = ITEMS.register("spirit_silk", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> VENOM_STINGER = ITEMS.register("venom_stinger", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> INK_SAC_ABYSS = ITEMS.register("ink_sac_abyss", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> SEA_PEARL = ITEMS.register("sea_pearl", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> DRAGON_SCALE = ITEMS.register("dragon_scale", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> PHOENIX_PLUME = ITEMS.register("phoenix_plume", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> CRYSTAL_SHARD = ITEMS.register("crystal_shard", () -> new com.soulcontinent.item.BeastPartItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> CLEAR_MIND_PILL = ITEMS.register("clear_mind_pill", () -> new PillItem(PillItem.Kind.CLEAR_MIND));
+    public static final RegistryObject<Item> IRON_SKIN_PILL = ITEMS.register("iron_skin_pill", () -> new PillItem(PillItem.Kind.IRON_SKIN));
+    public static final RegistryObject<Item> WIND_STEP_PILL = ITEMS.register("wind_step_pill", () -> new PillItem(PillItem.Kind.WIND_STEP));
+    public static final RegistryObject<Item> MERIDIAN_EXPANSION_PILL = ITEMS.register("meridian_expansion_pill", () -> new PillItem(PillItem.Kind.MERIDIAN_EXPANSION));
+    public static final RegistryObject<Item> BONE_FORGING_PILL = ITEMS.register("bone_forging_pill", () -> new PillItem(PillItem.Kind.BONE_FORGING));
+    public static final RegistryObject<Item> DIVINE_ESSENCE_PILL = ITEMS.register("divine_essence_pill", () -> new PillItem(PillItem.Kind.DIVINE_ESSENCE));
     public static final RegistryObject<Item> TEMPERING_PILL = ITEMS.register("tempering_pill", () -> new PillItem(PillItem.Kind.BODY_TEMPERING));
     public static final RegistryObject<Item> BREAKTHROUGH_PILL = ITEMS.register("breakthrough_pill", () -> new PillItem(PillItem.Kind.BREAKTHROUGH));
 

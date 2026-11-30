@@ -30,6 +30,26 @@ public class SmokeTest {
                 SoulContinent.LOGGER.error("SMOKE FAIL structure at {} {}", t[0], t[1], ex);
             }
         }
+        // редкие локации: по одной каждого типа
+        boolean[] seen = new boolean[SpecialStructures.Site.TYPES];
+        for (int cx = -12; cx <= 12; cx++) for (int cz = -12; cz <= 12; cz++) {
+            var site = SpecialStructures.Site.at(cx, cz);
+            if (site == null || seen[site.type()]) continue;
+            seen[site.type()] = true;
+            try {
+                for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++)
+                    level.getChunk((site.x() >> 4) + dx, (site.z() >> 4) + dz, ChunkStatus.FULL, true);
+                SoulContinent.LOGGER.info("SMOKE ok site type {} at {} {}", site.type(), site.x(), site.z());
+            } catch (Exception ex) {
+                SoulContinent.LOGGER.error("SMOKE FAIL site", ex);
+            }
+        }
+        try {
+            FloatingCity.smoke(level);
+            SoulContinent.LOGGER.info("SMOKE ok floating city");
+        } catch (Exception ex) {
+            SoulContinent.LOGGER.error("SMOKE FAIL floating city", ex);
+        }
         int ok = 0;
         for (BeastSpecies sp : BeastSpecies.values()) {
             try {

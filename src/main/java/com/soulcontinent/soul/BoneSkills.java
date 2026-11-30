@@ -198,8 +198,9 @@ public final class BoneSkills {
 
         BeastSpecies.External ext = externalOf(d);
         boolean creative = p.isCreative() || p.isSpectator();
-        // Крылья: полёт, пока выпущена боевая душа
-        boolean shouldFly = ext == BeastSpecies.External.WINGS && d.released;
+        // Крылья: полёт всегда (в полёте медленно тратится сила души; при нуле — только планирование)
+        boolean shouldFly = ext == BeastSpecies.External.WINGS && (d.mana > 1 || p.onGround());
+        if (ext == BeastSpecies.External.WINGS && p.getAbilities().flying && !creative && p.tickCount % 10 == 0) d.mana = Math.max(0, d.mana - 1);
         if (!creative && p.getAbilities().mayfly != shouldFly) {
             p.getAbilities().mayfly = shouldFly;
             if (!shouldFly) p.getAbilities().flying = false;
@@ -220,6 +221,23 @@ public final class BoneSkills {
             p.setDeltaMovement(p.getDeltaMovement().multiply(1.02, 0.6, 1.02));
             p.fallDistance = 0;
             p.hurtMarked = true;
+        }
+        // Хвост: ловкость в воде и на суше; рога: устойчивость; панцирь: стойкость
+        if (ext != null && p.tickCount % 80 == 0) {
+            switch (ext) {
+                case TAIL -> {
+                    p.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 120, 0, true, false));
+                    p.addEffect(new MobEffectInstance(MobEffects.JUMP, 120, 0, true, false));
+                }
+                case HORNS -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 0, true, false));
+                case SHELL -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 0, true, false));
+                case LEGS -> p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 0, true, false));
+                default -> {}
+            }
+            BeastSpecies src = BeastSpecies.byId(d.bones.get(SoulBoneType.EXTERNAL).species());
+            if (src.aquatic()) p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 120, 0, true, false));
+            if (src == BeastSpecies.FIRE_PHOENIX || src == BeastSpecies.LAVA_LIZARD || src == BeastSpecies.FLAME_CRANE)
+                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 120, 0, true, false));
         }
         // Голова: ночное зрение при выпущенной душе
         if (d.released && d.bones.containsKey(SoulBoneType.HEAD) && p.tickCount % 100 == 0) {

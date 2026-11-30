@@ -23,7 +23,8 @@ import java.util.List;
 
 /** Духовная трава: можно посадить (ПКМ по земле) или съесть. Ускоряет культивацию и закаляет тело. */
 public class SpiritHerbItem extends ItemNameBlockItem {
-    public enum Kind { MOON_ORCHID, BLOOD_GINSENG, ICE_LOTUS, FLAME_LILY, SKY_PEONY, GHOST_MUSHROOM, SNOW_CHRYSANTHEMUM, SUN_GRASS }
+    public enum Kind { MOON_ORCHID, BLOOD_GINSENG, ICE_LOTUS, FLAME_LILY, SKY_PEONY, GHOST_MUSHROOM, SNOW_CHRYSANTHEMUM, SUN_GRASS,
+        EIGHT_PETAL_LOTUS, WIND_REED, STAR_MOSS, DRAGON_FERN, JADE_GINSENG, FROST_CRYSTAL_FLOWER, SAND_SUNBLOOM, NIGHT_POISON_LILY }
 
     private final Kind kind;
 
@@ -79,6 +80,14 @@ public class SpiritHerbItem extends ItemNameBlockItem {
                     SoulManager.addXp(p, d, 15 + d.level, false);
                     p.getFoodData().eat(4, 0.6f);
                 }
+                case EIGHT_PETAL_LOTUS -> { d.bodyTempering += 15; SoulManager.addXp(p, d, 150 + d.level * 8, true); p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 3600, 0)); }
+                case WIND_REED -> p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1200, 1));
+                case STAR_MOSS -> { d.mana = d.maxMana(); p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 2400, 0)); }
+                case DRAGON_FERN -> { d.bodyTempering += 10; p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 1)); }
+                case JADE_GINSENG -> { p.heal(p.getMaxHealth() * 0.5f); SoulManager.addXp(p, d, 80 + d.level * 5, true); }
+                case FROST_CRYSTAL_FLOWER -> { d.bodyTempering += 12; p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 1)); }
+                case SAND_SUNBLOOM -> { p.getFoodData().eat(8, 1f); SoulManager.addXp(p, d, 30 + d.level * 2, false); }
+                case NIGHT_POISON_LILY -> { p.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0)); SoulManager.addXp(p, d, 120 + d.level * 6, true); }
             }
             SoulFX.spiral(p.serverLevel(), p.position(), 1.0, 2.2, 30, kind == Kind.BLOOD_GINSENG ? 0xFF3355 : kind == Kind.FLAME_LILY ? 0xFF8C1A : 0xBFF6FF, 0);
             SoulManager.sync(p);

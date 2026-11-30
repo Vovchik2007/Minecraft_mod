@@ -43,6 +43,7 @@ public class BeastSpawner {
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator()) continue;
             trySpawnAround(level, p);
+            ForestLords.check(level, p);
         }
     }
 

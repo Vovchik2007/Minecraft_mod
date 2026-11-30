@@ -2,6 +2,7 @@ package com.soulcontinent.block.entity;
 
 import com.soulcontinent.item.BeastCoreItem;
 import com.soulcontinent.item.PillItem;
+import com.soulcontinent.item.SpiritHerbItem;
 import com.soulcontinent.particle.SoulParticleOptions;
 import com.soulcontinent.registry.ModBlockEntities;
 import com.soulcontinent.registry.ModItems;
@@ -58,7 +59,7 @@ public class AlchemyCauldronBlockEntity extends BlockEntity {
         return i instanceof BeastCoreItem || i == ModItems.MOON_ORCHID.get() || i == ModItems.BLOOD_GINSENG.get() || i == ModItems.ICE_LOTUS.get()
                 || i == ModItems.FLAME_LILY.get() || i == ModItems.SKY_PEONY.get() || i == ModItems.GHOST_MUSHROOM.get()
                 || i == ModItems.SNOW_CHRYSANTHEMUM.get() || i == ModItems.SUN_GRASS.get() || i == ModItems.BEAST_BLOOD.get()
-                || i == ModItems.SOUL_CRYSTAL.get();
+                || i == ModItems.SOUL_CRYSTAL.get() || i instanceof SpiritHerbItem || i instanceof com.soulcontinent.item.BeastPartItem;
     }
 
     public static boolean hasHeat(Level level, BlockPos pos) {
@@ -134,6 +135,14 @@ public class AlchemyCauldronBlockEntity extends BlockEntity {
 
     /** Рецепты (порядок ингредиентов не важен). */
     public PillItem.Kind recipe() {
+        // v4: новые рецепты (проверяются первыми — они требуют редких трав и частей зверей)
+        if (count(ModItems.EIGHT_PETAL_LOTUS.get()) > 0 && count(ModItems.DRAGON_FERN.get()) > 0 && maxCore() >= 4) return PillItem.Kind.DIVINE_ESSENCE;
+        if (count(ModItems.STAR_MOSS.get()) > 0 && (count(ModItems.INK_SAC_ABYSS.get()) > 0 || count(ModItems.SEA_PEARL.get()) > 0)) return PillItem.Kind.CLEAR_MIND;
+        if (count(ModItems.JADE_GINSENG.get()) > 0 && (count(ModItems.SHELL_FRAGMENT.get()) > 0 || count(ModItems.SERPENT_SCALE.get()) > 0)) return PillItem.Kind.IRON_SKIN;
+        if (count(ModItems.WIND_REED.get()) > 0 && count(ModItems.SPIRIT_FEATHER.get()) > 0) return PillItem.Kind.WIND_STEP;
+        if (count(ModItems.FROST_CRYSTAL_FLOWER.get()) > 0 && count(ModItems.CRYSTAL_SHARD.get()) > 0 && maxCore() >= 2) return PillItem.Kind.MERIDIAN_EXPANSION;
+        if ((count(ModItems.BEAST_FANG.get()) > 0 || count(ModItems.BEAST_CLAW.get()) > 0) && count(ModItems.SAND_SUNBLOOM.get()) > 0) return PillItem.Kind.BONE_FORGING;
+        if (count(ModItems.NIGHT_POISON_LILY.get()) > 0 && count(ModItems.VENOM_STINGER.get()) > 0) return PillItem.Kind.BODY_TEMPERING;
         if (count(ModItems.FLAME_LILY.get()) > 0 && count(ModItems.SKY_PEONY.get()) > 0 && maxCore() >= 3) return PillItem.Kind.BREAKTHROUGH;
         if (count(ModItems.ICE_LOTUS.get()) > 0 && maxCore() >= 2) return PillItem.Kind.MERIDIAN;
         if (count(ModItems.SNOW_CHRYSANTHEMUM.get()) > 0 && count(ModItems.BEAST_BLOOD.get()) > 0) return PillItem.Kind.BODY_TEMPERING;

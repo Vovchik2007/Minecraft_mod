@@ -32,6 +32,12 @@ public class PillBookScreen extends Screen {
         recipes.add(new Recipe(PillItem.Kind.BODY_TEMPERING, List.of(st(ModItems.SNOW_CHRYSANTHEMUM.get()), st(ModItems.BEAST_BLOOD.get())), "tempering"));
         recipes.add(new Recipe(PillItem.Kind.MERIDIAN, List.of(st(ModItems.ICE_LOTUS.get()), core(2)), "meridian"));
         recipes.add(new Recipe(PillItem.Kind.BREAKTHROUGH, List.of(st(ModItems.FLAME_LILY.get()), st(ModItems.SKY_PEONY.get()), core(3)), "breakthrough"));
+        recipes.add(new Recipe(PillItem.Kind.CLEAR_MIND, List.of(st(ModItems.STAR_MOSS.get()), st(ModItems.INK_SAC_ABYSS.get())), "clear_mind"));
+        recipes.add(new Recipe(PillItem.Kind.IRON_SKIN, List.of(st(ModItems.JADE_GINSENG.get()), st(ModItems.SHELL_FRAGMENT.get())), "iron_skin"));
+        recipes.add(new Recipe(PillItem.Kind.WIND_STEP, List.of(st(ModItems.WIND_REED.get()), st(ModItems.SPIRIT_FEATHER.get())), "wind_step"));
+        recipes.add(new Recipe(PillItem.Kind.MERIDIAN_EXPANSION, List.of(st(ModItems.FROST_CRYSTAL_FLOWER.get()), st(ModItems.CRYSTAL_SHARD.get()), core(2)), "meridian_expansion"));
+        recipes.add(new Recipe(PillItem.Kind.BONE_FORGING, List.of(st(ModItems.BEAST_FANG.get()), st(ModItems.SAND_SUNBLOOM.get())), "bone_forging"));
+        recipes.add(new Recipe(PillItem.Kind.DIVINE_ESSENCE, List.of(st(ModItems.EIGHT_PETAL_LOTUS.get()), st(ModItems.DRAGON_FERN.get()), core(4)), "divine_essence"));
     }
 
     private static ItemStack st(net.minecraft.world.item.Item i) {

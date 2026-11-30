@@ -26,6 +26,7 @@ public class SoulCommand {
         d.register(Commands.literal("soul")
                 .then(Commands.literal("info").executes(c -> info(c, c.getSource().getPlayerOrException())))
                 .then(Commands.literal("where").executes(SoulCommand::where))
+                .then(Commands.literal("floating").executes(c -> { c.getSource().sendSuccess(() -> com.soulcontinent.world.FloatingCity.status(c.getSource().getLevel()), false); return 1; }))
                 .then(Commands.literal("refuse").executes(c -> { com.soulcontinent.soul.SoulManager.refuseSoul(c.getSource().getPlayerOrException()); return 1; }))
                 .then(Commands.literal("awaken").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("soul", StringArgumentType.word())

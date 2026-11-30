@@ -148,11 +148,11 @@ public class SpiritBeastEntity extends PathfinderMob {
     private void addBeastGoals() {
         if (species.aquatic()) {
             // Водные звери: плавают, нападают в воде, не выходят на сушу
-            this.moveControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl(this, 85, 10, 0.1f, 0.5f, true);
+            this.moveControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl(this, 85, 10, 0.02f, 0.1f, true);
             this.lookControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl(this, 10);
             this.setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0f);
             this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.3, true));
-            this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.RandomSwimmingGoal(this, 1.0, 20));
+            this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.RandomSwimmingGoal(this, 1.0, 10));
             this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
             this.targetSelector.addGoal(1, new SameSpeciesHurtGoal(this));
             this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
@@ -505,6 +505,42 @@ public class SpiritBeastEntity extends PathfinderMob {
         }
     }
 
+    /** Части зверя: зависят от вида; чем старше зверь, тем больше и тем выше шанс редких частей. */
+    private java.util.List<ItemStack> speciesLoot() {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>();
+        int tier = RingAge.tier(getBeastAge());
+        int n = 1 + random.nextInt(1 + tier);
+        String id = species.id;
+        java.util.function.Consumer<net.minecraft.world.item.Item> add = it -> out.add(new ItemStack(it, n));
+        switch (species.body) {
+            case BIRD -> add.accept(ModItems.SPIRIT_FEATHER.get());
+            case SERPENT, CENTIPEDE -> add.accept(ModItems.SERPENT_SCALE.get());
+            case SPIDER -> add.accept(ModItems.SPIRIT_SILK.get());
+            case SCORPION, CRAB -> add.accept(ModItems.SHELL_FRAGMENT.get());
+            case FISH, WHALE -> add.accept(ModItems.SERPENT_SCALE.get());
+            case SQUID -> add.accept(ModItems.INK_SAC_ABYSS.get());
+            case BIPED -> add.accept(ModItems.BEAST_CLAW.get());
+            default -> add.accept(random.nextBoolean() ? ModItems.BEAST_FANG.get() : ModItems.SPIRIT_PELT.get());
+        }
+        if (species.has(BeastSpecies.Ability.STING) || id.contains("scorpion") || id.contains("centipede") || id.contains("spider") || id.contains("mandala"))
+            add.accept(ModItems.VENOM_STINGER.get());
+        if (species.external == BeastSpecies.External.HORNS || id.contains("rhino") || id.contains("unicorn") || id.contains("bull"))
+            add.accept(ModItems.SPIRIT_HORN.get());
+        if (species.external == BeastSpecies.External.SHELL) add.accept(ModItems.SHELL_FRAGMENT.get());
+        if (id.contains("crystal") || id.contains("ice") || id.contains("frost")) add.accept(ModItems.CRYSTAL_SHARD.get());
+        if (id.contains("bear") || id.contains("tiger") || id.contains("lion") || id.contains("leopard") || id.contains("wolf")) add.accept(ModItems.BEAST_CLAW.get());
+        if (species.aquatic() && random.nextFloat() < 0.15f + tier * 0.1f) out.add(new ItemStack(ModItems.SEA_PEARL.get()));
+        if (id.contains("dragon") && random.nextFloat() < 0.3f + tier * 0.15f) out.add(new ItemStack(ModItems.DRAGON_SCALE.get(), 1 + tier / 2));
+        if (id.contains("phoenix") && random.nextFloat() < 0.25f + tier * 0.12f) out.add(new ItemStack(ModItems.PHOENIX_PLUME.get()));
+        if (id.contains("phoenix") && random.nextFloat() < 0.03f * (tier + 1)) out.add(new ItemStack(ModItems.PHOENIX_FEATHER.get()));
+        if (RingAge.golden(getBeastAge())) {
+            out.add(new ItemStack(ModItems.DIVINE_ESSENCE_PILL.get()));
+            out.add(new ItemStack(ModItems.SECRET_MANUAL.get()));
+            out.add(new ItemStack(ModItems.BEAST_CORES.get(4).get(), 3));
+        }
+        return out;
+    }
+
     @Override
     public boolean canBreatheUnderwater() {
         return species.aquatic() || super.canBreatheUnderwater();
@@ -737,6 +773,7 @@ public class SpiritBeastEntity extends PathfinderMob {
     public void die(DamageSource source) {
         super.die(source);
         if (!(level() instanceof ServerLevel sl)) return;
+        com.soulcontinent.world.ForestLords.onDeath(sl, this);
         int age = getBeastAge();
         SoulRingEntity ring = new SoulRingEntity(com.soulcontinent.registry.ModEntities.SOUL_RING.get(), sl);
         ring.setRingAge(age);
@@ -767,6 +804,8 @@ public class SpiritBeastEntity extends PathfinderMob {
         if (random.nextFloat() < 0.5f + tier * 0.1f) spawnAtLocation(new ItemStack(ModItems.BEAST_HIDE.get(), 1 + random.nextInt(1 + tier)));
         if (tier >= 2) spawnAtLocation(new ItemStack(ModItems.BEAST_BLOOD.get(), 1 + random.nextInt(tier)));
         if (tier >= 1 && random.nextFloat() < 0.3f + tier * 0.15f) spawnAtLocation(new ItemStack(ModItems.SOUL_CRYSTAL.get(), 1 + random.nextInt(tier + 1)));
+        // Особая добыча каждого вида (части зверя)
+        for (ItemStack part : speciesLoot()) if (!part.isEmpty()) spawnAtLocation(part);
         if (getMutation() != Mutation.NONE) {
             spawnAtLocation(new ItemStack(ModItems.SOUL_CRYSTAL.get(), 2 + random.nextInt(3)));
             spawnAtLocation(new ItemStack(ModItems.BEAST_CORES.get(Math.min(4, tier + 1)).get()));

@@ -28,7 +28,8 @@ import java.util.Locale;
  */
 public class PillItem extends Item {
     public enum Kind {
-        SOUL_POWER(0x7FD8FF), MERIDIAN(0xFFD040), RECOVERY(0x7CF09A), BODY_TEMPERING(0xFF7A50), BREAKTHROUGH(0xC070FF);
+        SOUL_POWER(0x7FD8FF), MERIDIAN(0xFFD040), RECOVERY(0x7CF09A), BODY_TEMPERING(0xFF7A50), BREAKTHROUGH(0xC070FF),
+        CLEAR_MIND(0x9AB8FF), IRON_SKIN(0xB0B8C8), WIND_STEP(0x9AFFD0), MERIDIAN_EXPANSION(0xFF9AE0), BONE_FORGING(0xF0E6C8), DIVINE_ESSENCE(0xFFE860);
 
         public final int color;
 
@@ -55,6 +56,12 @@ public class PillItem extends Item {
             case RECOVERY -> ModItems.RECOVERY_PILL.get();
             case BODY_TEMPERING -> ModItems.TEMPERING_PILL.get();
             case BREAKTHROUGH -> ModItems.BREAKTHROUGH_PILL.get();
+            case CLEAR_MIND -> ModItems.CLEAR_MIND_PILL.get();
+            case IRON_SKIN -> ModItems.IRON_SKIN_PILL.get();
+            case WIND_STEP -> ModItems.WIND_STEP_PILL.get();
+            case MERIDIAN_EXPANSION -> ModItems.MERIDIAN_EXPANSION_PILL.get();
+            case BONE_FORGING -> ModItems.BONE_FORGING_PILL.get();
+            case DIVINE_ESSENCE -> ModItems.DIVINE_ESSENCE_PILL.get();
         };
         ItemStack s = new ItemStack(item, count);
         s.getOrCreateTag().putInt("Grade", grade);
@@ -104,6 +111,38 @@ public class PillItem extends Item {
                     d.bodyTempering += (int) (12 * m);
                     p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, (int) (600 * m), Math.min(2, g / 2)));
                     p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, (int) (600 * m), Math.min(2, g / 2)));
+                }
+                case CLEAR_MIND -> {
+                    d.mana = d.maxMana();
+                    p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, (int) (2400 * m), Math.min(2, g / 2)));
+                    p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, (int) (2400 * m), 0));
+                    SoulManager.addXp(p, d, (60 + d.level * 4) * m, true);
+                }
+                case IRON_SKIN -> {
+                    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, (int) (1800 * m), Math.min(3, 1 + g / 2)));
+                    p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, (int) (1800 * m), Math.min(4, 1 + g)));
+                }
+                case WIND_STEP -> {
+                    p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, (int) (3600 * m), Math.min(3, 1 + g / 2)));
+                    p.addEffect(new MobEffectInstance(MobEffects.JUMP, (int) (3600 * m), Math.min(2, g / 2)));
+                    p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, (int) (1200 * m), 0));
+                }
+                case MERIDIAN_EXPANSION -> {
+                    d.breakthroughTicks = Math.max(d.breakthroughTicks, (int) (24000 * m));
+                    d.bodyTempering += (int) (8 * m);
+                    p.sendSystemMessage(Component.translatable("msg.soulcontinent.breakthrough").withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
+                case BONE_FORGING -> {
+                    d.bodyTempering += (int) (25 * m);
+                    p.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, (int) (6000 * m), Math.min(4, 1 + g)));
+                }
+                case DIVINE_ESSENCE -> {
+                    SoulManager.addXp(p, d, (600 + d.level * 30) * m, true);
+                    d.bodyTempering += (int) (20 * m);
+                    if (d.awakened && d.innate < 10 && p.getRandom().nextInt(100) < 20 + g * 15) {
+                        d.innate++;
+                        p.sendSystemMessage(Component.translatable("msg.soulcontinent.innate_up", d.innate).withStyle(ChatFormatting.GOLD));
+                    }
                 }
                 case BREAKTHROUGH -> {
                     d.breakthroughTicks = Math.max(d.breakthroughTicks, (int) (6000 * m));

@@ -55,6 +55,10 @@ public final class ClientFx {
                 }
                 return;
             }
+            case SPIRAL -> {
+                // вспышка экрана у самого мастера на сильных навыках
+                if (mc.player != null && p.entityId == mc.player.getId() && p.data >= 4) SkillFxPlus.flash(p.color, Math.min(1f, 0.35f + p.data * 0.08f));
+            }
             case ULTIMATE -> {
                 UltimateClient.start(p);
                 return;
@@ -231,6 +235,8 @@ public final class ClientFx {
                 }
             }
             case SOUL_RISE -> SoulRiseRenderer.render(p, pose, buf, age, t, partial);
+            case FLOAT_RISE, FLOAT_SINK -> FloatingIslandFx.render(p, pose, buf, age, t, p.type == SoulFX.Fx.FLOAT_RISE);
+            case SPIRAL -> SkillFxPlus.spiral(p, pose, buf, age, t);
             case WAVE -> {
                 // Накатывающая волна у Острова Бога Моря: стена воды сходится к игроку
                 float r = p.scale * (1 - t) + 1.5f;

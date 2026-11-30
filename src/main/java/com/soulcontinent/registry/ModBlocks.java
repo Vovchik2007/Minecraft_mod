@@ -52,6 +52,23 @@ public class ModBlocks {
     public static final RegistryObject<Block> SUN_GRASS = BLOCKS.register("sun_grass",
             () -> new SpiritHerbBlock(() -> MobEffects.SATURATION, 40, herbProps(7)));
 
+    // v4: новые духовные травы
+    public static final RegistryObject<Block> EIGHT_PETAL_LOTUS = BLOCKS.register("eight_petal_lotus",
+            () -> new SpiritHerbBlock(() -> MobEffects.FIRE_RESISTANCE, 120, herbProps(12)));
+    public static final RegistryObject<Block> WIND_REED = BLOCKS.register("wind_reed",
+            () -> new SpiritHerbBlock(() -> MobEffects.MOVEMENT_SPEED, 120, herbProps(4)));
+    public static final RegistryObject<Block> STAR_MOSS = BLOCKS.register("star_moss",
+            () -> new SpiritHerbBlock(() -> MobEffects.NIGHT_VISION, 120, herbProps(10)));
+    public static final RegistryObject<Block> DRAGON_FERN = BLOCKS.register("dragon_fern",
+            () -> new SpiritHerbBlock(() -> MobEffects.DAMAGE_BOOST, 120, herbProps(8)));
+    public static final RegistryObject<Block> JADE_GINSENG = BLOCKS.register("jade_ginseng",
+            () -> new SpiritHerbBlock(() -> MobEffects.REGENERATION, 120, herbProps(6)));
+    public static final RegistryObject<Block> FROST_CRYSTAL_FLOWER = BLOCKS.register("frost_crystal_flower",
+            () -> new SpiritHerbBlock(() -> MobEffects.DAMAGE_RESISTANCE, 120, herbProps(12)));
+    public static final RegistryObject<Block> SAND_SUNBLOOM = BLOCKS.register("sand_sunbloom",
+            () -> new SpiritHerbBlock(() -> MobEffects.SATURATION, 120, herbProps(9)));
+    public static final RegistryObject<Block> NIGHT_POISON_LILY = BLOCKS.register("night_poison_lily",
+            () -> new SpiritHerbBlock(() -> MobEffects.POISON, 120, herbProps(7)));
     // Духовные деревья лесов зверей духа
     public static final RegistryObject<Block> SPIRIT_LOG = BLOCKS.register("spirit_log",
             () -> new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)

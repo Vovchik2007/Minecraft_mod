@@ -49,7 +49,7 @@ public class ClientSetup {
         e.registerEntityRenderer(ModEntities.NEEDLE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerBlockEntityRenderer(com.soulcontinent.registry.ModBlockEntities.CAULDRON.get(), CauldronRenderer::new);
         e.registerEntityRenderer(ModEntities.SOUL_RING.get(), SoulRingRenderer::new);
-        e.registerEntityRenderer(ModEntities.TRADER.get(), net.minecraft.client.renderer.entity.WanderingTraderRenderer::new);
+        e.registerEntityRenderer(ModEntities.TRADER.get(), SoulTraderRenderer::new);
         e.registerEntityRenderer(ModEntities.SOUL_BOLT.get(), SoulBoltRenderer::new);
         e.registerEntityRenderer(ModEntities.SHOCKWAVE.get(), ShockwaveRenderer::new);
     }

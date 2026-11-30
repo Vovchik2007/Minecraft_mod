@@ -61,7 +61,10 @@ public enum BeastSpecies {
     ABYSS_RAY("abyss_ray", FISH, 2.0f, 0.5f, 34, 6.0, 1.0, 0x2A3A50, 500, 100, SoulBoneType.EXTERNAL, WINGS, SEA, LIGHTNING),
     LANTERN_JELLY("lantern_jelly", SQUID, 0.9f, 1.2f, 16, 4.0, 0.6, 0xB48CFF, 800, 10, SoulBoneType.HEAD, LEGS, SEA, LIGHTNING, POISON_SPIT),
     GOLDEN_KOI("golden_koi", FISH, 0.7f, 0.6f, 12, 2.0, 1.0, 0xFFAA28, 1000000, 10, SoulBoneType.LEFT_LEG, TAIL, SEA, BLINK),
-    SEA_CRAB("sea_crab", CRAB, 1.8f, 1.0f, 70, 9.0, 0.24, 0xC83C28, 300, 1000, SoulBoneType.EXTERNAL, SHELL, SPIDERV, SHELL_GUARD, CHARGE);
+    SEA_CRAB("sea_crab", CRAB, 1.8f, 1.0f, 70, 9.0, 0.24, 0xC83C28, 300, 1000, SoulBoneType.EXTERNAL, SHELL, SPIDERV, SHELL_GUARD, CHARGE),
+    // Звери Парящего города (только там)
+    CLOUD_KIRIN("cloud_kirin", QUAD, 1.4f, 1.7f, 90, 10.0, 0.34, 0xBFE8FF, 0, 10000, SoulBoneType.HEAD, HORNS, DRAGON, LIGHTNING, BLINK),
+    STORM_ROC("storm_roc", BIRD, 1.6f, 1.4f, 80, 10.5, 0.33, 0x8AA8FF, 0, 10000, SoulBoneType.EXTERNAL, WINGS, PHOENIX, DIVE, LIGHTNING);
 
     public enum Body { QUAD, BIPED, SERPENT, CENTIPEDE, SPIDER, SCORPION, BIRD, FISH, WHALE, SQUID, CRAB }
 
