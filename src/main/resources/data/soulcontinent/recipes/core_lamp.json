@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " I ",
+  "GCG",
+  " I "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_nugget"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "C": {
+   "tag": "soulcontinent:beast_cores"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:core_lamp",
+  "count": 1
+ }
+}

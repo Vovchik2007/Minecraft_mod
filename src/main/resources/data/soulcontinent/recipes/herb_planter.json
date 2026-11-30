@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "H H",
+  "TDT",
+  "TTT"
+ ],
+ "key": {
+  "H": {
+   "item": "soulcontinent:sun_grass"
+  },
+  "T": {
+   "item": "minecraft:terracotta"
+  },
+  "D": {
+   "item": "minecraft:dirt"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:herb_planter",
+  "count": 1
+ }
+}

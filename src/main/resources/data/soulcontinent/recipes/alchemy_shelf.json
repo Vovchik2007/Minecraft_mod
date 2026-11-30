@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PPP",
+  "BGB",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "B": {
+   "item": "minecraft:glass_bottle"
+  },
+  "G": {
+   "item": "soulcontinent:sun_grass"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:alchemy_shelf",
+  "count": 1
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": {
+    "min": 3,
+    "max": 7
+   },
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "soulcontinent:silver_soul_coin",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 4,
+        "max": 12
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "soulcontinent:sea_conch",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "soulcontinent:golden_koi_spawn_egg",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "soulcontinent:soul_crystal",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 4
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:prismarine_shard",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 2,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:heart_of_the_sea",
+     "weight": 1
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:nautilus_shell",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "soulcontinent:clear_sky_tea",
+     "weight": 6,
+     "functions": [
+      {
+       "function": "minecraft:set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "soulcontinent:mana_elixir",
+     "weight": 5
+    }
+   ]
+  }
+ ]
+}

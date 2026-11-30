@@ -80,6 +80,65 @@ public class ModBlocks {
     public static final RegistryObject<Block> SOUL_LANTERN = BLOCKS.register("soul_lantern",
             () -> new com.soulcontinent.block.DecorBlock(com.soulcontinent.block.DecorBlock.Kind.LANTERN, Block.box(3, 0, 3, 13, 15, 13),
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.8f).sound(SoundType.BAMBOO_WOOD).noOcclusion().lightLevel(s -> 15)));
+
+    // ---------------- v4: объёмные рабочие блоки
+    public static final RegistryObject<Block> SECT_BANNER = BLOCKS.register("sect_banner",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.SECT_BANNER, Block.box(5, 0, 5, 11, 16, 11),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.8f).sound(SoundType.WOOL).noOcclusion()));
+    public static final RegistryObject<Block> WAR_DRUM = BLOCKS.register("war_drum",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.WAR_DRUM, Block.box(2, 0, 2, 14, 14, 14),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(1.5f).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<Block> SPIRIT_FOUNTAIN = BLOCKS.register("spirit_fountain",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.SPIRIT_FOUNTAIN, Block.box(1, 0, 1, 15, 14, 15),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(2f).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 10)));
+    public static final RegistryObject<Block> WIND_CHIME = BLOCKS.register("wind_chime",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.WIND_CHIME, Block.box(4, 0, 4, 12, 16, 12),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.6f).sound(SoundType.BAMBOO_WOOD).noOcclusion()));
+    public static final RegistryObject<Block> ANCESTRAL_TABLET = BLOCKS.register("ancestral_tablet",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.ANCESTRAL_TABLET, Block.box(3, 0, 5, 13, 15, 11),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(1.5f).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 6)));
+    public static final RegistryObject<Block> LOTUS_POOL = BLOCKS.register("lotus_pool",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.LOTUS_POOL, Block.box(0, 0, 0, 16, 6, 16),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(2f).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 8)));
+    public static final RegistryObject<Block> ICE_BRAZIER = BLOCKS.register("ice_brazier",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.ICE_BRAZIER, Block.box(3, 0, 3, 13, 14, 13),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(1.5f).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 12)));
+    public static final RegistryObject<Block> HERB_PLANTER = BLOCKS.register("herb_planter",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.HERB_PLANTER, Block.box(2, 0, 2, 14, 12, 14),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1f).sound(SoundType.DECORATED_POT).noOcclusion()));
+    public static final RegistryObject<Block> GATHERING_ARRAY = BLOCKS.register("gathering_array",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.GATHERING_ARRAY, Block.box(0, 0, 0, 16, 3, 16),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(2f).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 9)));
+    public static final RegistryObject<Block> CORE_LAMP = BLOCKS.register("core_lamp",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.CORE_LAMP, Block.box(4, 0, 4, 12, 14, 12),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.8f).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 15)));
+    public static final RegistryObject<Block> RETURN_STONE = BLOCKS.register("return_stone",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.RETURN_STONE, Block.box(3, 0, 3, 13, 16, 13),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.EMERALD).strength(3f).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 7)));
+    public static final RegistryObject<Block> WEAPON_RACK = BLOCKS.register("weapon_rack",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.WEAPON_RACK, Block.box(1, 0, 5, 15, 16, 11),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<Block> TRAINING_DUMMY = BLOCKS.register("training_dummy",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.TRAINING_DUMMY, Block.box(4, 0, 4, 12, 16, 12),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1f).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<Block> STAR_GLOBE = BLOCKS.register("star_globe",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.STAR_GLOBE, Block.box(3, 0, 3, 13, 16, 13),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(2f).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 8)));
+    public static final RegistryObject<Block> BEAST_TRAP = BLOCKS.register("beast_trap",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.BEAST_TRAP, Block.box(0, 0, 0, 16, 4, 16),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f).sound(SoundType.METAL).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> ALCHEMY_SHELF = BLOCKS.register("alchemy_shelf",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.ALCHEMY_SHELF, Block.box(0, 0, 4, 16, 16, 12),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 4)));
+    public static final RegistryObject<Block> STONE_LANTERN = BLOCKS.register("stone_lantern",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.STONE_LANTERN, Block.box(3, 0, 3, 13, 16, 13),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2f).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 15)));
+    public static final RegistryObject<Block> GUARDIAN_STATUE = BLOCKS.register("guardian_statue",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.GUARDIAN_STATUE, Block.box(2, 0, 2, 14, 16, 14),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3f).sound(SoundType.STONE).noOcclusion()));
+    public static final RegistryObject<Block> GOD_ALTAR = BLOCKS.register("god_altar",
+            () -> new com.soulcontinent.block.FunctionBlock(com.soulcontinent.block.FunctionBlock.Kind.GOD_ALTAR, Block.box(0, 0, 0, 16, 14, 16),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(-1f, 3600000f).sound(SoundType.AMETHYST).noOcclusion().lightLevel(s -> 15)));
     public static final RegistryObject<Block> REBIRTH_ALTAR = BLOCKS.register("rebirth_altar",
             () -> new com.soulcontinent.block.RitualAltarBlock(com.soulcontinent.block.RitualAltarBlock.Kind.REBIRTH,
                     BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(5f, 1200f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion().lightLevel(s -> 12)));

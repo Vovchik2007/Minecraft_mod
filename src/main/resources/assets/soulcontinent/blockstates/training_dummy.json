@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/training_dummy"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/training_dummy",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/training_dummy",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/training_dummy",
+   "y": 270
+  }
+ }
+}

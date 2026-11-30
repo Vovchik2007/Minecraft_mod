@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "HHH",
+  "PCP",
+  "PPP"
+ ],
+ "key": {
+  "H": {
+   "item": "soulcontinent:beast_hide"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "C": {
+   "item": "soulcontinent:soul_crystal"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:war_drum",
+  "count": 1
+ }
+}

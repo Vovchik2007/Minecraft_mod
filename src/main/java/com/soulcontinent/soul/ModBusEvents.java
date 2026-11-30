@@ -22,6 +22,7 @@ public class ModBusEvents {
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent event) {
         for (var b : ModEntities.BEASTS.values()) event.put(b.get(), SpiritBeastEntity.createAttributes().build());
+        event.put(ModEntities.TRADER.get(), net.minecraft.world.entity.Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.5).build());
     }
 
     @SubscribeEvent

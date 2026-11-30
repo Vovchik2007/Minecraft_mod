@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/wind_chime"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/wind_chime",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/wind_chime",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/wind_chime",
+   "y": 270
+  }
+ }
+}

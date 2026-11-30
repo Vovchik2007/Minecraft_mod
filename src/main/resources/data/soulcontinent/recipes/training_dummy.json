@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " H ",
+  "SBS",
+  " S "
+ ],
+ "key": {
+  "H": {
+   "item": "minecraft:hay_block"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "B": {
+   "item": "soulcontinent:beast_hide"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:training_dummy",
+  "count": 1
+ }
+}

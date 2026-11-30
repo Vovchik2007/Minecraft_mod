@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " G ",
+  "GCG",
+  " B "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "C": {
+   "item": "minecraft:compass"
+  },
+  "B": {
+   "item": "minecraft:lapis_block"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:star_globe",
+  "count": 1
+ }
+}

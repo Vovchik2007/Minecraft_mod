@@ -34,7 +34,7 @@ public class CityFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = ctx.level();
         int x0 = ctx.origin().getX() & ~15, z0 = ctx.origin().getZ() & ~15;
         ContinentLayout.City city = ContinentLayout.cityAt(x0 + 8, z0 + 8, 100);
-        if (city == null) return false;
+        if (city == null) return com.soulcontinent.world.SpecialStructures.place(level, x0, z0);
         CityPlan plan = CityPlan.of(city);
         Builder b = new Builder(level, plan);
         for (int dx = 0; dx < 16; dx++) {
@@ -118,6 +118,13 @@ public class CityFeature extends Feature<NoneFeatureConfiguration> {
                 case INN -> house(a, b, 2, 3, 20, 19, 9, true, Job.INN, h);
                 case BARRACKS -> house(a, b, 1, 3, 21, 18, 6, false, Job.ARMORER, h);
                 case SHOP -> shop(a, b, h);
+                case ALCHEMY_HALL -> alchemyHall(a, b, h);
+                case RITUAL_TEMPLE -> ritualTemple(a, b, h);
+                case MARKET -> market(a, b, h);
+                case LIBRARY -> library(a, b, h);
+                case ACADEMY -> academy(a, b, h);
+                case HUNTER_GUILD -> hunterGuild(a, b, h);
+                case TEAHOUSE -> teahouse(a, b, h);
                 case SMITHY -> house(a, b, 3, 4, 19, 17, 6, false, Job.SMITH, h);
                 case MANOR -> manor(a, b, h);
                 case PAGODA -> pagoda(a - 11, b - 11, 5, 5, base, h);
@@ -241,25 +248,10 @@ public class CityFeature extends Feature<NoneFeatureConfiguration> {
                 case PORT -> lighthouse(lx, lz, d);
                 case BORDER -> watchtower(lx, lz, d);
             }
-            // Алтарь пробуждения у всех городов — на южном краю площади
-            if (lx == 0 && lz == (int) plan.plazaRadius - 4) {
-                set(base - 1, Blocks.CHISELED_DEEPSLATE.defaultBlockState());
-                set(base, ModBlocks.AWAKENING_ALTAR.get().defaultBlockState());
-            }
             int pr = (int) plan.plazaRadius;
-            // Котёл алхимии над костром и фонари души рядом с алтарём
-            if (lx == -4 && lz == pr - 4) {
-                set(base, Blocks.CAMPFIRE.defaultBlockState());
-                set(base + 1, ModBlocks.ALCHEMY_CAULDRON.get().defaultBlockState());
-            }
-            if (lx == 4 && lz == pr - 4) set(base, ModBlocks.MEDITATION_CUSHION.get().defaultBlockState());
-            if (lx == 5 && lz == pr - 3) set(base, ModBlocks.INCENSE_BURNER.get().defaultBlockState());
+            // Фонари души и статуи-стражи по краю площади (алтари и котлы — в особых зданиях города)
             if (Math.abs(lx) == 2 && lz == pr - 2) set(base, ModBlocks.SOUL_LANTERN.get().defaultBlockState());
-            // Ритуальные алтари — в святых городах и в Городе Истоков
-            if ((c.style() == com.soulcontinent.world.ContinentLayout.Style.HOLY || c.index() == 0) && lz == pr - 8) {
-                if (lx == -7) { set(base - 1, Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState()); set(base, ModBlocks.REBIRTH_ALTAR.get().defaultBlockState()); }
-                if (lx == 7) { set(base - 1, Blocks.CHISELED_DEEPSLATE.defaultBlockState()); set(base, ModBlocks.SHATTER_ALTAR.get().defaultBlockState()); }
-            }
+            if (Math.abs(lx) == 6 && Math.abs(lz) == pr - 5) set(base, ModBlocks.GUARDIAN_STATUE.get().defaultBlockState());
             if (lx == 3 && lz == pr - 6 && ((c.index() & 1) == 0)) spawnGolem();
         }
 
@@ -512,6 +504,127 @@ public class CityFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 if (b == 3 && a != 11 && (a % 3 != 0)) set(base, Blocks.BARREL.defaultBlockState());
             }
+        }
+
+        // ================================================================ особые здания
+
+        /** Зал алхимии: котлы над огнём, полки трав, курильницы, книга рецептов, алхимик-торговец. */
+        void alchemyHall(int a, int b, long h) {
+            groundLot(a, b, h);
+            if (a == 11 && b < 3) set(base - 1, p.avenue());
+            houseShell(a, b, 3, 3, 19, 19, base, 7, false, Job.NONE, h, true);
+            if (a <= 3 || a >= 19 || b <= 3 || b >= 19) return;
+            if (b == 15 && (a == 6 || a == 11 || a == 16)) { set(base - 1, Blocks.MAGMA_BLOCK.defaultBlockState()); set(base, ModBlocks.ALCHEMY_CAULDRON.get().defaultBlockState()); }
+            if (b == 18 && a >= 5 && a <= 17) set(base, ModBlocks.ALCHEMY_SHELF.get().defaultBlockState());
+            if (a == 4 && b >= 6 && b <= 12 && b % 2 == 0) set(base, ModBlocks.HERB_PLANTER.get().defaultBlockState());
+            if (a == 18 && b >= 6 && b <= 12 && b % 2 == 0) set(base, Blocks.BREWING_STAND.defaultBlockState());
+            if (a == 9 && b == 9) set(base, ModBlocks.INCENSE_BURNER.get().defaultBlockState());
+            if (a == 13 && b == 9) chest(base, "chests/alchemy");
+            if (a == 11 && b == 7) spawnTrader(base, 0);
+            if ((a == 6 || a == 16) && b == 6) set(base, Blocks.LECTERN.defaultBlockState());
+        }
+
+        /** Храм ритуалов: алтари перерождения и разрушения колец, подушки медитации, массив сбора души. */
+        void ritualTemple(int a, int b, long h) {
+            groundLot(a, b, h);
+            if (a == 11 && b < 2) set(base - 1, p.avenue());
+            houseShell(a, b, 2, 2, 20, 20, base, 10, false, Job.NONE, h, true);
+            if (a <= 2 || a >= 20 || b <= 2 || b >= 20) return;
+            double d = Math.sqrt((a - 11) * (a - 11) + (b - 13) * (b - 13));
+            if (Math.abs(d - 5) < 0.5) set(base - 1, ModBlocks.SOUL_STONE_GLOWING.get().defaultBlockState());
+            if (a == 7 && b == 13) { set(base - 1, Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState()); set(base, ModBlocks.REBIRTH_ALTAR.get().defaultBlockState()); }
+            if (a == 15 && b == 13) { set(base - 1, Blocks.CHISELED_DEEPSLATE.defaultBlockState()); set(base, ModBlocks.SHATTER_ALTAR.get().defaultBlockState()); }
+            if (a == 11 && b == 13) set(base, ModBlocks.GATHERING_ARRAY.get().defaultBlockState());
+            if (b == 18 && a % 3 == 0) set(base, ModBlocks.MEDITATION_CUSHION.get().defaultBlockState());
+            if ((a == 4 || a == 18) && b == 17) set(base, ModBlocks.INCENSE_BURNER.get().defaultBlockState());
+            if ((a == 4 || a == 18) && (b == 5 || b == 10)) { fill(base, base + 8, p.palacePillar()); set(base + 4, p.glow()); }
+            if (a == 11 && b == 18) set(base, ModBlocks.ANCESTRAL_TABLET.get().defaultBlockState());
+        }
+
+        /** Рынок: ряды прилавков с навесами и торговцы разных товаров. */
+        void market(int a, int b, long h) {
+            set(base - 1, ((a + b) & 3) == 0 ? p.streetAlt() : p.street());
+            fill(base, base + 6, Blocks.AIR.defaultBlockState());
+            int row = (b - 2) % 7;
+            boolean stall = a >= 2 && a <= 20 && b >= 2 && b <= 20 && (a - 2) % 6 < 5;
+            if (!stall) return;
+            int col = (a - 2) % 6;
+            if (row == 0 && (col == 0 || col == 4)) fill(base, base + 2, p.lampPost());
+            if (row <= 2) {
+                BlockState wool = switch ((int) (((a - 2) / 6 + (b - 2) / 7 + h) & 3)) {
+                    case 0 -> Blocks.RED_WOOL.defaultBlockState();
+                    case 1 -> Blocks.BLUE_WOOL.defaultBlockState();
+                    case 2 -> Blocks.YELLOW_WOOL.defaultBlockState();
+                    default -> Blocks.CYAN_WOOL.defaultBlockState();
+                };
+                set(base + 3, ((a + b) & 1) == 0 ? wool : Blocks.WHITE_WOOL.defaultBlockState());
+            }
+            if (row == 1 && col >= 1 && col <= 3) set(base, col == 2 ? Blocks.BARREL.defaultBlockState() : Blocks.SPRUCE_SLAB.defaultBlockState());
+            if (row == 2 && col == 2) spawnTrader(base, (int) Math.floorMod(((a - 2) / 6) * 3 + (b - 2) / 7 + h, 5));
+        }
+
+        /** Библиотека: стеллажи, кафедры, свитки — трактаты техник в сундуках. */
+        void library(int a, int b, long h) {
+            groundLot(a, b, h);
+            if (a == 11 && b < 3) set(base - 1, p.avenue());
+            houseShell(a, b, 3, 3, 19, 19, base, 9, true, Job.NONE, h, false);
+            if (a <= 3 || a >= 19 || b <= 3 || b >= 19) return;
+            if ((b == 7 || b == 11 || b == 15) && a >= 5 && a <= 17 && a != 11) { fill(base, base + 2, Blocks.BOOKSHELF.defaultBlockState()); fill(base + 5, base + 7, Blocks.BOOKSHELF.defaultBlockState()); }
+            if (a == 11 && b == 17) set(base, Blocks.LECTERN.defaultBlockState());
+            if ((a == 5 || a == 17) && b == 17) chest(base, "chests/library");
+            if (a == 11 && b == 5) set(base, ModBlocks.STAR_GLOBE.get().defaultBlockState());
+            if (a == 9 && b == 5) spawnTrader(base, 3);
+        }
+
+        /** Академия мастеров души: площадка с манекенами, стойки оружия, тренировочный зал. */
+        void academy(int a, int b, long h) {
+            set(base - 1, ((a + b) % 4 == 0) ? p.plazaAccent() : Blocks.PACKED_MUD.defaultBlockState());
+            fill(base, base + 8, Blocks.AIR.defaultBlockState());
+            boolean edge = a == 1 || a == 21 || b == 1 || b == 21;
+            if (edge && !(b == 1 && a >= 9 && a <= 13)) { set(base, p.lampPost()); if ((a + b) % 4 == 0) { fill(base, base + 2, p.pillar()); set(base + 3, p.lamp()); } }
+            if (b >= 4 && b <= 10 && a >= 4 && a <= 18 && a % 3 == 1 && b % 3 == 1) set(base, ModBlocks.TRAINING_DUMMY.get().defaultBlockState());
+            if (b == 19 && a >= 3 && a <= 19 && a % 2 == 1) set(base, ModBlocks.WEAPON_RACK.get().defaultBlockState());
+            if (b == 15 && (a == 5 || a == 17)) set(base, ModBlocks.WAR_DRUM.get().defaultBlockState());
+            if (b == 15 && a == 11) set(base, ModBlocks.SECT_BANNER.get().defaultBlockState());
+            if (b == 13 && a == 11) spawnVillager(base);
+            if (b == 17 && a == 3) chest(base, "chests/library");
+        }
+
+        /** Гильдия охотников на зверей: трофеи, ядра, торговец ядрами и кровью. */
+        void hunterGuild(int a, int b, long h) {
+            groundLot(a, b, h);
+            if (a == 11 && b < 3) set(base - 1, p.avenue());
+            houseShell(a, b, 2, 3, 20, 19, base, 7, false, Job.NONE, h, false);
+            if (a <= 2 || a >= 20 || b <= 3 || b >= 19) return;
+            if (b == 18 && a % 3 == 0) set(base + 2, ModBlocks.CORE_LAMP.get().defaultBlockState());
+            if (a == 3 && b % 4 == 0) set(base, ModBlocks.WEAPON_RACK.get().defaultBlockState());
+            if (a == 19 && b % 4 == 0) set(base, ModBlocks.BEAST_TRAP.get().defaultBlockState());
+            if (a == 11 && b == 9) spawnTrader(base, 1);
+            if ((a == 6 || a == 16) && b == 16) chest(base, "chests/hunter_guild");
+            if (b == 12 && a >= 7 && a <= 15) set(base, a % 2 == 0 ? Blocks.SPRUCE_SLAB.defaultBlockState() : Blocks.AIR.defaultBlockState());
+        }
+
+        /** Чайный дом: низкие столики, подушки, фонтан, торговец снадобьями и угощениями. */
+        void teahouse(int a, int b, long h) {
+            groundLot(a, b, h);
+            if (a == 11 && b < 3) set(base - 1, p.avenue());
+            houseShell(a, b, 3, 3, 19, 19, base, 6, false, Job.NONE, h, false);
+            if (a <= 3 || a >= 19 || b <= 3 || b >= 19) return;
+            if (a % 4 == 2 && b % 4 == 2) set(base, Blocks.SPRUCE_TRAPDOOR.defaultBlockState().setValue(TrapDoorBlock.HALF, Half.TOP));
+            if (a % 4 == 2 && b % 4 == 3) set(base, ModBlocks.MEDITATION_CUSHION.get().defaultBlockState());
+            if (a == 11 && b == 11) set(base, ModBlocks.SPIRIT_FOUNTAIN.get().defaultBlockState());
+            if (a == 11 && b == 17) spawnTrader(base, 4);
+            if (a == 17 && b == 17) chest(base, "chests/city_house");
+            if (a == 5 && b == 17) set(base, ModBlocks.WIND_CHIME.get().defaultBlockState());
+        }
+
+        void spawnTrader(int y, int type) {
+            var t = com.soulcontinent.registry.ModEntities.TRADER.get().create(level.getLevel());
+            if (t == null) return;
+            t.moveTo(x + 0.5, y, z + 0.5, level.getRandom().nextFloat() * 360f, 0);
+            t.setTraderType(type);
+            t.setPersistenceRequired();
+            level.addFreshEntityWithPassengers(t);
         }
 
         void awakeningHall(int a, int b) {

@@ -424,7 +424,7 @@ public enum SkillEffect {
     /** Запуск навыка. Возвращает true, если навык сработал. */
     public boolean execute(ServerPlayer p, SoulData d, int ringIndex) {
         int age = d.ringAge(ringIndex);
-        double power = (1 + d.level * 0.04) * RingAge.power(age) * d.soul.powerMult;
+        double power = (1 + d.level * 0.04) * RingAge.power(age) * d.soul.powerMult * (d.ringDivine(ringIndex) ? 2.0 : 1.0);
         if (d.trueBodyTicks > 0) power *= 1.5;
         Aspect aspect = d.ringAspect(ringIndex);
         int color = mix(mix(d.soul.color, aspect.color, 0.45), RingAge.glowColor(age), 0.25);

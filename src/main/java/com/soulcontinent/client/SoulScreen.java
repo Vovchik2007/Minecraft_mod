@@ -153,8 +153,11 @@ public class SoulScreen extends Screen {
         t.add(d.soul.skillName(i, asp).copy().withStyle(s -> s.withColor(glow).withBold(true)));
         t.add(Component.translatable("screen.soulcontinent.tt_ring", i + 1, RingAge.format(age),
                 Component.translatable("beast.soulcontinent." + "years_short")).withStyle(ChatFormatting.GRAY));
-        t.add(Component.translatable("screen.soulcontinent.tt_from", Component.translatable("entity.soulcontinent." + com.soulcontinent.entity.BeastSpecies.byId(d.ringSpeciesAt(i)).id))
-                .withStyle(ChatFormatting.DARK_GRAY));
+        if (d.ringDivine(i))
+            t.add(Component.translatable("screen.soulcontinent.tt_divine", Component.translatable("god.soulcontinent." + d.ringSpeciesAt(i).substring(4))).withStyle(ChatFormatting.GOLD));
+        else
+            t.add(Component.translatable("screen.soulcontinent.tt_from", Component.translatable("entity.soulcontinent." + com.soulcontinent.entity.BeastSpecies.byId(d.ringSpeciesAt(i)).id))
+                    .withStyle(ChatFormatting.DARK_GRAY));
         t.add(Component.empty());
         t.add(Component.translatable("screen.soulcontinent.tt_action").withStyle(ChatFormatting.GOLD));
         t.add(Component.literal("  ").append(Component.translatable("effect.soulcontinent." + sk.id() + ".desc")).withStyle(ChatFormatting.WHITE));

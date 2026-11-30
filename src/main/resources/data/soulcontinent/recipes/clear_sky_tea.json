@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "item": "soulcontinent:sun_grass"
+  },
+  {
+   "item": "soulcontinent:sun_grass"
+  },
+  {
+   "item": "minecraft:sugar"
+  }
+ ],
+ "result": {
+  "item": "soulcontinent:clear_sky_tea"
+ }
+}

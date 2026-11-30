@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/guardian_statue"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/guardian_statue",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/guardian_statue",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/guardian_statue",
+   "y": 270
+  }
+ }
+}

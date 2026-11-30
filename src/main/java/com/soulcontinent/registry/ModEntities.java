@@ -30,6 +30,10 @@ public class ModEntities {
         return BEASTS.get(sp).get();
     }
 
+    public static final RegistryObject<EntityType<com.soulcontinent.entity.SoulTraderEntity>> TRADER = ENTITIES.register("soul_trader",
+            () -> EntityType.Builder.<com.soulcontinent.entity.SoulTraderEntity>of(com.soulcontinent.entity.SoulTraderEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 1.95f).clientTrackingRange(10).build(SoulContinent.MODID + ":soul_trader"));
+
     public static final RegistryObject<EntityType<SoulRingEntity>> SOUL_RING = ENTITIES.register("soul_ring",
             () -> EntityType.Builder.<SoulRingEntity>of(SoulRingEntity::new, MobCategory.MISC)
                     .sized(1.6f, 0.6f).clientTrackingRange(10).updateInterval(2).fireImmune()

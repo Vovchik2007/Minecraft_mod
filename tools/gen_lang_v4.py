@@ -96,6 +96,92 @@ put(f"msg.{M}.reroll_hover", "Один раз, пока нет колец. Но�
 put(f"msg.{M}.reroll_denied", "Отказаться от души можно только один раз — сразу после первого пробуждения, пока нет колец.", "You can refuse your soul only once, right after the first awakening, before any rings.")
 put(f"msg.{M}.reroll_done", "Душа «%s» ушла. Пробудилась новая: %s (врождённая сила %s)", "The %s soul departed. A new one awakened: %s (innate %s)")
 
+# ---------------- рабочие блоки и предметы
+ITEMS4 = {
+ ("block", "sect_banner"): ("Знамя секты", "Sect Banner", "Аура: регенерация всем рядом (8 блоков)", "Aura: regeneration nearby"),
+ ("block", "war_drum"): ("Боевой барабан", "War Drum", "Аура: сила всем рядом", "Aura: strength nearby"),
+ ("block", "spirit_fountain"): ("Духовный фонтан", "Spirit Fountain", "Аура: насыщение всем рядом", "Aura: saturation nearby"),
+ ("block", "wind_chime"): ("Колокольчики ветра", "Wind Chime", "Аура: скорость всем рядом", "Aura: speed nearby"),
+ ("block", "ancestral_tablet"): ("Табличка предков", "Ancestral Tablet", "Аура: удача всем рядом", "Aura: luck nearby"),
+ ("block", "lotus_pool"): ("Пруд лотосов", "Lotus Pool", "Аура: лечит всех рядом", "Aura: heals nearby"),
+ ("block", "ice_brazier"): ("Ледяная жаровня", "Ice Brazier", "Аура: огнестойкость всем рядом", "Aura: fire resistance nearby"),
+ ("block", "herb_planter"): ("Горшок духовных трав", "Spirit Herb Planter", "Сам выращивает духовные травы. ПКМ — собрать", "Grows spirit herbs. Right-click to harvest"),
+ ("block", "gathering_array"): ("Массив сбора души", "Soul Gathering Array", "Медитация рядом ×1.5", "Meditation nearby ×1.5"),
+ ("block", "core_lamp"): ("Лампа из ядра зверя", "Beast Core Lamp", "Яркий свет", "Bright light"),
+ ("block", "return_stone"): ("Нефритовый камень возвращения", "Jade Return Stone", "ПКМ — точка возрождения здесь", "Right-click: set respawn here"),
+ ("block", "weapon_rack"): ("Стойка оружия", "Weapon Rack", "Украшение зала", "Hall decoration"),
+ ("block", "training_dummy"): ("Тренировочный манекен", "Training Dummy", "Бей — получай опыт и закалку тела", "Hit it to gain XP and body tempering"),
+ ("block", "star_globe"): ("Звёздный глобус", "Star Globe", "ПКМ — ярус зверей здесь и ближайший город", "Right-click: beast tier here and nearest city"),
+ ("block", "beast_trap"): ("Ловушка для зверей", "Beast Trap", "Сковывает и ранит зверей духа", "Snares and wounds spirit beasts"),
+ ("block", "alchemy_shelf"): ("Полка алхимика", "Alchemist's Shelf", "Украшение зала алхимии", "Alchemy hall decoration"),
+ ("block", "stone_lantern"): ("Каменный фонарь", "Stone Lantern", "Свет для садов и улиц", "Light for gardens and streets"),
+ ("block", "guardian_statue"): ("Статуя стража", "Guardian Statue", "Украшение площадей", "Plaza decoration"),
+ ("block", "god_altar"): ("Алтарь наследия бога", "Altar of Divine Legacy", "", ""),
+ ("item", "soul_compass"): ("Компас души", "Soul Compass", "ПКМ — направление к ближайшему городу и лесу зверей", "Right-click: nearest city and beast forest"),
+ ("item", "beast_tracker"): ("Амулет следопыта", "Tracker Amulet", "ПКМ — подсветить всех зверей в 48 блоках", "Right-click: highlight beasts within 48 blocks"),
+ ("item", "appraisal_mirror"): ("Зеркало оценки", "Appraisal Mirror", "ПКМ по зверю — возраст, кольцо, мутация", "Right-click a beast: age, ring, mutation"),
+ ("item", "mana_elixir"): ("Эликсир силы души", "Soul Power Elixir", "Восстанавливает 60% силы души", "Restores 60% soul power"),
+ ("item", "spirit_wine"): ("Духовное вино", "Spirit Wine", "Опыт силы души (и лёгкое опьянение)", "Soul power XP (and a little dizziness)"),
+ ("item", "immortal_peach"): ("Персик бессмертия", "Peach of Immortality", "Полное исцеление и мощный щит", "Full heal and a strong shield"),
+ ("item", "dragon_blood"): ("Флакон крови дракона", "Dragon Blood Vial", "3 минуты силы, стойкости и огнестойкости", "3 minutes of strength, resistance and fire resistance"),
+ ("item", "bodhi_beads"): ("Чётки бодхи", "Bodhi Beads", "В руке: медитация ×1.3", "In hand: meditation ×1.3"),
+ ("item", "jade_pendant"): ("Нефритовый кулон", "Jade Pendant", "В хотбаре: защита при низком здоровье", "In hotbar: protection at low health"),
+ ("item", "forest_scroll"): ("Свиток пути в лес", "Forest Path Scroll", "Переносит к краю ближайшего леса зверей", "Teleports to the edge of the nearest beast forest"),
+ ("item", "beast_bait"): ("Приманка для зверей", "Beast Bait", "Приманивает зверей духа этого места", "Lures local spirit beasts"),
+ ("item", "tomb_map"): ("Карта гробницы бога", "God Tomb Map", "ПКМ — путь к ближайшей гробнице бога", "Right-click: way to the nearest god tomb"),
+ ("item", "sea_conch"): ("Раковина Бога Моря", "Sea God's Conch", "5 минут дыхания под водой, силы моря и грации дельфина", "5 minutes of water breathing, conduit power, dolphin's grace"),
+ ("item", "phoenix_feather"): ("Перо феникса", "Phoenix Feather", "В инвентаре: спасает от смерти (тратится)", "In inventory: saves you from death (consumed)"),
+ ("item", "beast_net"): ("Ловчая сеть", "Hunter's Net", "ПКМ — опутать цель на 8 секунд", "Right-click: entangle a target for 8 seconds"),
+ ("item", "thunder_bomb"): ("Бомба громового огня", "Thunderfire Bomb", "Взрыв с молнией в 10 блоках перед тобой", "Explosion with lightning 10 blocks ahead"),
+ ("item", "clear_sky_tea"): ("Чай ясного неба", "Clear Sky Tea", "Снимает дурные эффекты, даёт спешку", "Removes bad effects, grants haste"),
+ ("item", "shadow_powder"): ("Порошок призрачной тени", "Phantom Shadow Powder", "Минута невидимости", "A minute of invisibility"),
+ ("item", "secret_manual"): ("Тайный трактат техники", "Secret Technique Manual", "Много опыта силы души", "Lots of soul power XP"),
+ ("item", "jade_flute"): ("Нефритовая флейта", "Jade Flute", "Успокаивает зверей духа рядом", "Calms nearby spirit beasts"),
+ ("item", "soul_dart"): ("Метательный дротик", "Soul Dart", "Скрытое оружие: веер из трёх дротиков", "Hidden weapon: a fan of three darts"),
+}
+for (kind, k), (r, e, tr, te) in ITEMS4.items():
+    put(f"{kind}.{M}.{k}", r, e)
+    if tr: put(f"tooltip.{M}.util.{k}", tr, te)
+for k, r, e in [("soul_pagoda", "Проекция: Пагода", "Projection: Pagoda"), ("soul_kill_sword", "Проекция: Меч Семи Убийств", "Projection: Seven-Kill Sword"),
+                ("soul_scythe", "Проекция: Коса", "Projection: Scythe"), ("soul_trident", "Проекция: Трезубец", "Projection: Trident"),
+                ("soul_harp", "Проекция: Арфа", "Projection: Harp"), ("soul_eye", "Проекция: Звёздный глаз", "Projection: Star Eye"),
+                ("soul_angel_sword", "Проекция: Меч Ангела", "Projection: Angel Sword"), ("soul_sausage", "Проекция: Колбаса", "Projection: Sausage"),
+                ("soul_cypress", "Проекция: Кипарис", "Projection: Cypress"), ("soul_silver_grass", "Проекция: Синесеребряная трава", "Projection: Blue Silver Grass")]:
+    put(f"item.{M}.{k}", r, e)
+for i, (r, e) in enumerate([("Алхимик", "Alchemist"), ("Скупщик зверей", "Beast Trader"), ("Оружейник", "Weaponsmith"),
+                            ("Книжник", "Scholar"), ("Чайный мастер", "Tea Master"), ("Ювелир", "Jeweler")]):
+    put(f"trader.{M}.{i}", r, e)
+put(f"entity.{M}.soul_trader", "Торговец", "Trader")
+put(f"entity.{M}.tomb_guardian", "Страж гробницы: %s", "Tomb Guardian: %s")
+for k, r, e in [("sky_thunder", "Бог Небесного Грома", "God of Heavenly Thunder"), ("ice_empress", "Ледяная Императрица", "Ice Empress"),
+                ("asura", "Бог Асура", "Asura God"), ("sun_king", "Король Солнца", "Sun King"), ("poison_lord", "Повелитель Ядов", "Poison Lord"),
+                ("jade_sage", "Нефритовый Мудрец", "Jade Sage")]:
+    put(f"god.{M}.{k}", r, e)
+for k, r, e in [("east", "восток", "east"), ("southeast", "юго-восток", "southeast"), ("south", "юг", "south"), ("southwest", "юго-запад", "southwest"),
+                ("west", "запад", "west"), ("northwest", "северо-запад", "northwest"), ("north", "север", "north"), ("northeast", "северо-восток", "northeast")]:
+    put(f"dir.{M}.{k}", r, e)
+MSG4 = {
+ "planter_growing": ("Травы растут: %s%%", "Herbs growing: %s%%"),
+ "return_stone": ("Камень возвращения запомнил тебя: здесь ты возродишься.", "The return stone remembers you: you will respawn here."),
+ "globe": ("Звёздный глобус: звери здесь — %s. Ближайший город: %s (%s блоков).", "Star Globe: beasts here — %s. Nearest city: %s (%s blocks)."),
+ "rack": ("Оружие мастеров прошлого.", "Weapons of past masters."),
+ "compass_city": ("Ближайший город: %s — %s блоков на %s", "Nearest city: %s — %s blocks to the %s"),
+ "compass_forest": ("Ближайший лес зверей: %s — %s блоков на %s", "Nearest beast forest: %s — %s blocks to the %s"),
+ "tracker": ("Зверей рядом: %s. Сильнейший: %s", "Beasts nearby: %s. Strongest: %s"),
+ "appraise": ("%s · %s лет · %s · мутация: %s · здоровье %s", "%s · %s years · %s · mutation: %s · health %s"),
+ "phoenix_revive": ("Перо феникса вспыхнуло — ты восстал из пепла!", "The phoenix feather blazes — you rise from the ashes!"),
+ "tomb_map": ("Гробница: %s — %s блоков на %s (X %s, Z %s)", "Tomb: %s — %s blocks to the %s (X %s, Z %s)"),
+ "legacy_has": ("Ты уже принял наследие: %s. Второе тело не выдержит.", "You already bear a legacy: %s. Your body cannot hold another."),
+ "legacy_guardians": ("Стражи гробницы ещё живы — алтарь молчит.", "The tomb guardians still live — the altar is silent."),
+ "legacy_level": ("Наследие бога примет лишь мастер 40+ уровня.", "Only a master of level 40+ may accept a god's legacy."),
+ "legacy_sub": ("Божественное кольцо и вечное благословение", "A divine ring and an eternal blessing"),
+ "legacy_broadcast": ("%s принял наследие: %s!", "%s has accepted the legacy of the %s!"),
+ "not_awakened": ("Сначала пробуди боевую душу.", "Awaken your martial soul first."),
+}
+for k, (r, e) in MSG4.items(): put(f"msg.{M}.{k}", r, e)
+put(f"screen.{M}.tt_divine", "Божественное кольцо: наследие «%s» (сила ×2)", "Divine ring: legacy of the %s (power ×2)")
+put(f"region.{M}.sea_god_isle", "Остров Бога Моря", "Sea God Island")
+
 #@@MORE@@
 
 json.dump(ru, open(os.path.join(A, "ru_ru.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

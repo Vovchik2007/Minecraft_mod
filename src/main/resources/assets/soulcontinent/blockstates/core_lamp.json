@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/core_lamp"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/core_lamp",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/core_lamp",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/core_lamp",
+   "y": 270
+  }
+ }
+}

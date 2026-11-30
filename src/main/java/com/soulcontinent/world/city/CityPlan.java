@@ -18,7 +18,8 @@ public final class CityPlan {
     public static final int LOT = CELL - STREET; // 23
 
     public enum Lot {
-        NONE, AWAKENING_HALL, HOUSE, HOUSE_TALL, MANOR, SHOP, SMITHY, PAGODA, GARDEN, FARM, WELL, INN, BARRACKS
+        NONE, AWAKENING_HALL, HOUSE, HOUSE_TALL, MANOR, SHOP, SMITHY, PAGODA, GARDEN, FARM, WELL, INN, BARRACKS,
+        ALCHEMY_HALL, RITUAL_TEMPLE, MARKET, LIBRARY, ACADEMY, HUNTER_GUILD, TEAHOUSE
     }
 
     private static final Map<Integer, CityPlan> CACHE = new ConcurrentHashMap<>();
@@ -68,23 +69,33 @@ public final class CityPlan {
             }
         }
         valid.sort((a, b) -> Integer.compare(a[2], b[2]));
-        boolean small = city.style() == ContinentLayout.Style.WOOD;
+        // У каждого города свой набор главных зданий и свой характер застройки
+        Lot[] key = switch (city.style()) {
+            case WOOD -> new Lot[]{Lot.AWAKENING_HALL, Lot.ALCHEMY_HALL, Lot.MARKET, Lot.INN, Lot.SMITHY, Lot.RITUAL_TEMPLE, Lot.HUNTER_GUILD};
+            case IMPERIAL -> new Lot[]{Lot.AWAKENING_HALL, Lot.ACADEMY, Lot.ALCHEMY_HALL, Lot.MARKET, Lot.RITUAL_TEMPLE, Lot.LIBRARY, Lot.MARKET, Lot.TEAHOUSE, Lot.PAGODA, Lot.SMITHY, Lot.INN, Lot.HUNTER_GUILD};
+            case BORDER -> new Lot[]{Lot.AWAKENING_HALL, Lot.BARRACKS, Lot.HUNTER_GUILD, Lot.SMITHY, Lot.ALCHEMY_HALL, Lot.MARKET, Lot.BARRACKS, Lot.INN, Lot.RITUAL_TEMPLE};
+            case JADE -> new Lot[]{Lot.AWAKENING_HALL, Lot.LIBRARY, Lot.TEAHOUSE, Lot.ALCHEMY_HALL, Lot.PAGODA, Lot.RITUAL_TEMPLE, Lot.MARKET, Lot.ACADEMY, Lot.TEAHOUSE, Lot.PAGODA, Lot.GARDEN};
+            case HOLY -> new Lot[]{Lot.AWAKENING_HALL, Lot.RITUAL_TEMPLE, Lot.ACADEMY, Lot.LIBRARY, Lot.ALCHEMY_HALL, Lot.RITUAL_TEMPLE, Lot.MARKET, Lot.PAGODA, Lot.TEAHOUSE};
+            case ASH -> new Lot[]{Lot.AWAKENING_HALL, Lot.HUNTER_GUILD, Lot.SMITHY, Lot.MARKET, Lot.ALCHEMY_HALL, Lot.BARRACKS, Lot.RITUAL_TEMPLE, Lot.HUNTER_GUILD, Lot.INN};
+            case PORT -> new Lot[]{Lot.AWAKENING_HALL, Lot.MARKET, Lot.TEAHOUSE, Lot.ALCHEMY_HALL, Lot.MARKET, Lot.INN, Lot.HUNTER_GUILD, Lot.RITUAL_TEMPLE, Lot.LIBRARY};
+        };
         int idx = 0;
         for (int[] v : valid) {
             Lot t;
             double ring = v[2] / (double) r;
             long h = hash(city.index(), v[0], v[1]);
             int roll = (int) (Math.abs(h) % 100);
-            if (idx == 0) t = Lot.AWAKENING_HALL;
-            else if (idx <= 2) t = Lot.SHOP;
-            else if (idx == 3) t = Lot.SMITHY;
-            else if (idx == 4) t = small ? Lot.INN : Lot.PAGODA;
-            else if (idx == 5) t = Lot.INN;
-            else if (idx == 6 && city.style() == ContinentLayout.Style.BORDER) t = Lot.BARRACKS;
-            else if (ring < 0.6 && !small) {
-                t = roll < 22 ? Lot.MANOR : roll < 50 ? Lot.HOUSE_TALL : roll < 64 ? Lot.SHOP : roll < 72 ? Lot.PAGODA : roll < 88 ? Lot.HOUSE : Lot.GARDEN;
-            } else {
-                t = roll < 42 ? Lot.HOUSE : roll < 55 ? Lot.HOUSE_TALL : roll < 74 ? Lot.FARM : roll < 90 ? Lot.GARDEN : Lot.WELL;
+            if (idx < key.length) t = key[idx];
+            else switch (city.style()) {
+                case WOOD -> t = roll < 45 ? Lot.HOUSE : roll < 70 ? Lot.FARM : roll < 85 ? Lot.GARDEN : roll < 93 ? Lot.WELL : Lot.SHOP;
+                case IMPERIAL -> t = ring < 0.6 ? (roll < 30 ? Lot.MANOR : roll < 55 ? Lot.HOUSE_TALL : roll < 68 ? Lot.SHOP : roll < 76 ? Lot.PAGODA : roll < 84 ? Lot.TEAHOUSE : Lot.GARDEN)
+                        : (roll < 45 ? Lot.HOUSE : roll < 65 ? Lot.HOUSE_TALL : roll < 78 ? Lot.SHOP : roll < 90 ? Lot.GARDEN : Lot.FARM);
+                case BORDER -> t = roll < 25 ? Lot.BARRACKS : roll < 55 ? Lot.HOUSE : roll < 70 ? Lot.SMITHY : roll < 85 ? Lot.FARM : Lot.WELL;
+                case JADE -> t = roll < 22 ? Lot.PAGODA : roll < 45 ? Lot.GARDEN : roll < 62 ? Lot.HOUSE_TALL : roll < 75 ? Lot.TEAHOUSE : roll < 88 ? Lot.MANOR : Lot.SHOP;
+                case HOLY -> t = roll < 20 ? Lot.PAGODA : roll < 45 ? Lot.HOUSE_TALL : roll < 60 ? Lot.GARDEN : roll < 72 ? Lot.MANOR : roll < 86 ? Lot.HOUSE : Lot.LIBRARY;
+                case ASH -> t = roll < 40 ? Lot.HOUSE : roll < 58 ? Lot.SMITHY : roll < 72 ? Lot.BARRACKS : roll < 86 ? Lot.SHOP : Lot.WELL;
+                case PORT -> t = roll < 40 ? Lot.HOUSE : roll < 58 ? Lot.SHOP : roll < 72 ? Lot.HOUSE_TALL : roll < 84 ? Lot.MARKET : Lot.WELL;
+                default -> t = Lot.HOUSE;
             }
             lots.put(key(v[0], v[1]), t);
             idx++;

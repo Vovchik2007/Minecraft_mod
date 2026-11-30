@@ -75,6 +75,7 @@ public enum Aspect {
 
     public static Aspect of(String speciesId) {
         if (speciesId == null || speciesId.isEmpty()) return MOON;
+        if (speciesId.startsWith("god:")) return com.soulcontinent.world.GodTombs.aspect(speciesId.substring(4));
         return of(BeastSpecies.byId(speciesId));
     }
 }

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/alchemy_shelf"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/alchemy_shelf",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/alchemy_shelf",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/alchemy_shelf",
+   "y": 270
+  }
+ }
+}

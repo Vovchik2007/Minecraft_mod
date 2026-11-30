@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "S S",
+  "SWS",
+  "SCS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stone_bricks"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  },
+  "C": {
+   "item": "soulcontinent:soul_crystal"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:spirit_fountain",
+  "count": 1
+ }
+}

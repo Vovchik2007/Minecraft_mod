@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/war_drum"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/war_drum",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/war_drum",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/war_drum",
+   "y": 270
+  }
+ }
+}

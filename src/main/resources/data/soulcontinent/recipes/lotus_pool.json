@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "LWL",
+  "SSS"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:lily_pad"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  },
+  "S": {
+   "item": "minecraft:stone_bricks"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:lotus_pool",
+  "count": 1
+ }
+}

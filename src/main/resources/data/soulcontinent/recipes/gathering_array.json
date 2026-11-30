@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CAC",
+  "ASA",
+  "CAC"
+ ],
+ "key": {
+  "C": {
+   "item": "soulcontinent:soul_crystal"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "S": {
+   "item": "soulcontinent:soul_stone"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:gathering_array",
+  "count": 1
+ }
+}

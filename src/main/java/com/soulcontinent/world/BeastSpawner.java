@@ -71,6 +71,12 @@ public class BeastSpawner {
         }
     }
 
+    /** Приманка: зверь появляется рядом с точкой. */
+    public static void spawnNear(ServerLevel level, BlockPos c, int dist) {
+        double a = level.random.nextDouble() * Math.PI * 2;
+        spawnAt(level, c.getX() + (int) (Math.cos(a) * dist), c.getZ() + (int) (Math.sin(a) * dist), level.random);
+    }
+
     @SuppressWarnings("unchecked")
     private static void spawnAt(ServerLevel level, int x, int z, RandomSource rnd) {
         BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));

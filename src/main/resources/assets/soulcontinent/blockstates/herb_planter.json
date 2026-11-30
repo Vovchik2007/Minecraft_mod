@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/herb_planter"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/herb_planter",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/herb_planter",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/herb_planter",
+   "y": 270
+  }
+ }
+}

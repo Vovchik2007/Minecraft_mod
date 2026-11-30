@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " I ",
+  "ICI",
+  " B "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:packed_ice"
+  },
+  "C": {
+   "item": "soulcontinent:soul_crystal"
+  },
+  "B": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "soulcontinent:ice_brazier",
+  "count": 1
+ }
+}

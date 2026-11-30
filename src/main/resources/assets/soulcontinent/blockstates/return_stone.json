@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/return_stone"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/return_stone",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/return_stone",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/return_stone",
+   "y": 270
+  }
+ }
+}

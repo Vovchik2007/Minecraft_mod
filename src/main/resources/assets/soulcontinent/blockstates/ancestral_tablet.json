@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/ancestral_tablet"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/ancestral_tablet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/ancestral_tablet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/ancestral_tablet",
+   "y": 270
+  }
+ }
+}

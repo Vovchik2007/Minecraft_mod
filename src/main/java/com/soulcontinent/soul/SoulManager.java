@@ -230,9 +230,17 @@ public final class SoulManager {
         sync(p);
     }
 
-    /** Курильница рядом (×1.5) и аура места. */
+    /** Курильница рядом (×1.5), массив сбора души (×1.5), чётки бодхи (×1.3). */
     private static double meditationBonus(ServerPlayer p) {
         double m = 1.0;
+        for (var st : new net.minecraft.world.item.ItemStack[]{p.getMainHandItem(), p.getOffhandItem()})
+            if (st.getItem() instanceof com.soulcontinent.item.UtilityItem u && u.kind == com.soulcontinent.item.UtilityItem.Kind.BODHI_BEADS) { m *= 1.3; break; }
+        net.minecraft.core.BlockPos cp = p.blockPosition();
+        outerArr:
+        for (int dx = -6; dx <= 6; dx++) for (int dy = -2; dy <= 2; dy++) for (int dz = -6; dz <= 6; dz++) {
+            if (p.level().getBlockState(cp.offset(dx, dy, dz)).getBlock() instanceof com.soulcontinent.block.FunctionBlock fb
+                    && fb.kind == com.soulcontinent.block.FunctionBlock.Kind.GATHERING_ARRAY) { m *= 1.5; break outerArr; }
+        }
         net.minecraft.core.BlockPos c = p.blockPosition();
         outer:
         for (int dx = -6; dx <= 6; dx++) for (int dy = -2; dy <= 2; dy++) for (int dz = -6; dz <= 6; dz++) {
@@ -484,7 +492,7 @@ public final class SoulManager {
             // Каждое кольцо даёт характеристики по своему возрасту (10 лет ×1 … 100 000 лет ×5.6)
             for (int i = 0; i < d.rings.size(); i++) {
                 com.soulcontinent.entity.Mutation mu = d.ringMutation(i);
-                double pw = RingAge.power(d.rings.get(i)) * mu.ringMult;
+                double pw = RingAge.power(d.rings.get(i)) * mu.ringMult * (d.ringDivine(i) ? 2.0 : 1.0);
                 switch (mu) {
                     case GIANT -> { hp += 2.0 * pw; kb += 0.05 * pw; }
                     case BLOODLUST -> atk += 0.3 * pw;

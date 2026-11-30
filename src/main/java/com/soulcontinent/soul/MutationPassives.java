@@ -116,9 +116,44 @@ public class MutationPassives {
         }
     }
 
+    /** Перо феникса: спасает от смерти (тратится). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void death(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            var st = inv.getItem(i);
+            if (st.getItem() instanceof com.soulcontinent.item.UtilityItem u && u.kind == com.soulcontinent.item.UtilityItem.Kind.PHOENIX_FEATHER) {
+                st.shrink(1);
+                e.setCanceled(true);
+                p.setHealth(p.getMaxHealth() * 0.5f);
+                p.removeAllEffects();
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 2));
+                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0));
+                p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 2));
+                SoulFX.fx(p.serverLevel(), SoulFX.Fx.PILLAR, p.position(), Vec3.ZERO, 0xFF7030, 4, 40, -1);
+                SoulFX.fx(p.serverLevel(), SoulFX.Fx.WINGS_GUST, p.position().add(0, 1, 0), Vec3.ZERO, 0xFF7030, 3, 30, p.getId());
+                p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.TOTEM_USE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 0.8f);
+                p.displayClientMessage(Component.translatable("msg.soulcontinent.phoenix_revive").withStyle(ChatFormatting.GOLD), true);
+                return;
+            }
+        }
+    }
+
+    private static boolean hasItem(ServerPlayer p, com.soulcontinent.item.UtilityItem.Kind k) {
+        for (var st : new net.minecraft.world.item.ItemStack[]{p.getMainHandItem(), p.getOffhandItem()})
+            if (st.getItem() instanceof com.soulcontinent.item.UtilityItem u && u.kind == k) return true;
+        for (int i = 0; i < 9; i++) if (p.getInventory().getItem(i).getItem() instanceof com.soulcontinent.item.UtilityItem u && u.kind == k) return true;
+        return false;
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 100 != 0) return;
+        // Нефритовый кулон: при низком здоровье — сопротивление (в хотбаре)
+        if (p.getHealth() < p.getMaxHealth() * 0.35f && hasItem(p, com.soulcontinent.item.UtilityItem.Kind.JADE_PENDANT))
+            p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 120, 1, true, true));
+        com.soulcontinent.world.GodTombs.tickBlessing(p);
         Set<Mutation> ms = of(p);
         if (ms.contains(Mutation.GOLDEN)) {
             p.heal(2f);

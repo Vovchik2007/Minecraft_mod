@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/star_globe"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/star_globe",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/star_globe",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/star_globe",
+   "y": 270
+  }
+ }
+}

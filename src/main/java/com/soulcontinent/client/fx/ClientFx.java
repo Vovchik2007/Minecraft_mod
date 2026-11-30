@@ -231,6 +231,17 @@ public final class ClientFx {
                 }
             }
             case SOUL_RISE -> SoulRiseRenderer.render(p, pose, buf, age, t, partial);
+            case WAVE -> {
+                // Накатывающая волна у Острова Бога Моря: стена воды сходится к игроку
+                float r = p.scale * (1 - t) + 1.5f;
+                float hgt = 4.5f * Mth.sin(t * Mth.PI);
+                pose.pushPose();
+                pose.translate(0, -0.6, 0);
+                RingDraw.cylinder(pose, buf.getBuffer(RenderType.entityTranslucent(RingDraw.WALL)), r, hgt, 0x3A8CFF, 0.55f * fade, age * 0.02f);
+                RingDraw.cylinder(pose, buf.getBuffer(RenderType.eyes(RingDraw.WALL)), r * 0.98f, hgt * 1.05f, 0xC8F0FF, 0.35f * fade, -age * 0.03f);
+                RingDraw.annulus(pose, buf.getBuffer(RenderType.eyes(RingDraw.RING_GLOW)), r, 0.6f, 0xFFFFFF, 0.6f * fade, age * 0.05f, hgt);
+                pose.popPose();
+            }
             default -> {}
         }
     }

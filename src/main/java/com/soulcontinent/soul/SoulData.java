@@ -105,6 +105,12 @@ public class SoulData {
         return index >= 0 && index < rings.size() ? rings.get(index) : 0;
     }
 
+    /** Божественное кольцо (наследие бога). */
+    public boolean ringDivine(int index) {
+        String s = ringSpeciesAt(index);
+        return s != null && s.startsWith("god:");
+    }
+
     public com.soulcontinent.entity.Mutation ringMutation(int index) {
         return com.soulcontinent.entity.Mutation.ofSpecies(ringSpeciesAt(index));
     }

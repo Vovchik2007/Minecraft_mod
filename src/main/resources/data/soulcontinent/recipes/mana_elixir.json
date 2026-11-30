@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:glass_bottle"
+  },
+  {
+   "item": "soulcontinent:moon_orchid"
+  },
+  {
+   "item": "soulcontinent:soul_crystal"
+  }
+ ],
+ "result": {
+  "item": "soulcontinent:mana_elixir"
+ }
+}

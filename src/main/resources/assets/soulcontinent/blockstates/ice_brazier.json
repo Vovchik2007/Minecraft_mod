@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "soulcontinent:block/ice_brazier"
+  },
+  "facing=east": {
+   "model": "soulcontinent:block/ice_brazier",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "soulcontinent:block/ice_brazier",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "soulcontinent:block/ice_brazier",
+   "y": 270
+  }
+ }
+}
