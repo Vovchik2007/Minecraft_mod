@@ -50,6 +50,10 @@ public class SoulData {
     /** Закалка тела (травы, мясо зверей) — повышает предел возраста колец. */
     public int bodyTempering;
     public int kills;
+    /** Один раз после первого пробуждения можно отказаться от души и пробудить другую. */
+    public boolean canReroll;
+    /** Божественное наследие, полученное в гробнице бога (id бога) — пусто, если нет. */
+    public String godLegacy = "";
 
     // Процесс поглощения кольца (только сервер, но прогресс синхронизируется)
     public int absorbEntity = -1;
@@ -157,6 +161,8 @@ public class SoulData {
         trueBodyTicks = domainTicks = reflectTicks = empowerTicks = 0;
         bodyTempering = 0;
         kills = 0;
+        canReroll = false;
+        godLegacy = "";
         absorbEntity = -1;
         absorbTicks = absorbDuration = absorbAge = 0;
         awakeningTicks = 0;
@@ -196,6 +202,8 @@ public class SoulData {
         t.putInt("empower", empowerTicks);
         t.putInt("tempering", bodyTempering);
         t.putInt("kills", kills);
+        t.putBoolean("canReroll", canReroll);
+        t.putString("godLegacy", godLegacy);
         t.putInt("absorbEntity", absorbEntity);
         t.putInt("absorbTicks", absorbTicks);
         t.putInt("absorbDuration", absorbDuration);
@@ -247,6 +255,8 @@ public class SoulData {
         empowerTicks = t.getInt("empower");
         bodyTempering = t.getInt("tempering");
         kills = t.getInt("kills");
+        canReroll = t.getBoolean("canReroll");
+        godLegacy = t.getString("godLegacy");
         absorbEntity = t.contains("absorbEntity") ? t.getInt("absorbEntity") : -1;
         absorbTicks = t.getInt("absorbTicks");
         absorbDuration = t.getInt("absorbDuration");

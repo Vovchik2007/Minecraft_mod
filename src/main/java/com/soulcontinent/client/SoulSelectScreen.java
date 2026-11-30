@@ -22,7 +22,7 @@ public class SoulSelectScreen extends Screen {
     private int boneSpecies = 0;
     private int boneAge = 100000;
     private static SoulKind tab = SoulKind.BEAST;
-    private static final int GRID_ROWS = 5;
+    private static final int GRID_ROWS = 6;
     private static final int[] RING_AGES = {50, 400, 1500, 8000, 25000, 60000, 100000, 300000};
 
     public SoulSelectScreen() {
@@ -61,11 +61,11 @@ public class SoulSelectScreen extends Screen {
         for (int i = 1; i < souls.length; i++) {
             MartialSoul s = souls[i];
             if (s.kind != tab) continue;
-            int bx = cx - 205 + col * 103, by = top + 34 + row * 19;
+            int bx = cx - 210 + col * 84, by = top + 34 + row * 19;
             final int idx = i;
             addRenderableWidget(Button.builder(s.displayName().copy().withStyle(st -> st.withColor(s.color)), b -> send(AdminSoulPacket.Op.SET_SOUL, idx, innate, 0))
-                    .bounds(bx, by, 100, 18).build());
-            if (++col == 4) { col = 0; row++; }
+                    .bounds(bx, by, 82, 18).build());
+            if (++col == 5) { col = 0; row++; }
         }
         int y = top + 34 + GRID_ROWS * 19 + 6;
         addRenderableWidget(Button.builder(Component.literal("−"), b -> innate = Math.max(0, innate - 1)).bounds(cx - 205, y, 20, 20).build());

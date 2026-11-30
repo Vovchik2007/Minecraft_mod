@@ -109,7 +109,9 @@ public class ModItems {
     public static final RegistryObject<Item> SOUL_HOE = ITEMS.register("soul_hoe", () -> new Item(new Item.Properties().stacksTo(1)));
     static {
         for (String t : new String[]{"soul_spear", "soul_bow", "soul_bell", "soul_fan", "soul_chain", "soul_staff", "soul_brush", "soul_shield",
-                "soul_rose", "soul_lotus", "soul_bamboo", "soul_sunflower", "soul_sakura"}) {
+                "soul_rose", "soul_lotus", "soul_bamboo", "soul_sunflower", "soul_sakura",
+                "soul_pagoda", "soul_kill_sword", "soul_scythe", "soul_trident", "soul_harp", "soul_eye", "soul_angel_sword", "soul_sausage",
+                "soul_cypress", "soul_silver_grass"}) {
             ITEMS.register(t, () -> new Item(new Item.Properties().stacksTo(1)));
         }
     }

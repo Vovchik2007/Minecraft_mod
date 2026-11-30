@@ -432,6 +432,9 @@ public enum SkillEffect {
         c.aspect = aspect;
         boolean ok = cast(c);
         if (ok) {
+            SkillMod mod = d.soul.mod(ringIndex);
+            if (mod != null) mod.onCast(p, this, d, ringIndex, power, color);
+            if (ringIndex == 8) UltimateCinematic.start(p, d, power, color);
             // Кольцо, которое использовано, вспыхивает вокруг игрока
             SoulFX.ring(c.level, p.position().add(0, 0.2 + ringIndex * 0.22, 0), 0.9, 30, RingAge.glowColor(age), 0.55f);
             SoulFX.fx(c.level, SoulFX.Fx.CAST_POSE, p.position(), Vec3.ZERO, color, 1, this == TRUE_BODY ? 40 : 14, p.getId(), poseFor(this));
@@ -439,6 +442,15 @@ public enum SkillEffect {
             c.level.sendParticles(c.aspect.particle(), p.getX(), p.getY() + 1, p.getZ(), 30, 0.6, 0.8, 0.6, 0.04);
         }
         return ok;
+    }
+
+    /** Повтор навыка модификатором «Эхо» (без затрат силы души). */
+    void castEcho(ServerPlayer p, SoulData d, int ringIndex, double power) {
+        Aspect aspect = d.ringAspect(ringIndex);
+        int color = mix(mix(d.soul.color, aspect.color, 0.45), RingAge.glowColor(d.ringAge(ringIndex)), 0.25);
+        Ctx c = new Ctx(p, (ServerLevel) p.level(), d, ringIndex, power, color);
+        c.aspect = aspect;
+        if (this != TRUE_BODY && this != DOMAIN && cast(c)) visual(c, d.ringAge(ringIndex));
     }
 
     /** Поза мастера при касте: 0 — рука вперёд, 1 — обе руки вперёд, 2 — руки вверх, 3 — удар сверху. */
@@ -546,6 +558,8 @@ public enum SkillEffect {
     /** Применяет урон и дополнительный эффект аспекта (используется и снарядами, и волнами). */
     public static void hit(Player p, LivingEntity e, float amount, Aspect aspect, int ring) {
         var src = p.damageSources();
+        SkillMod smod = SoulCapability.get(p).soul.mod(ring);
+        if (smod != null) amount = smod.onHit(p, e, amount, aspect, ring);
         switch (aspect) {
             case FIRE -> { e.hurt(src.playerAttack(p), amount); e.setSecondsOnFire(3 + ring / 2); }
             case FROST -> { e.hurt(src.playerAttack(p), amount); e.setTicksFrozen(Math.max(e.getTicksFrozen(), 160)); e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2)); }

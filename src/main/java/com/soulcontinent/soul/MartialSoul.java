@@ -7,7 +7,7 @@ import net.minecraft.util.RandomSource;
 import static com.soulcontinent.soul.SkillEffect.*;
 
 /**
- * 40 боевых душ: 20 звериных (каждая — дух одного из видов зверей), 8 растительных, 12 орудийных.
+ * 60 боевых душ разных рангов (от мусорной до божественной): звериные, растительные и орудийные.
  * У каждой души своя последовательность из 9 навыков; 7-й — всегда Истинное тело.
  * Итоговый навык = душа × номер кольца × аспект кольца (стихия убитого зверя).
  */
@@ -98,7 +98,49 @@ public enum MartialSoul {
     SPIRIT_BRUSH("spirit_brush", SoulKind.TOOL, 0x404050, 4, 1.05, null, "soul_brush", false,
             BOLT, ROOT, WEAKEN, BARRAGE, HEAL, PULL, TRUE_BODY, DOMAIN, GRAVITY_WELL),
     JADE_SHIELD("jade_shield", SoulKind.TOOL, 0x60D8A8, 6, 1.0, null, "soul_shield", false,
-            SHIELD, REFLECT, SLAM, TOOL_STRIKE, HEAL, ROAR, TRUE_BODY, DOMAIN, METEOR);
+            SHIELD, REFLECT, SLAM, TOOL_STRIKE, HEAL, ROAR, TRUE_BODY, DOMAIN, METEOR),
+
+    // ---------------- v4: 20 новых душ по мотивам аниме
+    WHITE_TIGER("white_tiger", SoulKind.BEAST, 0xF4F4F0, 4, 1.22, BeastSpecies.WHITE_TIGER, null, false,
+            FLAME_BURST, DASH_STRIKE, ROAR, EMPOWER, LEAP_SLAM, BLADE_STORM, TRUE_BODY, SLAM, STARFALL),
+    NETHER_CAT("nether_cat", SoulKind.BEAST, 0xA050F0, 5, 1.12, BeastSpecies.NETHER_CAT, null, false,
+            BLINK, WEAKEN, DASH_STRIKE, SPIRIT_SWARM, PULL, BLADE_STORM, TRUE_BODY, GRAVITY_WELL, DOMAIN),
+    AZURE_DRAGON("azure_dragon", SoulKind.BEAST, 0x3C8CF0, 2, 1.38, BeastSpecies.AZURE_DRAGON, null, false,
+            LIGHTNING, ROAR, DASH_STRIKE, SHIELD, BARRAGE, EMPOWER, TRUE_BODY, LEAP_SLAM, DOMAIN),
+    GOLDEN_DRAGON("golden_dragon", SoulKind.BEAST, 0xFFC830, 1, 1.48, BeastSpecies.GOLDEN_DRAGON, null, false,
+            ROAR, FLAME_BURST, EMPOWER, SLAM, SHIELD, GRAVITY_WELL, TRUE_BODY, BLADE_STORM, METEOR),
+    BONE_DRAGON("bone_dragon", SoulKind.BEAST, 0xC8F0B0, 2, 1.3, BeastSpecies.BONE_DRAGON, null, false,
+            POISON_CLOUD, ROOT, WEAKEN, BOLT, REFLECT, SPIRIT_SWARM, TRUE_BODY, PULL, GRAVITY_WELL),
+    FIRE_PHOENIX("fire_phoenix", SoulKind.BEAST, 0xFF7030, 2, 1.32, BeastSpecies.FIRE_PHOENIX, null, false,
+            FLAME_BURST, HEAL, BOLT, BLINK, BARRAGE, SHIELD, TRUE_BODY, SPIRIT_SWARM, METEOR),
+    ICE_PHOENIX("ice_phoenix", SoulKind.BEAST, 0xB0E8FF, 2, 1.32, BeastSpecies.ICE_PHOENIX, null, false,
+            FROST_NOVA, BOLT, SHIELD, BLINK, BARRAGE, ROOT, TRUE_BODY, REFLECT, STARFALL),
+    DARK_PHOENIX("dark_phoenix", SoulKind.BEAST, 0x9040D0, 2, 1.3, BeastSpecies.DARK_PHOENIX, null, false,
+            WEAKEN, FLAME_BURST, BLINK, POISON_CLOUD, SPIRIT_SWARM, PULL, TRUE_BODY, GRAVITY_WELL, STARFALL),
+    MANDALA_SERPENT("mandala_serpent", SoulKind.BEAST, 0xA060F0, 4, 1.18, BeastSpecies.MANDALA_SERPENT, null, false,
+            POISON_CLOUD, PULL, BOLT, ROOT, BLINK, WEAKEN, TRUE_BODY, BARRAGE, DOMAIN),
+    CRYSTAL_UNICORN("crystal_unicorn", SoulKind.BEAST, 0xB8ECFF, 3, 1.24, BeastSpecies.CRYSTAL_UNICORN, null, false,
+            HEAL, DASH_STRIKE, SHIELD, LIGHTNING, REFLECT, EMPOWER, TRUE_BODY, BARRAGE, STARFALL),
+    SEVEN_PAGODA("seven_pagoda", SoulKind.TOOL, 0xFFE8A0, 2, 1.3, null, "soul_pagoda", true,
+            HEAL, EMPOWER, SHIELD, WEAKEN, REFLECT, ROAR, TRUE_BODY, SPIRIT_SWARM, DOMAIN),
+    SEVEN_KILL_SWORD("seven_kill_sword", SoulKind.TOOL, 0xE0E8FF, 2, 1.34, null, "soul_kill_sword", false,
+            DASH_STRIKE, BLADE_STORM, BLINK, BARRAGE, WEAKEN, EMPOWER, TRUE_BODY, LIGHTNING, STARFALL),
+    REAPER_SCYTHE("reaper_scythe", SoulKind.TOOL, 0x704090, 2, 1.3, null, "soul_scythe", false,
+            BLADE_STORM, PULL, WEAKEN, DASH_STRIKE, POISON_CLOUD, LEAP_SLAM, TRUE_BODY, GRAVITY_WELL, METEOR),
+    SEA_TRIDENT("sea_trident", SoulKind.TOOL, 0x40B8FF, 1, 1.5, null, "soul_trident", false,
+            DASH_STRIKE, LIGHTNING, PULL, SHIELD, BARRAGE, ROAR, TRUE_BODY, GRAVITY_WELL, DOMAIN),
+    HEAVEN_HARP("heaven_harp", SoulKind.TOOL, 0xFFD8F8, 3, 1.2, null, "soul_harp", true,
+            ROAR, HEAL, SPIRIT_SWARM, WEAKEN, SHIELD, BARRAGE, TRUE_BODY, PULL, STARFALL),
+    STAR_EYE("star_eye", SoulKind.TOOL, 0x90A8FF, 4, 1.15, null, "soul_eye", true,
+            WEAKEN, BOLT, BLINK, REFLECT, LIGHTNING, PULL, TRUE_BODY, ROOT, GRAVITY_WELL),
+    ANGEL_SWORD("angel_sword", SoulKind.TOOL, 0xFFF4C0, 1, 1.46, null, "soul_angel_sword", false,
+            DASH_STRIKE, HEAL, FLAME_BURST, SHIELD, BLADE_STORM, LEAP_SLAM, TRUE_BODY, SPIRIT_SWARM, METEOR),
+    SOUL_SAUSAGE("soul_sausage", SoulKind.TOOL, 0xD07050, 10, 0.9, null, "soul_sausage", false,
+            HEAL, EMPOWER, SHIELD, ROAR, TOOL_STRIKE, BARRAGE, TRUE_BODY, REFLECT, DOMAIN),
+    THOUSAND_CYPRESS("thousand_cypress", SoulKind.PLANT, 0x5AA060, 9, 1.05, null, "soul_cypress", false,
+            ROOT, SHIELD, SLAM, HEAL, REFLECT, TOOL_STRIKE, TRUE_BODY, GRAVITY_WELL, METEOR),
+    SILVER_EMPEROR_GRASS("silver_emperor_grass", SoulKind.PLANT, 0x8EC8FF, 3, 1.26, null, "soul_silver_grass", false,
+            ROOT, PULL, POISON_CLOUD, HEAL, BLADE_STORM, BARRAGE, TRUE_BODY, SPIRIT_SWARM, DOMAIN);
 
     public final String id;
     public final SoulKind kind;
@@ -126,6 +168,19 @@ public enum MartialSoul {
 
     public boolean isUseless() {
         return this == RUSTY_HOE || this == WILD_GRASS;
+    }
+
+    private static SkillMod[][] MODS;
+
+    /** Модификатор навыка кольца — делает навык уникальным среди всех душ. */
+    public SkillMod mod(int ringIndex) {
+        if (MODS == null) MODS = SkillMod.assign(values());
+        if (ringIndex < 0 || ringIndex >= 9) return null;
+        return MODS[ordinal()][ringIndex];
+    }
+
+    public SoulRank rank() {
+        return SoulRank.of(this);
     }
 
     public SkillEffect skill(int ringIndex) {
@@ -157,12 +212,13 @@ public enum MartialSoul {
     }
 
     public static MartialSoul rollExcept(RandomSource rnd, MartialSoul except) {
+        // Шанс выпадения по рангу души: мусорные часто, божественные крайне редко
         int total = 0;
-        for (MartialSoul s : values()) if (s != except) total += s.weight;
+        for (MartialSoul s : values()) if (s != except && s != NONE) total += s.rank().weight;
         int r = rnd.nextInt(Math.max(1, total));
         for (MartialSoul s : values()) {
-            if (s == except) continue;
-            r -= s.weight;
+            if (s == except || s == NONE) continue;
+            r -= s.rank().weight;
             if (r < 0) return s;
         }
         return MOON_WOLF;

@@ -59,7 +59,8 @@ public class SoulScreen extends Screen {
         int lx = x0 + 8, ly = y0 + 18;
         RankInfo rank = d.rank();
         g.drawString(font, d.soul.displayName().copy().withStyle(ChatFormatting.BOLD), lx, ly, d.soul.color);
-        g.drawString(font, Component.translatable("kind.soulcontinent." + d.soul.kind.name().toLowerCase(Locale.ROOT))
+        g.drawString(font, d.soul.rank().displayName().copy().withStyle(st -> st.withColor(d.soul.rank().color)).append(" · ")
+                .append(Component.translatable("kind.soulcontinent." + d.soul.kind.name().toLowerCase(Locale.ROOT)))
                 .append(" · ").append(Component.translatable("screen.soulcontinent.form", d.formStage())), lx, ly + 10, 0xA0A0C0);
         int y = ly + 23;
         y = line(g, lx, y, "screen.soulcontinent.rank", rank.name().getString(), rank.color());
@@ -157,6 +158,12 @@ public class SoulScreen extends Screen {
         t.add(Component.empty());
         t.add(Component.translatable("screen.soulcontinent.tt_action").withStyle(ChatFormatting.GOLD));
         t.add(Component.literal("  ").append(Component.translatable("effect.soulcontinent." + sk.id() + ".desc")).withStyle(ChatFormatting.WHITE));
+        SkillMod mod = d.soul.mod(i);
+        if (mod != null) {
+            t.add(Component.translatable("screen.soulcontinent.tt_mod").append(mod.displayName()).withStyle(ChatFormatting.LIGHT_PURPLE));
+            t.add(Component.literal("  ").append(mod.description()).withStyle(ChatFormatting.GRAY));
+        }
+        if (i == 8) t.add(Component.translatable("screen.soulcontinent.tt_ultimate").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         t.add(Component.translatable("screen.soulcontinent.tt_cost", sk.cost(i), sk.cooldown / 20).withStyle(ChatFormatting.AQUA));
         t.add(Component.empty());
         t.add(Component.translatable("screen.soulcontinent.tt_aspect").append(asp.displayName()).withStyle(s -> s.withColor(asp.color)));

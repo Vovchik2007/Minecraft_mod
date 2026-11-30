@@ -20,4 +20,11 @@ public final class ContinentLayoutData {
             new ContinentLayout.Forest("mist_forest", 3216, -2160, 544, 4.5, "mist"),
             new ContinentLayout.Forest("scarlet_forest", 80, 1456, 320, 3.6, "scarlet"),
     };
+
+    /** Остров Бога Моря: центр и радиус (блоки). */
+    public static final int SEA_ISLE_X = 5366, SEA_ISLE_Z = 655, SEA_ISLE_R = 317;
+
+    /** Гробницы богов: id бога, x, z. */
+    public static final String[] TOMB_GODS = {"sky_thunder", "ice_empress", "asura", "sun_king", "poison_lord", "jade_sage"};
+    public static final int[][] TOMB_POS = {{-1296, -2000}, {2448, -3280}, {-1328, 1264}, {3088, 1648}, {2704, -208}, {3952, -2576}};
 }

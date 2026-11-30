@@ -60,6 +60,42 @@ put(f"aspect.{M}.water", "Вода", "Water"); put(f"aspect.{M}.water.desc", "В
 put(f"aspect.{M}.dragon", "Драконья мощь", "Dragon Might"); put(f"aspect.{M}.dragon.desc", "×1.2 урона, чистый урон и страх (слабость).", "×1.2 damage, true damage and fear.")
 put(f"ring.{M}.tier.5", "Золотое (миллион лет)", "Golden (million years)")
 
+# ---------------- ранги душ, модификаторы, ульты, отказ
+for k, (r, e) in {"trash": ("Мусорная душа", "Trash Soul"), "common": ("Обычная душа", "Common Soul"), "rare": ("Редкая душа", "Rare Soul"),
+                  "epic": ("Эпическая душа", "Epic Soul"), "legendary": ("Легендарная душа", "Legendary Soul"), "divine": ("Божественная душа", "Divine Soul")}.items():
+    put(f"soulrank.{M}.{k}", r, e)
+MODS = {
+ "echo": ("Эхо", "Echo", "Через секунду навык повторяется с силой 50%.", "The skill repeats after a second at 50% power."),
+ "split": ("Осколки", "Shards", "Каждое попадание разлетается тремя осколками.", "Each hit splits into three shards."),
+ "chain": ("Цепь", "Chain", "Урон перескакивает на ещё трёх врагов.", "Damage jumps to three more enemies."),
+ "lifesteal": ("Жажда жизни", "Lifesteal", "Лечит на 15% нанесённого урона.", "Heals for 15% of damage dealt."),
+ "execute": ("Казнь", "Execute", "+60% урона по врагам с здоровьем ниже 35%.", "+60% damage to enemies below 35% health."),
+ "bleed": ("Кровотечение", "Bleed", "Иссушение и урон в течение 4 секунд.", "Wither and damage over 4 seconds."),
+ "freeze": ("Оледенение", "Frostbind", "Замораживает цель на 3 секунды.", "Freezes the target for 3 seconds."),
+ "stun": ("Оглушение", "Stun", "Оглушает цель на 1.5 секунды.", "Stuns the target for 1.5 seconds."),
+ "knockup": ("Подброс", "Launch", "Подбрасывает цель в воздух.", "Launches the target into the air."),
+ "vortex": ("Воронка", "Vortex", "Затягивает врагов вокруг цели.", "Pulls nearby enemies to the target."),
+ "mark": ("Метка", "Mark", "Метит цель: следующее попадание +30%.", "Marks the target: next hit +30%."),
+ "orbit": ("Орбита клинков", "Blade Orbit", "Клинки души кружат вокруг тебя 5 секунд.", "Soul blades orbit you for 5 seconds."),
+ "haste": ("Ускорение", "Haste", "После навыка — скорость и спешка.", "Speed and haste after casting."),
+ "barrier": ("Барьер", "Barrier", "После навыка — щит поглощения урона.", "An absorption shield after casting."),
+ "detonate": ("Отложенный взрыв", "Delayed Blast", "Через 1.5 с в точке каста — взрыв.", "An explosion at the cast point after 1.5 s."),
+ "clone": ("Двойник", "Phantom Double", "Призрачный двойник повторяет удар.", "A phantom double repeats the strike."),
+ "soulburn": ("Огонь души", "Soulburn", "Поджигает и ослабляет цель.", "Burns and weakens the target."),
+ "mana_leech": ("Поглощение силы", "Power Leech", "Каждое попадание восстанавливает силу души.", "Each hit restores soul power."),
+}
+for k, (r, e, rd, ed) in MODS.items():
+    put(f"skillmod.{M}.{k}", r, e)
+    put(f"skillmod.{M}.{k}.desc", rd, ed)
+put(f"screen.{M}.tt_mod", "Особенность навыка: ", "Skill trait: ")
+put(f"screen.{M}.tt_ultimate", "★ Высшая техника: кинематографичный ульт", "★ Ultimate technique: cinematic finisher")
+put(f"msg.{M}.soul_rank", "Ранг души: %s", "Soul rank: %s")
+put(f"msg.{M}.reroll_offer", "Не нравится душа? Можно один раз отказаться и пробудить другую:", "Don't like your soul? You may refuse it once and awaken another:")
+put(f"msg.{M}.reroll_button", "[Отказаться от души]", "[Refuse soul]")
+put(f"msg.{M}.reroll_hover", "Один раз, пока нет колец. Новая душа будет другой.", "Once, before any rings. The new soul will differ.")
+put(f"msg.{M}.reroll_denied", "Отказаться от души можно только один раз — сразу после первого пробуждения, пока нет колец.", "You can refuse your soul only once, right after the first awakening, before any rings.")
+put(f"msg.{M}.reroll_done", "Душа «%s» ушла. Пробудилась новая: %s (врождённая сила %s)", "The %s soul departed. A new one awakened: %s (innate %s)")
+
 #@@MORE@@
 
 json.dump(ru, open(os.path.join(A, "ru_ru.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

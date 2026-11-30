@@ -124,6 +124,17 @@ public class ClientEvents {
     // ------------------------------------------------------------------ тряска камеры
 
     @SubscribeEvent
+    public static void fov(ViewportEvent.ComputeFov event) {
+        double m = com.soulcontinent.client.fx.UltimateClient.fovMultiplier((float) event.getPartialTick());
+        if (m != 1) event.setFOV(event.getFOV() * m);
+    }
+
+    @SubscribeEvent
+    public static void hudUltimate(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+        com.soulcontinent.client.fx.UltimateClient.renderHud(event.getGuiGraphics(), event.getPartialTick());
+    }
+
+    @SubscribeEvent
     public static void camera(ViewportEvent.ComputeCameraAngles event) {
         float[] s = ClientFx.cameraShake((float) event.getPartialTick());
         if (s == null) return;
@@ -143,6 +154,7 @@ public class ClientEvents {
         Vec3 cam = event.getCamera().getPosition();
         PoseStack pose = event.getPoseStack();
         MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
+        com.soulcontinent.client.fx.UltimateClient.renderWorld(pose, buf, cam, partial);
         for (Player p : mc.level.players()) {
             ClientSoulCache.Visual v = ClientSoulCache.get(p.getId());
             if (v == null || p.isInvisible()) continue;
@@ -178,27 +190,32 @@ public class ClientEvents {
      * Кольца появляются из-под ног одно за другим и распределяются вдоль тела,
      * медленно поднимаясь и опускаясь; каждое вращается в свою сторону, по поясу бегут иероглифы.
      */
+    /**
+     * Кольца души как в аниме: лежат горизонтально и расходятся вширь концентрическими кругами вокруг мастера
+     * (1-е — ближе всех, 9-е — дальше всех), а не стопкой вверх. От первого лица кольца опускаются к ногам
+     * и становятся полупрозрачными, чтобы не мешать обзору.
+     */
     private static void drawRings(PoseStack pose, MultiBufferSource buf, ClientSoulCache.Visual v, float t, float sinceRelease, boolean firstPerson) {
         int n = v.rings.length;
-        float scale = v.trueBody ? 2.0f : 1.0f;
-        float height = v.trueBody ? 3.4f : 1.8f;
+        float scale = v.trueBody ? 1.8f : 1.0f;
+        float baseY = firstPerson ? 0.04f : (v.trueBody ? 1.6f : 0.95f);
         for (int i = 0; i < n; i++) {
             float appear = Mth.clamp((sinceRelease - i * 4f) / 12f, 0f, 1f);
             if (appear <= 0) continue;
-            float base = 0.15f + (n == 1 ? 0.45f : i * (height - 0.35f) / Math.max(1, n - 1));
-            // Кольца «дышат»: плавно скользят вверх-вниз вдоль тела
-            float travel = Mth.sin(t * 0.035f + i * 0.9f) * (0.25f + 0.15f * (i % 2));
-            float yy = Mth.lerp(easeOut(appear), 0.02f, base + travel);
-            if (firstPerson && yy > 1.1f) continue;
             int age = v.rings[i];
+            // каждое следующее кольцо шире предыдущего; лёгкое «дыхание» по высоте
+            float radius = (0.75f + i * 0.38f) * scale * (0.55f + 0.45f * easeOut(appear));
+            float yy = baseY + (firstPerson ? i * 0.004f : i * 0.012f + Mth.sin(t * 0.04f + i * 0.8f) * 0.05f);
+            float alpha = (firstPerson ? 0.45f : 0.95f) * appear;
             pose.pushPose();
             pose.translate(0, yy, 0);
-            pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(t * 0.04f + i) * 5f));
-            pose.mulPose(Axis.ZP.rotationDegrees(Mth.cos(t * 0.035f + i * 0.7f) * 5f));
-            float radius = (0.78f + RingAge.tier(age) * 0.05f) * scale * (0.6f + 0.4f * appear);
-            float spin = (i % 2 == 0 ? 1 : -1) * t * 0.012f;
+            if (!firstPerson) {
+                pose.mulPose(Axis.XP.rotationDegrees(Mth.sin(t * 0.03f + i) * 2.5f));
+                pose.mulPose(Axis.ZP.rotationDegrees(Mth.cos(t * 0.027f + i * 0.7f) * 2.5f));
+            }
+            float spin = (i % 2 == 0 ? 1 : -1) * t * (0.01f - i * 0.0006f);
             pose.mulPose(Axis.YP.rotation(spin * 3));
-            RingDraw.soulRing(pose, buf, radius, 0.16f * scale, RingAge.color(age), RingAge.glowColor(age), 0.95f * appear, spin);
+            RingDraw.soulRing(pose, buf, radius, (0.14f + i * 0.01f) * scale, RingAge.color(age), RingAge.glowColor(age), alpha, spin);
             pose.popPose();
         }
     }
@@ -211,7 +228,7 @@ public class ClientEvents {
         int stage = v.stage;
         int col = v.soul.color;
         float bodyYaw = Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot);
-        if (stage >= 3) {
+        if (stage >= 3 && !firstPerson) {
             int n = Math.min(10, stage);
             for (int i = 0; i < n; i++) {
                 double a = t * 0.06 + Math.PI * 2 * i / n;

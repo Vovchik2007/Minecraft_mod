@@ -55,6 +55,10 @@ public final class ClientFx {
                 }
                 return;
             }
+            case ULTIMATE -> {
+                UltimateClient.start(p);
+                return;
+            }
             case CAST_POSE -> {
                 ClientSoulCache.Visual v = ClientSoulCache.getOrCreate(p.entityId);
                 v.pose = p.data;
@@ -70,6 +74,7 @@ public final class ClientFx {
 
     public static void clear() {
         ACTIVE.clear();
+        UltimateClient.clear();
         shake = 0;
         shakeUntil = 0;
     }
@@ -107,6 +112,12 @@ public final class ClientFx {
             if (p.entityId >= 0) {
                 Entity e = mc.level.getEntity(p.entityId);
                 if (e != null) pos = e.getPosition(partial).add(p.type == SoulFX.Fx.SPHERE ? new Vec3(0, e.getBbHeight() / 2, 0) : Vec3.ZERO);
+            }
+            // От первого лица объёмные оболочки вокруг самого игрока закрывают обзор — пропускаем их
+            if (mc.options.getCameraType().isFirstPerson() && mc.player != null) {
+                boolean aroundSelf = p.entityId == mc.player.getId() || pos.distanceTo(cam) < 2.5;
+                if (aroundSelf && (p.type == SoulFX.Fx.SPHERE || p.type == SoulFX.Fx.PILLAR || p.type == SoulFX.Fx.WINGS_GUST
+                        || p.type == SoulFX.Fx.SOUL_RISE && age > 30)) continue;
             }
             pose.pushPose();
             pose.translate(pos.x - cam.x, pos.y - cam.y, pos.z - cam.z);

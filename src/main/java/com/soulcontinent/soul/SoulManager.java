@@ -59,7 +59,9 @@ public final class SoulManager {
     }
 
     private static void finishAwakening(ServerPlayer p, SoulData d) {
+        boolean first = !d.awakened && d.rings.isEmpty();
         d.soul = MartialSoul.roll(p.getRandom());
+        d.canReroll = first;
         d.innate = MartialSoul.rollInnate(d.soul, p.getRandom());
         d.awakened = true;
         d.level = Math.max(d.innate, 0);
@@ -90,6 +92,41 @@ public final class SoulManager {
         } else if (d.innate == 0) {
             p.sendSystemMessage(Component.translatable("msg.soulcontinent.no_innate").withStyle(ChatFormatting.GRAY));
         }
+        p.sendSystemMessage(Component.translatable("msg.soulcontinent.soul_rank", d.soul.rank().displayName().copy().withStyle(st -> st.withColor(d.soul.rank().color))));
+        if (d.canReroll) {
+            Component btn = Component.translatable("msg.soulcontinent.reroll_button").withStyle(st -> st.withColor(0xFFB040).withBold(true).withUnderlined(true)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/soul refuse"))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.translatable("msg.soulcontinent.reroll_hover"))));
+            p.sendSystemMessage(Component.translatable("msg.soulcontinent.reroll_offer").append(" ").append(btn));
+        }
+        applyStats(p, d);
+        sync(p);
+    }
+
+    /** Отказ от первой души: один раз, пока нет колец. Пробуждается другая душа. */
+    public static void refuseSoul(ServerPlayer p) {
+        SoulData d = SoulCapability.get(p);
+        if (!d.awakened || !d.canReroll || !d.rings.isEmpty()) {
+            p.sendSystemMessage(Component.translatable("msg.soulcontinent.reroll_denied").withStyle(ChatFormatting.RED));
+            return;
+        }
+        MartialSoul old = d.soul;
+        ServerLevel level = (ServerLevel) p.level();
+        SoulFX.fx(level, SoulFX.Fx.SOUL_RISE, p.position(), Vec3.ZERO, old.color, 1, 60, p.getId(), old.ordinal());
+        SoulFX.burst(level, p.position().add(0, 1.2, 0), 80, 0.8, old.color, 0.7f);
+        d.soul = MartialSoul.rollExcept(p.getRandom(), old);
+        d.innate = MartialSoul.rollInnate(d.soul, p.getRandom());
+        d.level = Math.max(d.innate, d.level);
+        d.canReroll = false;
+        d.released = false;
+        SoulFX.column(level, p.position(), 6, 70, d.soul.color);
+        SoulFX.fx(level, SoulFX.Fx.SOUL_RISE, p.position(), Vec3.ZERO, d.soul.color, 1, 100, p.getId(), d.soul.ordinal());
+        level.playSound(null, p.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.9f, 0.9f);
+        p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
+        p.connection.send(new ClientboundSetTitleTextPacket(d.soul.displayName().copy().withStyle(s -> s.withColor(d.soul.color).withBold(true))));
+        p.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("msg.soulcontinent.innate", d.innate).withStyle(ChatFormatting.AQUA)));
+        p.sendSystemMessage(Component.translatable("msg.soulcontinent.reroll_done", old.displayName(), d.soul.displayName(), d.innate).withStyle(ChatFormatting.LIGHT_PURPLE));
+        p.sendSystemMessage(Component.translatable("msg.soulcontinent.soul_rank", d.soul.rank().displayName().copy().withStyle(st -> st.withColor(d.soul.rank().color))));
         applyStats(p, d);
         sync(p);
     }

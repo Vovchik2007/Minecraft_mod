@@ -2,6 +2,7 @@
 Генератор Континента Душ: карта (регионы/высоты/ярусы), биомы, noise settings, измерение,
 пресет мира, фичи, модификаторы биомов Forge, красивая карта для GUI и метаданные для Java.
 """
+import math
 import json, math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -236,7 +237,24 @@ with open(os.path.join(JAVA, "world/ContinentLayoutData.java"), "w") as f:
     f.write("    };\n\n    public static final ContinentLayout.Forest[] FORESTS = {\n")
     for key, fx, fy, fr, L, flav in FORESTS:
         f.write(f'            new ContinentLayout.Forest("{key}", {bx(fx)}, {bz(fy)}, {fr * 32}, {L}, "{flav}"),\n')
-    f.write("    };\n}\n")
+    f.write("    };\n\n")
+    # Остров Бога Моря: центр масс острова
+    iy, ix = np.nonzero(reg == R["sea_temple_isle"])
+    icx, icy = float(ix.mean()), float(iy.mean())
+    irad = int(math.sqrt(len(ix) / math.pi) * 32)
+    f.write(f"    /** Остров Бога Моря: центр и радиус (блоки). */\n    public static final int SEA_ISLE_X = {bx(icx)}, SEA_ISLE_Z = {bz(icy)}, SEA_ISLE_R = {irad};\n\n")
+    # Гробницы богов: по одной в глубине шести регионов
+    f.write("    /** Гробницы богов: id бога, x, z. */\n    public static final String[] TOMB_GODS = {")
+    tombs = []
+    for gid, rname in (("sky_thunder", "thunder_peaks"), ("ice_empress", "frozen_north"), ("asura", "ash_valley"),
+                       ("sun_king", "golden_sands"), ("poison_lord", "poison_marsh"), ("jade_sage", "jade_hills")):
+        yy, xx = np.nonzero(reg == R[rname])
+        if len(xx) == 0: continue
+        mx, my = xx.mean(), yy.mean()
+        k = int(np.argmin((xx - mx) ** 2 + (yy - my) ** 2))
+        tombs.append((gid, bx(xx[k]), bz(yy[k])))
+    f.write(", ".join(f'"{g}"' for g, _, _ in tombs) + "};\n")
+    f.write("    public static final int[][] TOMB_POS = {" + ", ".join(f"{{{x}, {z}}}" for _, x, z in tombs) + "};\n}\n")
 
 # ---------------------------------------------------------------- красивая карта для GUI
 COL = {"abyssal_sea": (22, 44, 92), "eastern_sea": (40, 86, 150), "coast": (226, 210, 160), "river": (70, 130, 200),
