@@ -11,7 +11,9 @@ import net.minecraft.network.chat.Component;
  */
 public enum Aspect {
     FIRE(0xFF6A1E), FROST(0xA8ECFF), THUNDER(0x7FD4FF), POISON(0x5FE05A), SHADOW(0x8A4CFF),
-    EARTH(0xC8A060), WIND(0xC8FFE8), LIGHT(0xFFF0A0), LIFE(0x8CFF9C), MOON(0xC8D8FF);
+    EARTH(0xC8A060), WIND(0xC8FFE8), LIGHT(0xFFF0A0), LIFE(0x8CFF9C), MOON(0xC8D8FF),
+    /** Вода и бездна: звери моря. */
+    WATER(0x3AA8FF), DRAGON(0xFFC040);
 
     public final int color;
 
@@ -39,6 +41,8 @@ public enum Aspect {
             case LIGHT -> ParticleTypes.END_ROD;
             case LIFE -> ParticleTypes.HAPPY_VILLAGER;
             case MOON -> ParticleTypes.GLOW;
+            case WATER -> ParticleTypes.BUBBLE_POP;
+            case DRAGON -> ParticleTypes.DRAGON_BREATH;
         };
     }
 
@@ -54,7 +58,18 @@ public enum Aspect {
             case CRYSTAL_RHINO, FROST_OWL -> FROST;
             case THUNDER_BEAR -> THUNDER;
             case JADE_SERPENT, ABYSS_CENTIPEDE, BLOOD_SCORPION -> POISON;
-            case STORM_EAGLE -> WIND;
+            case STORM_EAGLE, WIND_HAWK -> WIND;
+            case WHITE_TIGER, TERROR_BEAR -> LIGHT;
+            case NETHER_CAT, GHOST_BAT, DARK_PHOENIX, FACE_SPIDER -> SHADOW;
+            case AZURE_DRAGON -> THUNDER;
+            case GOLDEN_DRAGON, SILVER_DRAGON -> DRAGON;
+            case BONE_DRAGON, MANDALA_SERPENT, GOLDEN_CENTIPEDE -> POISON;
+            case CRYSTAL_UNICORN -> LIFE;
+            case TITAN_APE, ARMORED_PANGOLIN -> EARTH;
+            case SKY_PYTHON -> THUNDER;
+            case ICE_BEAR, ICE_SCORPION, ICE_PHOENIX -> FROST;
+            case FIRE_PHOENIX, LAVA_LIZARD -> FIRE;
+            case DEEP_WHALE, BLOOD_SHARK, SPIRIT_SEAHORSE, KRAKEN, ABYSS_RAY, LANTERN_JELLY, GOLDEN_KOI, SEA_CRAB -> WATER;
         };
     }
 

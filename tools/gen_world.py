@@ -402,19 +402,22 @@ def B(*pairs):  # звери духа: ("вид", вес, мин, макс)
 SPORES = lambda pr: {"options": {"type": "minecraft:spore_blossom_air"}, "probability": pr}
 
 biome("abyssal_sea", 0.5, 0.5, 0x6080C8, 0x9AB0D8, 0x1E4AA8, 0x0A1E44, extra={9: ["minecraft:seagrass_deep", "minecraft:kelp_cold"]},
-      water_creatures=FISH + [spawn("minecraft:dolphin", 2, 1, 2)])
+      water_creatures=FISH + [spawn("minecraft:dolphin", 2, 1, 2)],
+      monsters=B(("deep_whale", 3, 1, 1), ("kraken", 3, 1, 1), ("blood_shark", 8, 1, 3), ("abyss_ray", 5, 1, 2), ("lantern_jelly", 6, 2, 4)))
 biome("eastern_sea", 0.7, 0.5, 0x70A0E0, 0xB0C8E8, 0x3D7FD6, 0x123A6A, extra={9: ["minecraft:seagrass_normal", "minecraft:kelp_warm", "minecraft:sea_pickle"]},
-      water_creatures=FISH + [spawn("minecraft:tropical_fish", 8, 4, 8), spawn("minecraft:dolphin", 2, 1, 2)])
+      water_creatures=FISH + [spawn("minecraft:tropical_fish", 8, 4, 8), spawn("minecraft:dolphin", 2, 1, 2)],
+      monsters=B(("blood_shark", 6, 1, 2), ("spirit_seahorse", 8, 2, 4), ("lantern_jelly", 6, 2, 4), ("abyss_ray", 4, 1, 2), ("sea_crab", 3, 1, 1), ("golden_koi", 4, 2, 3)))
 biome("coast", 0.8, 0.4, 0x78A8FF, 0xC0D8FF, 0x44AFF5, 0x062A55, extra={9: ["minecraft:patch_sugar_cane"]},
-      creatures=[spawn("minecraft:turtle", 4, 2, 4)], monsters=B(("stone_turtle", 3, 1, 1)))
+      creatures=[spawn("minecraft:turtle", 4, 2, 4)], monsters=B(("stone_turtle", 3, 1, 1), ("sea_crab", 3, 1, 1), ("armored_pangolin", 2, 1, 1)))
 biome("river", 0.6, 0.5, 0x78A8FF, 0xC0D8FF, 0x3F76E4, 0x050533, extra={9: ["minecraft:seagrass_normal", "minecraft:patch_sugar_cane"]},
-      water_creatures=[spawn("minecraft:salmon", 5, 1, 5), spawn("minecraft:squid", 2, 1, 4)])
+      water_creatures=[spawn("minecraft:salmon", 5, 1, 5), spawn("minecraft:squid", 2, 1, 4)],
+      monsters=B(("golden_koi", 8, 2, 4), ("spirit_seahorse", 3, 1, 2)))
 biome("imperial_plains", 0.8, 0.4, 0x78A8FF, 0xC0D8FF, 0x3F76E4, 0x050533, grass=0x8DC860, foliage=0x77AB2F,
       extra={9: ["minecraft:trees_plains", "minecraft:flower_plains", "minecraft:patch_grass_plain", "minecraft:patch_tall_grass_2", "minecraft:patch_pumpkin", "minecraft:patch_sugar_cane", f"{MOD}:herbs_sun_grass"]},
-      monsters=B(("moon_rabbit", 6, 1, 3), ("moon_wolf", 1, 1, 2)), creatures=PASSIVE_PLAINS, ambient=BAT)
+      monsters=B(("moon_rabbit", 6, 1, 3), ("moon_wolf", 1, 1, 2), ("wind_hawk", 2, 1, 2), ("armored_pangolin", 1, 1, 1)), creatures=PASSIVE_PLAINS, ambient=BAT)
 biome("eastern_plains", 0.9, 0.5, 0x7AB0FF, 0xC8DCFF, 0x3F86E4, 0x050533, grass=0x9ED16A, foliage=0x7FB838,
       extra={9: ["minecraft:trees_meadow", "minecraft:trees_cherry", "minecraft:flower_meadow", "minecraft:flower_cherry", "minecraft:patch_grass_plain", "minecraft:patch_tall_grass_2", "minecraft:patch_melon", f"{MOD}:herbs_sun_grass"]},
-      monsters=B(("moon_rabbit", 6, 1, 3), ("iron_boar", 1, 1, 1)), creatures=PASSIVE_PLAINS, ambient=BAT)
+      monsters=B(("moon_rabbit", 6, 1, 3), ("iron_boar", 1, 1, 1), ("wind_hawk", 2, 1, 2)), creatures=PASSIVE_PLAINS, ambient=BAT)
 biome("soul_city", 0.8, 0.4, 0x7EB0FF, 0xC8DCFF, 0x3F76E4, 0x050533, grass=0x8DC860, foliage=0x77AB2F, extra={}, carvers=False)
 
 def forest(name, sky, fog, water, grass, foliage, depth, beasts, trees, herbs, particle=None, temp=0.75):
@@ -424,11 +427,14 @@ def forest(name, sky, fog, water, grass, foliage, depth, beasts, trees, herbs, p
     biome(name, temp, 0.85, sky, fog, water, 0x05203A, grass=grass, foliage=foliage, extra={9: veg, 2: ["minecraft:forest_rock"]},
           monsters=beasts, creatures=PASSIVE_FOREST if depth == 0 else [], ambient=BAT, particle=particle)
 
-GREAT_EDGE = B(("moon_rabbit", 8, 2, 3), ("moon_wolf", 10, 2, 3), ("mist_deer", 6, 1, 2), ("iron_boar", 6, 1, 2), ("jade_serpent", 5), ("ghost_spider", 4))
+GREAT_EDGE = B(("moon_rabbit", 8, 2, 3), ("moon_wolf", 10, 2, 3), ("mist_deer", 6, 1, 2), ("iron_boar", 6, 1, 2), ("jade_serpent", 5), ("ghost_spider", 4), ("nether_cat", 3, 1, 1), ("ghost_bat", 4, 2, 3), ("armored_pangolin", 3))
 GREAT_MID = B(("moon_wolf", 8, 2, 3), ("flame_tiger", 6, 1, 1), ("shadow_leopard", 5, 1, 1), ("spirit_fox", 5, 1, 1), ("jade_serpent", 6),
-              ("ghost_spider", 5), ("thunder_bear", 5, 1, 1), ("rock_bull", 4), ("mountain_ape", 4, 1, 1), ("abyss_centipede", 3, 1, 1), ("storm_eagle", 3, 1, 1))
+              ("ghost_spider", 5), ("thunder_bear", 5, 1, 1), ("rock_bull", 4), ("mountain_ape", 4, 1, 1), ("abyss_centipede", 3, 1, 1), ("storm_eagle", 3, 1, 1),
+              ("white_tiger", 4, 1, 1), ("nether_cat", 4, 1, 1), ("mandala_serpent", 4, 1, 1), ("face_spider", 3, 1, 1), ("crystal_unicorn", 2, 1, 1), ("terror_bear", 3, 1, 1))
 GREAT_CORE = B(("flame_tiger", 6, 1, 1), ("thunder_bear", 6, 1, 1), ("blaze_lion", 5, 1, 1), ("crystal_rhino", 5, 1, 1), ("mountain_ape", 6, 1, 1),
-               ("spirit_fox", 5, 1, 1), ("jade_serpent", 5, 1, 1), ("abyss_centipede", 4, 1, 1), ("storm_eagle", 4, 1, 1), ("flame_crane", 3, 1, 1))
+               ("spirit_fox", 5, 1, 1), ("jade_serpent", 5, 1, 1), ("abyss_centipede", 4, 1, 1), ("storm_eagle", 4, 1, 1), ("flame_crane", 3, 1, 1),
+               ("titan_ape", 3, 1, 1), ("sky_python", 3, 1, 1), ("azure_dragon", 3, 1, 1), ("golden_dragon", 1, 1, 1), ("silver_dragon", 1, 1, 1),
+               ("bone_dragon", 2, 1, 1), ("white_tiger", 4, 1, 1), ("terror_bear", 4, 1, 1), ("crystal_unicorn", 3, 1, 1), ("dark_phoenix", 1, 1, 1))
 forest("starbeast_forest_outer", 0x6C9CE8, 0xA8C0E0, 0x3A70D0, 0x5DA845, 0x4A9A30, 0, GREAT_EDGE,
        ["minecraft:trees_birch_and_oak", "minecraft:dark_forest_vegetation", f"{MOD}:spirit_tree_azure"], [f"{MOD}:herbs_moon_orchid_rare", f"{MOD}:herbs_sky_peony"])
 forest("starbeast_forest_inner", 0x5A84D0, 0x8FA8D0, 0x3366C8, 0x3F8F48, 0x2F7F38, 1, GREAT_MID,
@@ -439,54 +445,54 @@ forest("starbeast_forest_core", 0x4A5CB8, 0x6E70B8, 0x40C8D0, 0x2E8070, 0x2A6A78
        [f"{MOD}:herbs_moon_orchid", f"{MOD}:herbs_blood_ginseng", f"{MOD}:herbs_ice_lotus", f"{MOD}:herbs_ghost_mushroom"], SPORES(0.02))
 biome("life_lake", 0.8, 0.95, 0x4A5CB8, 0x6E70B8, 0x5CF0E8, 0x1A6A70, grass=0x2E8070, foliage=0x2A6A78,
       extra={9: ["minecraft:patch_waterlily", "minecraft:seagrass_normal", f"{MOD}:herbs_ice_lotus"]},
-      monsters=B(("jade_serpent", 4, 1, 1)), water_creatures=[spawn("minecraft:glow_squid", 8, 2, 4)],
+      monsters=B(("jade_serpent", 4, 1, 1), ("golden_koi", 8, 2, 4), ("sky_python", 1, 1, 1)), water_creatures=[spawn("minecraft:glow_squid", 8, 2, 4)],
       particle={"options": {"type": "minecraft:glow"}, "probability": 0.01})
 SUNSET = B(("moon_rabbit", 8, 2, 4), ("moon_wolf", 10, 2, 3), ("iron_boar", 6, 1, 2), ("ghost_spider", 4, 1, 1), ("jade_serpent", 4), ("mist_deer", 4))
 forest("sunset_woods", 0xFFB080, 0xFFC8A0, 0x3F76E4, 0xC0A040, 0xD87828, 0, SUNSET,
        ["minecraft:trees_birch_and_oak", f"{MOD}:spirit_tree_gold"], [f"{MOD}:herbs_moon_orchid_rare", f"{MOD}:herbs_sun_grass"])
 forest("sunset_depths", 0xF09060, 0xE8A880, 0x3F76E4, 0xB08030, 0xC86020, 1,
-       SUNSET + B(("flame_tiger", 4, 1, 1), ("shadow_leopard", 3, 1, 1), ("thunder_bear", 3, 1, 1)),
+       SUNSET + B(("flame_tiger", 4, 1, 1), ("shadow_leopard", 3, 1, 1), ("thunder_bear", 3, 1, 1), ("white_tiger", 2, 1, 1), ("mandala_serpent", 3, 1, 1)),
        ["minecraft:dark_forest_vegetation", f"{MOD}:spirit_tree_gold"], [f"{MOD}:herbs_moon_orchid", f"{MOD}:herbs_flame_lily"], SPORES(0.004))
 MIST = B(("mist_deer", 10, 1, 3), ("spirit_fox", 6, 1, 1), ("jade_serpent", 6), ("moon_wolf", 5, 2, 3), ("storm_eagle", 3, 1, 1), ("moon_rabbit", 6, 2, 3))
 forest("mist_forest", 0x8CC8D0, 0xC0E0E0, 0x40A0B0, 0x6CC890, 0x58B070, 0, MIST,
        ["minecraft:bamboo", "minecraft:trees_cherry", f"{MOD}:spirit_tree_azure"], [f"{MOD}:herbs_sky_peony", f"{MOD}:herbs_moon_orchid_rare"],
        {"options": {"type": "minecraft:white_ash"}, "probability": 0.01})
 forest("mist_depths", 0x6AA8B8, 0xA0C8D0, 0x3090A0, 0x4CB080, 0x3C9860, 1,
-       MIST + B(("crystal_rhino", 3, 1, 1), ("abyss_centipede", 3, 1, 1), ("mountain_ape", 3, 1, 1)),
+       MIST + B(("crystal_rhino", 3, 1, 1), ("abyss_centipede", 3, 1, 1), ("mountain_ape", 3, 1, 1), ("crystal_unicorn", 3, 1, 1), ("azure_dragon", 1, 1, 1)),
        ["minecraft:bamboo", f"{MOD}:spirit_tree_azure", f"{MOD}:spirit_tree_violet"], [f"{MOD}:herbs_sky_peony", f"{MOD}:herbs_blood_ginseng"],
        {"options": {"type": "minecraft:white_ash"}, "probability": 0.03})
 SCARLET = B(("blood_scorpion", 6, 1, 1), ("ghost_spider", 6, 1, 2), ("shadow_leopard", 4, 1, 1), ("moon_rabbit", 4, 1, 2), ("iron_boar", 5))
 forest("scarlet_forest", 0xD08080, 0xE0A0A0, 0x6A70D0, 0xA05040, 0xB03030, 0, SCARLET,
        [f"{MOD}:spirit_tree_crimson", "minecraft:trees_birch_and_oak"], [f"{MOD}:herbs_flame_lily"])
-forest("scarlet_depths", 0xA04050, 0xB86070, 0x5050A0, 0x803030, 0x902020, 1, SCARLET + B(("blaze_lion", 3, 1, 1), ("flame_crane", 3, 1, 1)),
+forest("scarlet_depths", 0xA04050, 0xB86070, 0x5050A0, 0x803030, 0x902020, 1, SCARLET + B(("blaze_lion", 3, 1, 1), ("flame_crane", 3, 1, 1), ("face_spider", 4, 1, 1), ("lava_lizard", 4, 1, 2), ("fire_phoenix", 1, 1, 1), ("bone_dragon", 1, 1, 1)),
        [f"{MOD}:spirit_tree_crimson"], [f"{MOD}:herbs_flame_lily", f"{MOD}:herbs_blood_ginseng"], {"options": {"type": "minecraft:crimson_spore"}, "probability": 0.02})
 biome("thunder_peaks", 0.2, 0.4, 0x8AA0C8, 0xB8C4D8, 0x3F76E4, 0x050533, grass=0x7AA060, foliage=0x5E8E40,
       extra={6: ["minecraft:ore_emerald"], 9: ["minecraft:trees_grove", "minecraft:patch_grass_plain", f"{MOD}:herbs_snow_chrysanthemum"], 4: ["minecraft:ice_spike"]},
-      monsters=B(("rock_bull", 8, 1, 2), ("thunder_bear", 5, 1, 1), ("mountain_ape", 5, 1, 1), ("storm_eagle", 5, 1, 1), ("crystal_rhino", 3, 1, 1)),
+      monsters=B(("rock_bull", 8, 1, 2), ("thunder_bear", 5, 1, 1), ("mountain_ape", 5, 1, 1), ("storm_eagle", 5, 1, 1), ("crystal_rhino", 3, 1, 1), ("azure_dragon", 1, 1, 1), ("wind_hawk", 4, 1, 2)),
       creatures=[spawn("minecraft:goat", 6, 1, 3)])
 biome("frozen_north", -0.5, 0.5, 0x9AB4E0, 0xD8E4F4, 0x3938C9, 0x050533,
       extra={9: ["minecraft:trees_snowy", "minecraft:trees_taiga", f"{MOD}:herbs_snow_chrysanthemum", f"{MOD}:herbs_ice_lotus"], 4: ["minecraft:ice_spike", "minecraft:ice_patch"]},
-      monsters=B(("moon_wolf", 8, 2, 4), ("thunder_bear", 6, 1, 1), ("frost_owl", 6, 1, 1), ("crystal_rhino", 3, 1, 1)),
+      monsters=B(("moon_wolf", 8, 2, 4), ("thunder_bear", 6, 1, 1), ("frost_owl", 6, 1, 1), ("crystal_rhino", 3, 1, 1), ("ice_bear", 6, 1, 1), ("ice_scorpion", 4, 1, 1), ("ice_phoenix", 1, 1, 1)),
       creatures=[spawn("minecraft:polar_bear", 2, 1, 2), spawn("minecraft:rabbit", 4, 2, 3)])
 biome("ash_valley", 1.2, 0.0, 0x8A6A60, 0x9A7A70, 0x6A5A50, 0x201810, grass=0x7A6A40, foliage=0x5A4A2A, precip=False,
       extra={9: ["minecraft:trees_savanna", "minecraft:patch_dead_bush_2", f"{MOD}:herbs_flame_lily"], 2: ["minecraft:forest_rock"]},
-      monsters=B(("ghost_spider", 8, 1, 2), ("blood_scorpion", 7, 1, 1), ("blaze_lion", 4, 1, 1), ("abyss_centipede", 4, 1, 1)),
+      monsters=B(("ghost_spider", 8, 1, 2), ("blood_scorpion", 7, 1, 1), ("blaze_lion", 4, 1, 1), ("abyss_centipede", 4, 1, 1), ("lava_lizard", 6, 1, 2), ("golden_centipede", 3, 1, 1), ("fire_phoenix", 1, 1, 1), ("ghost_bat", 4, 2, 3)),
       particle={"options": {"type": "minecraft:white_ash"}, "probability": 0.06})
 biome("holy_plateau", 0.7, 0.3, 0x88B8FF, 0xF0F0FF, 0x5EA0F0, 0x102050, grass=0xA8D878, foliage=0x90C060,
       extra={4: [f"{MOD}:temple_ruin"], 9: ["minecraft:flower_meadow", "minecraft:patch_grass_plain", "minecraft:trees_cherry", f"{MOD}:herbs_sky_peony"]},
-      creatures=PASSIVE_PLAINS[:3], ambient=BAT, monsters=B(("moon_rabbit", 5, 1, 2), ("mist_deer", 3, 1, 2)))
+      creatures=PASSIVE_PLAINS[:3], ambient=BAT, monsters=B(("moon_rabbit", 5, 1, 2), ("mist_deer", 3, 1, 2), ("crystal_unicorn", 1, 1, 1)))
 biome("poison_marsh", 0.8, 0.9, 0x6A8A60, 0x7A9A70, 0x5A8030, 0x203010, grass=0x6A7A30, foliage=0x5A6A20,
       extra={9: ["minecraft:trees_mangrove", "minecraft:trees_swamp", "minecraft:patch_waterlily", "minecraft:seagrass_swamp", "minecraft:patch_sugar_cane_swamp", "minecraft:brown_mushroom_swamp", "minecraft:vines", f"{MOD}:herbs_blood_ginseng", f"{MOD}:herbs_ghost_mushroom"]},
-      monsters=B(("jade_serpent", 10, 1, 2), ("abyss_centipede", 6, 1, 1), ("ghost_spider", 5, 1, 2), ("stone_turtle", 3, 1, 1)), creatures=[spawn("minecraft:frog", 8, 2, 5)])
+      monsters=B(("jade_serpent", 10, 1, 2), ("abyss_centipede", 6, 1, 1), ("ghost_spider", 5, 1, 2), ("stone_turtle", 3, 1, 1), ("mandala_serpent", 5, 1, 1), ("golden_centipede", 3, 1, 1), ("ghost_bat", 4, 2, 3)), creatures=[spawn("minecraft:frog", 8, 2, 5)])
 biome("sea_temple_isle", 0.95, 0.9, 0x60C0FF, 0xB0E8FF, 0x30C8E0, 0x0A4060, grass=0x50D060, foliage=0x40C040,
       extra={4: [f"{MOD}:temple_ruin"], 9: ["minecraft:trees_jungle", "minecraft:bamboo_vegetation", "minecraft:patch_grass_jungle", "minecraft:patch_melon", f"{MOD}:herbs_ice_lotus", f"{MOD}:spirit_tree_azure"]},
-      monsters=B(("jade_serpent", 6, 1, 2), ("stone_turtle", 5, 1, 1), ("flame_crane", 3, 1, 1)), creatures=[spawn("minecraft:parrot", 6, 1, 2)])
+      monsters=B(("jade_serpent", 6, 1, 2), ("stone_turtle", 5, 1, 1), ("flame_crane", 3, 1, 1), ("sea_crab", 4, 1, 1), ("spirit_seahorse", 4, 2, 3), ("golden_koi", 4, 2, 3)), creatures=[spawn("minecraft:parrot", 6, 1, 2)])
 biome("golden_sands", 1.6, 0.0, 0xF0D090, 0xF8E8C0, 0x40B0C0, 0x103040, grass=0xBFB755, foliage=0xAEA42A, precip=False,
       extra={9: ["minecraft:patch_cactus_desert", "minecraft:patch_dead_bush_2", f"{MOD}:herbs_flame_lily", f"{MOD}:herbs_sun_grass"]},
-      monsters=B(("blood_scorpion", 7, 1, 1), ("flame_tiger", 4, 1, 1), ("blaze_lion", 3, 1, 1)), creatures=[spawn("minecraft:camel", 2, 1, 1)])
+      monsters=B(("blood_scorpion", 7, 1, 1), ("flame_tiger", 4, 1, 1), ("blaze_lion", 3, 1, 1), ("lava_lizard", 4, 1, 2), ("golden_centipede", 3, 1, 1), ("armored_pangolin", 3, 1, 1)), creatures=[spawn("minecraft:camel", 2, 1, 1)])
 biome("jade_hills", 0.75, 0.8, 0x78B8E8, 0xC0E0F0, 0x40A0B0, 0x0A3040, grass=0x6CC890, foliage=0x58B070,
       extra={9: ["minecraft:bamboo", "minecraft:trees_cherry", "minecraft:flower_cherry", "minecraft:patch_grass_jungle", f"{MOD}:herbs_moon_orchid_rare", f"{MOD}:herbs_sky_peony"], 6: ["minecraft:ore_emerald"]},
-      monsters=B(("mist_deer", 5, 1, 2), ("rock_bull", 5, 1, 2), ("spirit_fox", 3, 1, 1), ("moon_rabbit", 5, 2, 3)), creatures=[spawn("minecraft:panda", 3, 1, 2)])
+      monsters=B(("mist_deer", 5, 1, 2), ("rock_bull", 5, 1, 2), ("spirit_fox", 3, 1, 1), ("moon_rabbit", 5, 2, 3), ("crystal_unicorn", 2, 1, 1), ("wind_hawk", 3, 1, 2)), creatures=[spawn("minecraft:panda", 3, 1, 2)])
 
 # ---------------------------------------------------------------- фичи
 def placed(name, feature, placement):

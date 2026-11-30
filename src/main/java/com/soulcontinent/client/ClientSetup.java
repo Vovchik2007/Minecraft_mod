@@ -62,6 +62,10 @@ public class ClientSetup {
             case SPIDER -> new SpiderBeastModel(root);
             case SCORPION -> new ScorpionModel(root);
             case BIRD -> new BirdModel(root);
+            case FISH -> new AquaticModel(root, false);
+            case WHALE -> new AquaticModel(root, true);
+            case SQUID -> new SquidBeastModel(root);
+            case CRAB -> new CrabModel(root);
         };
     }
 

@@ -74,9 +74,11 @@ public class SoulPlayerLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             float sc = appear * formScale;
             pose.scale(sc, sc, sc);
             ModelPart ears = switch (sp == null ? com.soulcontinent.entity.BeastSpecies.MOON_WOLF : sp) {
-                case FLAME_TIGER, THUNDER_BEAR, BLAZE_LION, SHADOW_LEOPARD, MOUNTAIN_APE, STONE_TURTLE -> acc.earsRound;
-                case JADE_SERPENT, ROCK_BULL, CRYSTAL_RHINO, MIST_DEER, IRON_BOAR, ABYSS_CENTIPEDE -> acc.horns;
-                case FLAME_CRANE, STORM_EAGLE, FROST_OWL, GHOST_SPIDER, BLOOD_SCORPION -> acc.crest;
+                case FLAME_TIGER, THUNDER_BEAR, BLAZE_LION, SHADOW_LEOPARD, MOUNTAIN_APE, STONE_TURTLE, WHITE_TIGER, ICE_BEAR, TERROR_BEAR, TITAN_APE -> acc.earsRound;
+                case JADE_SERPENT, ROCK_BULL, CRYSTAL_RHINO, MIST_DEER, IRON_BOAR, ABYSS_CENTIPEDE, AZURE_DRAGON, GOLDEN_DRAGON, BONE_DRAGON,
+                     SILVER_DRAGON, CRYSTAL_UNICORN, SKY_PYTHON, MANDALA_SERPENT, GOLDEN_CENTIPEDE, LAVA_LIZARD -> acc.horns;
+                case FLAME_CRANE, STORM_EAGLE, FROST_OWL, GHOST_SPIDER, BLOOD_SCORPION, FIRE_PHOENIX, ICE_PHOENIX, DARK_PHOENIX, WIND_HAWK,
+                     FACE_SPIDER, ICE_SCORPION, DEEP_WHALE, BLOOD_SHARK, KRAKEN, ABYSS_RAY, LANTERN_JELLY, SEA_CRAB, SPIRIT_SEAHORSE, GOLDEN_KOI -> acc.crest;
                 default -> acc.earsPointy;
             };
             ears.xRot = Mth.sin(age * 0.1f) * 0.04f;

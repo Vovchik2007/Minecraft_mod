@@ -77,6 +77,18 @@
         "weight": 3,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:white_tiger",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:mandala_serpent",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],

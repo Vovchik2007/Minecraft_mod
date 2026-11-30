@@ -357,7 +357,11 @@ wjson(os.path.join(A, "blockstates/awakening_altar.json"), {"variants": {"": {"m
 wjson(os.path.join(A, "models/item/awakening_altar.json"), {"parent": f"{MOD}:block/awakening_altar"})
 for e in ["moon_rabbit", "moon_wolf", "flame_tiger", "shadow_leopard", "blaze_lion", "spirit_fox", "mist_deer", "iron_boar", "rock_bull",
           "crystal_rhino", "thunder_bear", "stone_turtle", "mountain_ape", "jade_serpent", "abyss_centipede", "ghost_spider", "blood_scorpion",
-          "flame_crane", "storm_eagle", "frost_owl"]:
+          "flame_crane", "storm_eagle", "frost_owl",
+          "white_tiger", "nether_cat", "azure_dragon", "golden_dragon", "bone_dragon", "silver_dragon", "crystal_unicorn", "titan_ape", "sky_python",
+          "ice_bear", "face_spider", "ice_scorpion", "wind_hawk", "fire_phoenix", "ice_phoenix", "dark_phoenix", "ghost_bat", "mandala_serpent",
+          "golden_centipede", "lava_lizard", "terror_bear", "armored_pangolin", "deep_whale", "blood_shark", "spirit_seahorse", "kraken", "abyss_ray",
+          "lantern_jelly", "golden_koi", "sea_crab"]:
     wjson(os.path.join(A, f"models/item/{e}_spawn_egg.json"), {"parent": "minecraft:item/template_spawn_egg"})
 
 # ---------------------------------------------------------------- лут, рецепты, теги

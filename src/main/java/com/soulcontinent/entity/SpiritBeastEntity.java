@@ -92,6 +92,8 @@ public class SpiritBeastEntity extends PathfinderMob {
     }
 
     public static boolean checkBeastSpawn(EntityType<SpiritBeastEntity> type, ServerLevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource rnd) {
+        // Естественный спавн ведёт BeastSpawner (у ванильного общий лимит мобов ломался)
+        if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) return false;
         return Mob.checkMobSpawnRules(type, level, reason, pos, rnd);
     }
 
@@ -111,6 +113,9 @@ public class SpiritBeastEntity extends PathfinderMob {
 
     @Override
     protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+        if (speciesOf(getType()).aquatic()) {
+            return new net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation(this, level);
+        }
         if (speciesOf(getType()).flying()) {
             var nav = new net.minecraft.world.entity.ai.navigation.FlyingPathNavigation(this, level);
             nav.setCanOpenDoors(false);
@@ -141,13 +146,26 @@ public class SpiritBeastEntity extends PathfinderMob {
     }
 
     private void addBeastGoals() {
+        if (species.aquatic()) {
+            // Водные звери: плавают, нападают в воде, не выходят на сушу
+            this.moveControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl(this, 85, 10, 0.1f, 0.5f, true);
+            this.lookControl = new net.minecraft.world.entity.ai.control.SmoothSwimmingLookControl(this, 10);
+            this.setPathfindingMalus(net.minecraft.world.level.pathfinder.BlockPathTypes.WATER, 0.0f);
+            this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.3, true));
+            this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.RandomSwimmingGoal(this, 1.0, 20));
+            this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+            this.targetSelector.addGoal(1, new SameSpeciesHurtGoal(this));
+            this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                    e -> getBeastAge() >= species.aggroAge && e.isInWater()));
+            return;
+        }
         this.goalSelector.addGoal(0, new FloatGoal(this));
         if (species != BeastSpecies.MOON_RABBIT) this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true));
         if (species.flying()) this.goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, 0.9));
         else this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10f));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
-        if (species != BeastSpecies.MOON_RABBIT) this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
+        if (species != BeastSpecies.MOON_RABBIT) this.targetSelector.addGoal(1, new SameSpeciesHurtGoal(this));
         else this.goalSelector.addGoal(1, new PanicGoal(this, 1.6));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
                 e -> getBeastAge() >= species.aggroAge));
@@ -261,6 +279,8 @@ public class SpiritBeastEntity extends PathfinderMob {
         } else {
             int age = ContinentMap.rollBeastAge(level.getLevel(), blockPosition().getX(), blockPosition().getZ(), random);
             setBeastAge(Math.max(age, species.minAge + random.nextInt(Math.max(1, species.minAge / 2 + 1))));
+            // Звери миллиона лет: только виды-повелители, только в сердце древних лесов и в бездне
+            if (species.millionCapable() && age >= 100000 && random.nextInt(20) == 0) setBeastAge(1000000 + random.nextInt(600000));
         }
         if (tag != null && tag.contains("Mutation")) setMutation(Mutation.byId(tag.getString("Mutation")));
         else if (random.nextFloat() < MUTATION_CHANCE) setMutation(Mutation.roll(random));
@@ -299,6 +319,7 @@ public class SpiritBeastEntity extends PathfinderMob {
             return;
         }
         mutationTick();
+        if (species.aquatic() && !isInWaterOrBubble() && tickCount % 20 == 0) hurt(damageSources().dryOut(), 2f);
         int ab = getAbilityTicks();
         if (ab > 0) this.entityData.set(ABILITY, ab - 1);
         if (abilityCooldown > 0) abilityCooldown--;
@@ -354,9 +375,96 @@ public class SpiritBeastEntity extends PathfinderMob {
         if (pt != null && random.nextInt(2) == 0) level().addParticle(pt, getRandomX(0.7), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.7), 0, 0.02, 0);
     }
 
+    private int mutationCd = 80;
+
+    /** Активная способность мутанта (раз в несколько секунд, с предупреждением кругом рун). */
+    private void mutationActive(ServerLevel sl, Mutation m, LivingEntity target, float dmg) {
+        Vec3 tp = target.position();
+        SoulFX.fx(sl, SoulFX.Fx.GLYPH_CIRCLE, position(), Vec3.ZERO, m.color, 2.5f + getMutation().scale, 30, getId());
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.HOSTILE, 1.4f, 0.6f);
+        switch (m) {
+            case GIANT -> { // Землетрясение
+                setDeltaMovement(getDeltaMovement().add(0, 0.9, 0));
+                ShockwaveEntity.spawn(sl, this, position(), 9f, dmg * 1.2f, m.color, 24, ShockwaveEntity.WAVE);
+                SoulFX.fx(sl, SoulFX.Fx.SHAKE, position(), Vec3.ZERO, 0, 1.2f, 20, -1);
+                for (Player pl : sl.getEntitiesOfClass(Player.class, getBoundingBox().inflate(9))) pl.setDeltaMovement(pl.getDeltaMovement().add(0, 0.9, 0));
+            }
+            case BLOODLUST -> { // Кровавая жатва
+                addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 2));
+                addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 120, 2));
+                Vec3 d = tp.subtract(position()).normalize();
+                setDeltaMovement(d.scale(1.8).add(0, 0.3, 0));
+                SoulFX.fx(sl, SoulFX.Fx.CLAWS, tp.add(0, 1, 0), d, m.color, 2.5f, 12, -1);
+                target.hurt(damageSources().mobAttack(this), dmg * 1.3f);
+                heal(dmg);
+            }
+            case CRYSTAL -> { // Кристальный шторм
+                addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 2));
+                for (int i = 0; i < 10; i++) {
+                    double a = Math.PI * 2 * i / 10;
+                    SoulBoltEntity.shoot(sl, this, new Vec3(Math.cos(a), 0.15, Math.sin(a)), 0.9f, dmg * 0.6f, m.color, 0.6f, SoulBoltEntity.FROST);
+                }
+                SoulFX.fx(sl, SoulFX.Fx.SPHERE, position().add(0, 1, 0), Vec3.ZERO, m.color, 3f, 100, getId());
+            }
+            case STORM -> { // Гнев грозы
+                for (int i = 0; i < 6; i++) {
+                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(sl);
+                    if (bolt == null) continue;
+                    double a = random.nextDouble() * Math.PI * 2, r = i == 0 ? 0 : 1.5 + random.nextDouble() * 3;
+                    bolt.moveTo(tp.x + Math.cos(a) * r, tp.y, tp.z + Math.sin(a) * r);
+                    bolt.setVisualOnly(true);
+                    sl.addFreshEntity(bolt);
+                }
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(4), e -> !(e instanceof SpiritBeastEntity)))
+                    e.hurt(damageSources().lightningBolt(), dmg * 1.4f);
+                SoulFX.fx(sl, SoulFX.Fx.PILLAR, tp, Vec3.ZERO, m.color, 3f, 20, -1);
+            }
+            case INFERNO -> { // Огненный ад
+                ShockwaveEntity.spawn(sl, this, position(), 7f, dmg, m.color, 30, ShockwaveEntity.WAVE);
+                for (int i = 0; i < 24; i++) {
+                    BlockPos bp = blockPosition().offset(random.nextInt(11) - 5, 0, random.nextInt(11) - 5);
+                    if (sl.getBlockState(bp).isAir() && sl.getBlockState(bp.below()).isFaceSturdy(sl, bp.below(), net.minecraft.core.Direction.UP))
+                        sl.setBlockAndUpdate(bp, net.minecraft.world.level.block.Blocks.FIRE.defaultBlockState());
+                }
+                for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(7), e -> e != this && !(e instanceof SpiritBeastEntity))) e.setSecondsOnFire(8);
+            }
+            case FROST -> { // Ледяная гробница
+                target.setTicksFrozen(300);
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 6));
+                target.addEffect(new MobEffectInstance(MobEffects.JUMP, 60, 128));
+                target.hurt(damageSources().freeze(), dmg * 0.8f);
+                SoulFX.fx(sl, SoulFX.Fx.PILLAR, tp, Vec3.ZERO, m.color, 2f, 60, -1);
+                SoulFX.fx(sl, SoulFX.Fx.SPHERE, tp.add(0, 1, 0), Vec3.ZERO, m.color, 1.4f, 60, -1);
+                ShockwaveEntity.spawn(sl, this, position(), 6f, dmg * 0.5f, m.color, 20, ShockwaveEntity.WAVE);
+            }
+            case SPECTRAL -> { // Призрачный легион
+                addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 60, 0));
+                for (int i = 0; i < 8; i++) {
+                    Vec3 d = tp.add(0, 1, 0).subtract(getEyePosition()).normalize().add((random.nextDouble() - 0.5) * 0.6, 0.2 + random.nextDouble() * 0.3, (random.nextDouble() - 0.5) * 0.6);
+                    SoulBoltEntity.shoot(sl, this, d, 0.7f, dmg * 0.5f, m.color, 0.5f, SoulBoltEntity.PLAIN);
+                }
+            }
+            case VOID -> { // Разлом пустоты
+                ShockwaveEntity.spawn(sl, this, tp, 6f, dmg * 0.6f, m.color, 80, ShockwaveEntity.GRAVITY);
+                SoulFX.fx(sl, SoulFX.Fx.SPHERE, tp.add(0, 1, 0), Vec3.ZERO, 0x200030, 2.5f, 80, -1);
+            }
+            case GOLDEN -> { // Золотое царство
+                heal(getMaxHealth() * 0.15f);
+                ShockwaveEntity.spawn(sl, this, position(), 10f, dmg * 0.4f, m.color, 120, ShockwaveEntity.DOMAIN);
+                SoulFX.fx(sl, SoulFX.Fx.PILLAR, position(), Vec3.ZERO, m.color, 5f, 40, -1);
+            }
+            default -> {}
+        }
+    }
+
     private void mutationTick() {
         Mutation m = getMutation();
         if (m == Mutation.NONE) return;
+        if (mutationCd > 0) mutationCd--;
+        if (mutationCd == 0 && getTarget() != null && getTarget().isAlive() && distanceTo(getTarget()) < 20) {
+            mutationActive((ServerLevel) level(), m, getTarget(), (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
+            mutationCd = 140 + random.nextInt(80);
+        }
         if (bossBar != null && tickCount % 10 == 0) bossBar.setProgress(getHealth() / getMaxHealth());
         ServerLevel sl = (ServerLevel) level();
         LivingEntity target = getTarget();
@@ -395,6 +503,32 @@ public class SpiritBeastEntity extends PathfinderMob {
             }
             default -> {}
         }
+    }
+
+    @Override
+    public boolean canBreatheUnderwater() {
+        return species.aquatic() || super.canBreatheUnderwater();
+    }
+
+    @Override
+    public boolean isPushedByFluid() {
+        return !species.aquatic();
+    }
+
+    @Override
+    public net.minecraft.world.entity.MobType getMobType() {
+        return species.aquatic() ? net.minecraft.world.entity.MobType.WATER : super.getMobType();
+    }
+
+    @Override
+    public void travel(Vec3 input) {
+        if (species.aquatic() && isEffectiveAi() && isInWater()) {
+            moveRelative(getSpeed(), input);
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            setDeltaMovement(getDeltaMovement().scale(0.9));
+            return;
+        }
+        super.travel(input);
     }
 
     @Override
@@ -682,7 +816,35 @@ public class SpiritBeastEntity extends PathfinderMob {
 
     @Override
     public boolean removeWhenFarAway(double dist) {
-        return getBeastAge() < 10000 && !hasCustomName() && getMutation() == Mutation.NONE;
+        // Все звери (кроме именованных) исчезают вдали от игроков — иначе они копились и забивали спавн
+        return !hasCustomName();
+    }
+
+    @Override
+    public void checkDespawn() {
+        if (!hasCustomName() && getMutation() == Mutation.NONE && getBeastAge() < 10000) { super.checkDespawn(); return; }
+        // древние и мутанты исчезают только очень далеко от всех игроков
+        var pl = level().getNearestPlayer(this, -1);
+        if (pl != null && pl.distanceToSqr(this) > 160 * 160 && !hasCustomName()) discard();
+        else noActionTime = 0;
+    }
+
+    /** Мстят за сородича только звери ТОГО ЖЕ вида: ударил лунного волка — нападут лунные волки. */
+    static class SameSpeciesHurtGoal extends HurtByTargetGoal {
+        SameSpeciesHurtGoal(SpiritBeastEntity mob) {
+            super(mob);
+        }
+
+        @Override
+        protected void alertOthers() {
+            double r = getFollowDistance();
+            var box = net.minecraft.world.phys.AABB.unitCubeFromLowerCorner(mob.position()).inflate(r, 10, r);
+            for (SpiritBeastEntity o : mob.level().getEntitiesOfClass(SpiritBeastEntity.class, box)) {
+                if (o == mob || o.getType() != mob.getType() || o.getTarget() != null || mob.getLastHurtByMob() == null) continue;
+                if (o.isAlliedTo(mob.getLastHurtByMob())) continue;
+                o.setTarget(mob.getLastHurtByMob());
+            }
+        }
     }
 
     // ------------------------------------------------------------------ звуки
@@ -704,6 +866,9 @@ public class SpiritBeastEntity extends PathfinderMob {
             case SNAKE -> SoundEvents.SILVERFISH_AMBIENT;
             case SPIDERV -> SoundEvents.SPIDER_AMBIENT;
             case BIRDV -> SoundEvents.PARROT_AMBIENT;
+            case DRAGON -> SoundEvents.RAVAGER_ROAR;
+            case PHOENIX -> SoundEvents.BLAZE_AMBIENT;
+            case SEA -> SoundEvents.ELDER_GUARDIAN_AMBIENT;
         };
     }
 
@@ -723,6 +888,9 @@ public class SpiritBeastEntity extends PathfinderMob {
             case SNAKE -> SoundEvents.SILVERFISH_HURT;
             case SPIDERV -> SoundEvents.SPIDER_HURT;
             case BIRDV -> SoundEvents.PHANTOM_HURT;
+            case DRAGON -> SoundEvents.ENDER_DRAGON_HURT;
+            case PHOENIX -> SoundEvents.BLAZE_HURT;
+            case SEA -> SoundEvents.GUARDIAN_HURT;
         };
     }
 
@@ -742,12 +910,15 @@ public class SpiritBeastEntity extends PathfinderMob {
             case SNAKE -> SoundEvents.SILVERFISH_DEATH;
             case SPIDERV -> SoundEvents.SPIDER_DEATH;
             case BIRDV -> SoundEvents.PHANTOM_DEATH;
+            case DRAGON -> SoundEvents.RAVAGER_DEATH;
+            case PHOENIX -> SoundEvents.BLAZE_DEATH;
+            case SEA -> SoundEvents.ELDER_GUARDIAN_DEATH;
         };
     }
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        if (species.flying()) return;
+        if (species.flying() || species.aquatic()) return;
         playSound(species.voice == BeastSpecies.Voice.SPIDERV ? SoundEvents.SPIDER_STEP : species.voice == BeastSpecies.Voice.APE || species.voice == BeastSpecies.Voice.RHINO ? SoundEvents.RAVAGER_STEP : SoundEvents.WOLF_STEP, 0.15f * getScale(), 0.8f);
     }
 

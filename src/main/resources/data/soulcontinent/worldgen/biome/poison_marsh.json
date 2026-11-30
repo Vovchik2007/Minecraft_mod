@@ -41,6 +41,24 @@
         "weight": 3,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:mandala_serpent",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:golden_centipede",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:ghost_bat",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
       }
     ],
     "creature": [

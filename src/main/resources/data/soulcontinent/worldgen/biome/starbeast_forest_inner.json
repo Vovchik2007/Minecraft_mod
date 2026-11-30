@@ -89,6 +89,42 @@
         "weight": 3,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:white_tiger",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:nether_cat",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:mandala_serpent",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:face_spider",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:crystal_unicorn",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:terror_bear",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],

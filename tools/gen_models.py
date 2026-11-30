@@ -255,6 +255,172 @@ SPECIES["frost_owl"] = dict(parts=bird(8, 9, 8, 16, 0, (8, 7, 7), 2, (10, 8), (8
 for b_ in ("flame_crane", "storm_eagle", "frost_owl"):
     REQ[b_] = BIRD_REQ
 
+# ================================================================ v4: 30 новых видов
+def wings(parent, span, chord, y, z, mat="feather"):
+    return [P("wing_l", parent, (-3, y, z), [(-span, 0, -1, span, 1, chord, mat)], rot=(0, 0, -0.3)),
+            P("wing_r", parent, (3, y, z), [(0, 0, -1, span, 1, chord, mat)], rot=(0, 0, 0.3)),
+            P("wing_l2", "wing_l", (-span, 0, 0), [(-span * 0.8, 0, 0, span * 0.8, 1, chord * 0.8, mat)], rot=(0, 0, -0.2)),
+            P("wing_r2", "wing_r", (span, 0, 0), [(0, 0, 0, span * 0.8, 1, chord * 0.8, mat)], rot=(0, 0, 0.2))]
+
+def dragon(bw, bh, bl, by, leg, legh, head, snout, span, horn_mat="horn", extra=()):
+    parts = quad(bw, bh, bl, by, leg, legh, head, snout, [
+        P("horn_l", "head", (-2, -head[1] / 2, -2), [(-0.5, -5, -0.5, 1, 5, 1, horn_mat)], rot=(-0.7, 0, -0.2)),
+        P("horn_r", "head", (2, -head[1] / 2, -2), [(-0.5, -5, -0.5, 1, 5, 1, horn_mat)], rot=(-0.7, 0, 0.2)),
+        P("spine", "body", (0, -bh / 2, 0), [(-0.5, -2, -bl / 2, 1, 2, bl, "glow")]),
+        P("whisker_l", "head", (-snout[0] / 2, 0, -head[2] - snout[2]), [(-4, 0, 0, 4, 0.5, 0.5, "glow")], rot=(0, 0.3, 0.2)),
+        P("whisker_r", "head", (snout[0] / 2, 0, -head[2] - snout[2]), [(0, 0, 0, 4, 0.5, 0.5, "glow")], rot=(0, -0.3, -0.2)),
+    ] + wings("body", span, int(span * 0.7), -bh / 2 + 1, -bl / 4, "frill") + list(extra), tail=(3, 3, 14), tipl=10, ears="none", neck_y=by - bh / 2)
+    return parts
+
+def fish(bw, bh, bl, by, fin, dorsal, tailw, mouth=2, extra=()):
+    return [
+        P("body", "root", (0, by, 0), [(-bw / 2, -bh / 2, -bl / 2, bw, bh, bl, "body")]),
+        P("head", "body", (0, 0, -bl / 2), [(-bw / 2 + 0.5, -bh / 2 + 0.5, -bl / 4, bw - 1, bh - 1, bl / 4, "head")]),
+        P("jaw", "head", (0, bh / 2 - 1.5, -bl / 4), [(-bw / 2 + 1, 0, -mouth, bw - 2, 1, mouth, "jaw")]),
+        P("tail", "body", (0, 0, bl / 2), [(-bw / 2 + 1, -bh / 2 + 1, 0, bw - 2, bh - 2, bl / 3, "body")]),
+        P("tail_fin", "tail", (0, 0, bl / 3), [(-0.5, -tailw / 2, 0, 1, tailw, tailw * 0.6, "frill")]),
+        P("fin_l", "body", (-bw / 2, bh / 4, -bl / 6), [(-fin, 0, -1, fin, 0.5, fin * 0.7, "frill")], rot=(0, 0, -0.4)),
+        P("fin_r", "body", (bw / 2, bh / 4, -bl / 6), [(0, 0, -1, fin, 0.5, fin * 0.7, "frill")], rot=(0, 0, 0.4)),
+        P("dorsal", "body", (0, -bh / 2, 0), [(-0.5, -dorsal, -dorsal / 2, 1, dorsal, dorsal, "frill")]),
+    ] + list(extra)
+
+def whale(bw, bh, bl, by):
+    return [
+        P("body", "root", (0, by, 0), [(-bw / 2, -bh / 2, -bl / 2, bw, bh, bl, "body"), (-bw / 2 + 1, bh / 2 - 1, -bl / 2 + 2, bw - 2, 2, bl - 4, "belly")]),
+        P("head", "body", (0, 0, -bl / 2), [(-bw / 2 + 0.5, -bh / 2, -10, bw - 1, bh - 1, 10, "head")]),
+        P("jaw", "head", (0, bh / 2 - 2, -10), [(-bw / 2 + 1.5, 0, 0, bw - 3, 2, 10, "jaw")]),
+        P("tail", "body", (0, -1, bl / 2), [(-bw / 2 + 3, -bh / 2 + 3, 0, bw - 6, bh - 6, 14, "body")]),
+        P("tail_fin", "tail", (0, 0, 14), [(-12, -0.5, 0, 24, 1, 8, "frill")]),
+        P("fin_l", "body", (-bw / 2, bh / 4, -bl / 5), [(-12, 0, -2, 12, 1, 7, "frill")], rot=(0, 0, -0.5)),
+        P("fin_r", "body", (bw / 2, bh / 4, -bl / 5), [(0, 0, -2, 12, 1, 7, "frill")], rot=(0, 0, 0.5)),
+        P("dorsal", "body", (0, -bh / 2, 4), [(-0.5, -4, -3, 1, 4, 6, "glow")]),
+        P("runes", "body", (0, 0, 0), [(-bw / 2 - 0.1, -2, -6, 0.2, 2, 12, "glow"), (bw / 2 - 0.1, -2, -6, 0.2, 2, 12, "glow")]),
+    ]
+
+def squid(mw, mh, n, tl, by):
+    parts = [P("body", "root", (0, by, 0), [(-mw / 2, -mh, -mw / 2, mw, mh, mw, "body")]),
+             P("head", "body", (0, 0, 0), [(-mw / 2 + 0.5, 0, -mw / 2 + 0.5, mw - 1, 3, mw - 1, "head")]),
+             P("jaw", "head", (0, 3, 0), [(-1, 0, -1, 2, 1, 2, "fang")]),
+             P("crest", "body", (0, -mh, 0), [(-1, -3, -1, 2, 3, 2, "glow")])]
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        parts.append(P(f"tentacle{i}", "head", (math.cos(a) * (mw / 2 - 1), 3, math.sin(a) * (mw / 2 - 1)), [(-1, 0, -1, 2, tl, 2, "leg")]))
+        parts.append(P(f"tentacle{i}b", f"tentacle{i}", (0, tl, 0), [(-0.5, 0, -0.5, 1, tl * 0.8, 1, "glow" if i % 2 else "leg")]))
+    return parts
+
+def crab():
+    parts = [
+        P("body", "root", (0, 19, 0), [(-8, -3, -6, 16, 5, 12, "shell"), (-6, -5, -4, 12, 2, 8, "body")]),
+        P("head", "root", (0, 18, -6), [(-3, -2, -2, 6, 3, 2, "head")]),
+        P("eye_l", "head", (-2, -2, -1), [(-0.5, -3, -0.5, 1, 3, 1, "glow")]),
+        P("eye_r", "head", (2, -2, -1), [(-0.5, -3, -0.5, 1, 3, 1, "glow")]),
+        P("claw_l", "root", (-8, 18, -5), [(-2, -1, -8, 3, 3, 8, "leg")], rot=(0, 0.6, 0)),
+        P("claw_r", "root", (8, 18, -5), [(-1, -1, -8, 3, 3, 8, "leg")], rot=(0, -0.6, 0)),
+        P("pincer_l", "claw_l", (0, 0, -8), [(-3, -2, -6, 5, 4, 6, "dark")]),
+        P("pincer_r", "claw_r", (0, 0, -8), [(-2, -2, -6, 5, 4, 6, "dark")]),
+    ]
+    for i in range(4):
+        z = -3 + i * 2.8
+        parts.append(P(f"leg_l{i}", "root", (-8, 19, z), [(-9, -1, -1, 9, 2, 2, "leg")], rot=(0, 0, -0.35)))
+        parts.append(P(f"leg_r{i}", "root", (8, 19, z), [(0, -1, -1, 9, 2, 2, "leg")], rot=(0, 0, 0.35)))
+    return parts
+
+def unicorn():
+    u = quad(8, 9, 16, 9, 3, 12, (5, 6, 8), (4, 4, 3), [
+        P("horn", "head", (0, -3, -6), [(-0.5, -8, -0.5, 1, 8, 1, "crystal")], rot=(-0.6, 0, 0)),
+        P("mane", "head", (0, -3, 0), [(-1, -2, -1, 2, 3, 10, "glow")], rot=(0.3, 0, 0)),
+    ] + wings("body", 10, 8, -3, -4, "feather"), tail=(2, 2, 11), tipl=6, ears="pointy", neck_y=3)
+    return u
+
+Q = SPECIES
+Q["white_tiger"] = dict(parts=quad(11, 11, 21, 11, 4, 9, (9, 8, 7), (5, 4, 3), [
+        P("brow", "head", (0, 0, 0), [(-4.5, -4.5, -7.2, 9, 2, 1, "dark")]),
+        P("eye_mark", "head", (0, 0, 0), [(-1, -3.5, -7.3, 2, 2, 1, "glow")])], tail=(2, 2, 13), tipl=7, ears="round", neck_y=9),
+    pal=pal((240, 240, 236), (24, 22, 28), (255, 255, 255), (255, 210, 80), (255, 220, 60), (250, 250, 240)), pattern="stripes")
+Q["nether_cat"] = dict(parts=quad(6, 6, 13, 16, 2, 7, (6, 5, 5), (3, 2, 2), [
+        P("eye_mark", "head", (0, 0, 0), [(-2, -2, -5.2, 4, 1, 1, "glow")])], tail=(1.5, 1.5, 12), tipl=6, ears="pointy", neck_y=14),
+    pal=pal((50, 30, 70), (14, 6, 24), (90, 60, 120), (210, 90, 255), (255, 80, 255), (200, 160, 255)), pattern="spots")
+Q["azure_dragon"] = dict(parts=dragon(10, 10, 22, 11, 4, 9, (7, 6, 8), (5, 4, 5), 14),
+    pal=pal((50, 110, 210), (16, 36, 90), (180, 220, 255), (120, 220, 255), (200, 255, 255), (230, 240, 255)), pattern="scales")
+Q["golden_dragon"] = dict(parts=dragon(12, 12, 26, 9, 5, 11, (8, 7, 9), (6, 4, 6), 18),
+    pal=pal((230, 180, 50), (130, 80, 10), (255, 240, 170), (255, 230, 100), (255, 120, 40), (255, 250, 220)), pattern="scales")
+Q["bone_dragon"] = dict(parts=dragon(9, 9, 22, 12, 3, 9, (7, 6, 8), (5, 3, 5), 13, horn_mat="dark"),
+    pal=pal((226, 220, 200), (70, 80, 60), (240, 236, 220), (120, 255, 140), (120, 255, 120), (200, 190, 160)), pattern="rock")
+Q["silver_dragon"] = dict(parts=dragon(11, 11, 24, 10, 4, 10, (8, 7, 9), (5, 4, 6), 17, horn_mat="crystal"),
+    pal=pal((200, 200, 220), (90, 70, 140), (240, 240, 255), (200, 150, 255), (220, 120, 255), (240, 240, 255)), pattern="scales")
+Q["crystal_unicorn"] = dict(parts=unicorn(),
+    pal=pal((240, 245, 255), (150, 170, 220), (255, 255, 255), (170, 230, 255), (140, 200, 255), (220, 250, 255)), pattern="moon")
+Q["titan_ape"] = dict(parts=biped() + [P("crown_rune", "head", (0, 0, 0), [(-3, -9, -3, 6, 1, 6, "glow")])],
+    pal=pal((110, 80, 60), (40, 26, 18), (170, 130, 100), (255, 120, 40), (255, 160, 40), (220, 200, 180)), pattern="bear")
+REQ["titan_ape"] = REQ["mountain_ape"]
+Q["sky_python"] = dict(parts=serpent(),
+    pal=pal((70, 150, 210), (20, 60, 100), (210, 240, 255), (120, 255, 220), (255, 230, 80), (230, 250, 255)), pattern="scales")
+Q["ice_bear"] = dict(parts=quad(12, 12, 18, 11, 5, 9, (8, 8, 7), (4, 3, 3), [
+        P("frost", "body", (0, -6, 0), [(-4, -2, -7, 8, 2, 14, "crystal")])], tail=(3, 3, 3), tipl=0, ears="round", neck_y=9),
+    pal=pal((235, 245, 255), (140, 170, 200), (255, 255, 255), (170, 235, 255), (120, 210, 255), (220, 240, 255)), pattern="bear")
+Q["face_spider"] = dict(parts=spider(),
+    pal=pal((120, 20, 30), (30, 6, 10), (200, 160, 140), (255, 60, 60), (255, 230, 60), (240, 220, 200)), pattern="ghost")
+Q["ice_scorpion"] = dict(parts=scorpion(),
+    pal=pal((140, 220, 200), (30, 90, 90), (200, 250, 240), (170, 255, 240), (120, 255, 220), (230, 255, 250)), pattern="chitin")
+Q["wind_hawk"] = dict(parts=bird(6, 6, 10, 14, 0, (5, 5, 6), 3, (14, 8), (12, 7), 5, (8, 8), []),
+    pal=pal((130, 200, 160), (40, 80, 60), (230, 250, 240), (140, 255, 200), (255, 230, 80), (255, 220, 120)), pattern="feather_storm")
+Q["fire_phoenix"] = dict(parts=bird(7, 7, 11, 12, 6, (5, 5, 6), 3, (15, 10), (13, 9), 8, (8, 16), [
+        P("crest", "head", (0, -5, 0), [(-0.5, -4, -1, 1, 4, 5, "glow")], rot=(0.5, 0, 0)),
+        P("plume_l", "tail", (-2, 0, 14), [(-0.5, 0, 0, 1, 1, 10, "glow")], rot=(0, -0.3, 0)),
+        P("plume_r", "tail", (2, 0, 14), [(-0.5, 0, 0, 1, 1, 10, "glow")], rot=(0, 0.3, 0))]),
+    pal=pal((240, 90, 30), (120, 20, 10), (255, 200, 80), (255, 170, 40), (255, 240, 120), (255, 220, 120)), pattern="feather_fire")
+Q["ice_phoenix"] = dict(parts=bird(7, 7, 11, 12, 6, (5, 5, 6), 3, (15, 10), (13, 9), 8, (8, 16), [
+        P("crest", "head", (0, -5, 0), [(-0.5, -4, -1, 1, 4, 5, "crystal")], rot=(0.5, 0, 0)),
+        P("plume_l", "tail", (-2, 0, 14), [(-0.5, 0, 0, 1, 1, 10, "glow")], rot=(0, -0.3, 0)),
+        P("plume_r", "tail", (2, 0, 14), [(-0.5, 0, 0, 1, 1, 10, "glow")], rot=(0, 0.3, 0))]),
+    pal=pal((170, 225, 255), (60, 110, 170), (240, 250, 255), (190, 245, 255), (120, 220, 255), (230, 250, 255)), pattern="feather_frost")
+Q["dark_phoenix"] = dict(parts=bird(7, 7, 11, 12, 6, (5, 5, 6), 3, (15, 10), (13, 9), 8, (8, 16), [
+        P("crest", "head", (0, -5, 0), [(-0.5, -4, -1, 1, 4, 5, "glow")], rot=(0.5, 0, 0)),
+        P("plume_l", "tail", (-2, 0, 14), [(-0.5, 0, 0, 1, 1, 10, "glow")], rot=(0, -0.3, 0)),
+        P("plume_r", "tail", (2, 0, 14), [(-0.5, 0, 0, 1, 1, 10, "glow")], rot=(0, 0.3, 0))]),
+    pal=pal((50, 30, 70), (14, 8, 20), (110, 70, 140), (190, 80, 255), (255, 60, 200), (200, 160, 240)), pattern="feather_storm")
+Q["ghost_bat"] = dict(parts=bird(6, 6, 7, 14, 0, (6, 5, 5), 1, (12, 9), (10, 8), 3, (4, 3), [
+        P("ear_l", "head", (-2, -5, 0), [(-0.5, -3, -0.5, 1, 3, 1, "dark")]), P("ear_r", "head", (2, -5, 0), [(-0.5, -3, -0.5, 1, 3, 1, "dark")])]),
+    pal=pal((60, 50, 70), (20, 14, 26), (100, 90, 110), (255, 60, 60), (255, 40, 40), (200, 190, 200)), pattern="ghost")
+for b_ in ("wind_hawk", "fire_phoenix", "ice_phoenix", "dark_phoenix", "ghost_bat"):
+    REQ[b_] = BIRD_REQ
+Q["mandala_serpent"] = dict(parts=serpent(),
+    pal=pal((80, 40, 110), (24, 10, 40), (180, 140, 210), (220, 100, 255), (255, 80, 180), (230, 200, 255)), pattern="scales")
+Q["golden_centipede"] = dict(parts=centipede(),
+    pal=pal((210, 160, 40), (90, 60, 10), (250, 220, 120), (255, 220, 80), (255, 80, 40), (250, 240, 200)), pattern="chitin")
+Q["lava_lizard"] = dict(parts=quad(8, 5, 16, 18, 3, 5, (6, 4, 6), (4, 3, 3), [
+        P("spikes", "body", (0, -3, 0), [(-0.5, -2, -7, 1, 2, 14, "glow")])], tail=(3, 3, 12), tipl=8, ears="none", neck_y=17),
+    pal=pal((150, 40, 20), (40, 10, 6), (230, 120, 50), (255, 140, 30), (255, 220, 60), (240, 200, 160)), pattern="scales")
+Q["terror_bear"] = dict(parts=quad(13, 13, 19, 10, 5, 9, (9, 9, 7), (5, 4, 3), [
+        P("claws_l", "leg_fl", (0, 9, -2), [(-2, -1, -2, 4, 2, 1, "glow")]), P("claws_r", "leg_fr", (0, 9, -2), [(-2, -1, -2, 4, 2, 1, "glow")])],
+        tail=(3, 3, 3), tipl=0, ears="round", neck_y=8),
+    pal=pal((60, 44, 20), (20, 14, 6), (110, 90, 50), (255, 200, 60), (255, 170, 40), (250, 220, 140)), pattern="bear")
+Q["armored_pangolin"] = dict(parts=quad(9, 7, 15, 16, 3, 5, (5, 5, 6), (3, 3, 3), [
+        P("plates", "body", (0, 0, 0), [(-5.5, -4.5, -8, 11, 2, 16, "shell")])], tail=(3, 3, 10), tipl=6, ears="none", neck_y=15),
+    pal=pal((140, 110, 80), (60, 44, 30), (190, 160, 120), (255, 200, 120), (255, 180, 60), (220, 200, 160)), pattern="shell")
+# водные
+Q["deep_whale"] = dict(parts=whale(18, 16, 40, 8),
+    pal=pal((40, 50, 90), (14, 16, 36), (160, 170, 200), (90, 160, 255), (120, 220, 255), (200, 210, 240)), pattern="moon")
+Q["blood_shark"] = dict(parts=fish(7, 8, 22, 16, 7, 6, 10, 3),
+    pal=pal((110, 110, 130), (50, 20, 30), (220, 220, 230), (255, 40, 60), (255, 30, 30), (240, 240, 240)), pattern="rock")
+Q["spirit_seahorse"] = dict(parts=fish(4, 9, 6, 15, 3, 4, 5, 1, [P("snout_s", "head", (0, 0, -2), [(-0.5, 0, -4, 1, 1, 4, "horn")])]),
+    pal=pal((90, 220, 200), (20, 90, 90), (200, 255, 240), (120, 255, 230), (255, 220, 80), (220, 255, 250)), pattern="scales")
+Q["kraken"] = dict(parts=squid(12, 14, 8, 12, 6),
+    pal=pal((120, 40, 60), (40, 10, 20), (200, 120, 130), (255, 90, 160), (255, 220, 60), (230, 200, 200)), pattern="spots")
+Q["abyss_ray"] = dict(parts=fish(16, 3, 14, 20, 2, 1, 3, 2, [P("wingfin", "body", (0, 0, 0), [(-14, -0.5, -5, 28, 1, 10, "body")])]),
+    pal=pal((40, 50, 70), (10, 14, 22), (200, 210, 220), (90, 200, 255), (120, 240, 255), (200, 220, 240)), pattern="spots")
+Q["lantern_jelly"] = dict(parts=squid(8, 7, 6, 9, 10),
+    pal=pal((180, 140, 255), (90, 60, 160), (230, 210, 255), (200, 160, 255), (255, 220, 255), (240, 230, 255)), pattern="ghost")
+Q["golden_koi"] = dict(parts=fish(5, 6, 13, 18, 4, 3, 7, 1),
+    pal=pal((255, 170, 40), (200, 60, 20), (255, 240, 200), (255, 220, 80), (40, 30, 20), (255, 250, 230)), pattern="scales")
+Q["sea_crab"] = dict(parts=crab(),
+    pal=pal((200, 60, 40), (80, 20, 10), (240, 180, 140), (255, 120, 80), (40, 30, 20), (250, 220, 200)), pattern="chitin")
+for n_ in ("deep_whale", "blood_shark", "spirit_seahorse", "abyss_ray", "golden_koi"):
+    REQ[n_] = ["body", "head", "jaw", "tail", "tail_fin", "fin_l", "fin_r", "dorsal"]
+for n_ in ("kraken", "lantern_jelly"):
+    REQ[n_] = []
+REQ["sea_crab"] = []
+
 # ---------------------------------------------------------------- UV упаковка
 
 def cube_dims(c):
@@ -462,7 +628,7 @@ for name, spec in SPECIES.items():
     uv, tw, th = pack(spec["parts"], 128)
     spec["uv"], spec["tw"], spec["th"] = uv, tw, th
     if name in REQ: req = REQ[name]
-    elif name in ("ghost_spider", "jade_serpent", "abyss_centipede", "blood_scorpion"): req = []
+    elif name in ("ghost_spider", "jade_serpent", "abyss_centipede", "blood_scorpion", "face_spider", "ice_scorpion", "sky_python", "mandala_serpent", "golden_centipede"): req = []
     else: req = REQ_QUAD
     out.append(java_for(name, spec, req))
     out.append("")

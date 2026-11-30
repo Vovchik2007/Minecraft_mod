@@ -15,7 +15,38 @@
     }
   },
   "spawners": {
-    "monster": [],
+    "monster": [
+      {
+        "type": "soulcontinent:deep_whale",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:kraken",
+        "weight": 3,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:blood_shark",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "soulcontinent:abyss_ray",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "soulcontinent:lantern_jelly",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
     "creature": [],
     "ambient": [],
     "underground_water_creature": [],

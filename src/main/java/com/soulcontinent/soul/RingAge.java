@@ -27,7 +27,16 @@ public final class RingAge {
         return 0;
     }
 
+    /** Золотое кольцо — миллион лет и божественные кольца. */
+    public static final int GOLD = 0xFFD700;
+    public static final int DIVINE_AGE = 1000000;
+
+    public static boolean golden(int age) {
+        return age >= DIVINE_AGE;
+    }
+
     public static int color(int age) {
+        if (golden(age)) return GOLD;
         return switch (tier(age)) {
             case 4 -> RED;
             case 3 -> BLACK;
@@ -39,6 +48,7 @@ public final class RingAge {
 
     /** Цвет «свечения» кромки — у чёрных колец кромка тёмно-пурпурная, чтобы они читались на тёмном фоне. */
     public static int glowColor(int age) {
+        if (golden(age)) return 0xFFF2A0;
         return switch (tier(age)) {
             case 4 -> 0xFF6A3A;
             case 3 -> 0x8A2BE2;
@@ -55,7 +65,7 @@ public final class RingAge {
     }
 
     public static Component tierName(int age) {
-        return Component.translatable("ring.soulcontinent.tier." + tier(age));
+        return Component.translatable("ring.soulcontinent.tier." + (golden(age) ? 5 : tier(age)));
     }
 
     public static String format(int age) {

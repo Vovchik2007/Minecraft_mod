@@ -29,6 +29,12 @@
         "weight": 3,
         "minCount": 1,
         "maxCount": 2
+      },
+      {
+        "type": "soulcontinent:crystal_unicorn",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [

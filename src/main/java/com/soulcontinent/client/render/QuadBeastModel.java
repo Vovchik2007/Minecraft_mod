@@ -16,6 +16,7 @@ public class QuadBeastModel extends HierarchicalModel<SpiritBeastEntity> {
     private final BeastSpecies species;
     /** Дополнительные хвосты духовной лисы (их число растёт с возрастом: 1 хвост … 9 хвостов). */
     private final ModelPart[] extraTails = new ModelPart[8];
+    private final ModelPart wingL, wingR;
 
     public QuadBeastModel(ModelPart root, BeastSpecies species) {
         this.root = root;
@@ -29,6 +30,9 @@ public class QuadBeastModel extends HierarchicalModel<SpiritBeastEntity> {
         this.legBR = root.getChild("leg_br");
         this.tail = root.getChild("tail");
         this.tailTip = tail.getChild("tail_tip");
+        // Крылья драконов и единорога (если есть в модели)
+        this.wingL = body.hasChild("wing_l") ? body.getChild("wing_l") : null;
+        this.wingR = body.hasChild("wing_r") ? body.getChild("wing_r") : null;
         if (species == BeastSpecies.SPIRIT_FOX) {
             for (int i = 0; i < 8; i++) extraTails[i] = root.getChild("tail" + (i + 1));
         }
@@ -42,6 +46,11 @@ public class QuadBeastModel extends HierarchicalModel<SpiritBeastEntity> {
     @Override
     public void setupAnim(SpiritBeastEntity e, float limbSwing, float limbAmount, float age, float netHeadYaw, float headPitch) {
         root.getAllParts().forEach(ModelPart::resetPose);
+        if (wingL != null && wingR != null) {
+            float fl = Mth.sin(age * (limbAmount > 0.3f ? 0.35f : 0.1f)) * (limbAmount > 0.3f ? 0.55f : 0.15f);
+            wingL.zRot += fl - 0.2f;
+            wingR.zRot -= fl - 0.2f;
+        }
         float speed = species == BeastSpecies.ROCK_BULL || species == BeastSpecies.THUNDER_BEAR ? 0.55f : 0.75f;
         float swing = limbSwing * speed;
         float amp = Math.min(limbAmount, 1f) * 1.1f;

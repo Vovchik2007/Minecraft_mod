@@ -15,6 +15,9 @@ public class ModNetwork {
         CHANNEL.messageBuilder(SyncSoulPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(SyncSoulPacket::encode).decoder(SyncSoulPacket::new)
                 .consumerMainThread(SyncSoulPacket::handle).add();
+        CHANNEL.messageBuilder(MapPlayersPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(MapPlayersPacket::encode).decoder(MapPlayersPacket::new)
+                .consumerMainThread(MapPlayersPacket::handle).add();
         CHANNEL.messageBuilder(SyncVisualPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(SyncVisualPacket::encode).decoder(SyncVisualPacket::new)
                 .consumerMainThread(SyncVisualPacket::handle).add();

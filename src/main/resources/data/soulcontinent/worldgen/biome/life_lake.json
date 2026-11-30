@@ -29,6 +29,18 @@
         "weight": 4,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:golden_koi",
+        "weight": 8,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "soulcontinent:sky_python",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [],

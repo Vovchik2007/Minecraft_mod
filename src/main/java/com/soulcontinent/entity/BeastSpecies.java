@@ -29,14 +29,46 @@ public enum BeastSpecies {
     BLOOD_SCORPION("blood_scorpion", SCORPION, 1.4f, 0.9f, 32, 6.0, 0.30, 0xFF3048, 200, 100, SoulBoneType.EXTERNAL, LEGS, SPIDERV, STING, WEB),
     FLAME_CRANE("flame_crane", BIRD, 0.9f, 1.4f, 26, 5.5, 0.30, 0xFF5A2A, 1500, 1000, SoulBoneType.EXTERNAL, WINGS, BIRDV, DIVE, FIRE_BREATH),
     STORM_EAGLE("storm_eagle", BIRD, 1.0f, 1.0f, 28, 6.0, 0.30, 0x80C8FF, 800, 100, SoulBoneType.EXTERNAL, WINGS, BIRDV, DIVE, LIGHTNING),
-    FROST_OWL("frost_owl", BIRD, 0.8f, 0.9f, 22, 4.5, 0.28, 0xD8F4FF, 1500, 100, SoulBoneType.HEAD, WINGS, BIRDV, ICE_BREATH, DIVE);
+    FROST_OWL("frost_owl", BIRD, 0.8f, 0.9f, 22, 4.5, 0.28, 0xD8F4FF, 1500, 100, SoulBoneType.HEAD, WINGS, BIRDV, ICE_BREATH, DIVE),
 
-    public enum Body { QUAD, BIPED, SERPENT, CENTIPEDE, SPIDER, SCORPION, BIRD }
+    // ---------------- v4: новые звери духа
+    WHITE_TIGER("white_tiger", QUAD, 1.25f, 1.3f, 38, 7.5, 0.32, 0xF0F0EC, 400, 100, SoulBoneType.RIGHT_ARM, TAIL, CAT, LEAP, ROAR),
+    NETHER_CAT("nether_cat", QUAD, 0.7f, 0.8f, 18, 5.5, 0.38, 0x9A4AE8, 600, 100, SoulBoneType.LEFT_LEG, TAIL, CAT, BLINK, LEAP),
+    AZURE_DRAGON("azure_dragon", QUAD, 1.4f, 1.4f, 60, 9.0, 0.31, 0x3A7ADA, 300, 1000, SoulBoneType.TORSO, WINGS, DRAGON, LIGHTNING, CHARGE),
+    GOLDEN_DRAGON("golden_dragon", QUAD, 1.7f, 1.7f, 90, 11.0, 0.30, 0xE6B432, 200, 10000, SoulBoneType.HEAD, WINGS, DRAGON, FIRE_BREATH, ROAR),
+    BONE_DRAGON("bone_dragon", QUAD, 1.4f, 1.4f, 55, 9.0, 0.30, 0xE2DCC8, 300, 1000, SoulBoneType.EXTERNAL, WINGS, DRAGON, POISON_SPIT, ROAR),
+    SILVER_DRAGON("silver_dragon", QUAD, 1.6f, 1.6f, 100, 12.0, 0.32, 0xC8C0F0, 100, 100000, SoulBoneType.HEAD, WINGS, DRAGON, LIGHTNING, BLINK),
+    CRYSTAL_UNICORN("crystal_unicorn", QUAD, 1.0f, 1.8f, 34, 5.0, 0.36, 0xAAE6FF, 3000, 1000, SoulBoneType.HEAD, HORNS, DEER, HEAL_SELF, CHARGE),
+    TITAN_APE("titan_ape", BIPED, 1.8f, 3.0f, 120, 14.0, 0.28, 0x7A5A3C, 2000, 10000, SoulBoneType.RIGHT_ARM, SHELL, APE, SLAM, ROCK_THROW),
+    SKY_PYTHON("sky_python", SERPENT, 2.2f, 1.1f, 110, 12.0, 0.27, 0x4696D2, 2000, 10000, SoulBoneType.TORSO, TAIL, SNAKE, LIGHTNING, POISON_SPIT),
+    ICE_BEAR("ice_bear", QUAD, 1.3f, 1.5f, 46, 7.0, 0.26, 0xEAF4FF, 1200, 100, SoulBoneType.LEFT_ARM, SHELL, BEAR, SLAM, ICE_BREATH),
+    FACE_SPIDER("face_spider", SPIDER, 1.4f, 0.9f, 34, 7.0, 0.33, 0xA01E28, 200, 1000, SoulBoneType.EXTERNAL, LEGS, SPIDERV, WEB, POISON_SPIT),
+    ICE_SCORPION("ice_scorpion", SCORPION, 1.3f, 0.9f, 34, 6.5, 0.30, 0x8CDCC8, 300, 1000, SoulBoneType.EXTERNAL, LEGS, SPIDERV, STING, ICE_BREATH),
+    WIND_HAWK("wind_hawk", BIRD, 0.8f, 0.9f, 20, 4.5, 0.32, 0x82C8A0, 1500, 10, SoulBoneType.EXTERNAL, WINGS, BIRDV, DIVE),
+    FIRE_PHOENIX("fire_phoenix", BIRD, 1.1f, 1.2f, 48, 8.0, 0.31, 0xF05A1E, 500, 10000, SoulBoneType.EXTERNAL, WINGS, PHOENIX, FIRE_BREATH, FIRE_RING),
+    ICE_PHOENIX("ice_phoenix", BIRD, 1.1f, 1.2f, 48, 7.5, 0.31, 0xAAE1FF, 500, 10000, SoulBoneType.EXTERNAL, WINGS, PHOENIX, ICE_BREATH, DIVE),
+    DARK_PHOENIX("dark_phoenix", BIRD, 1.1f, 1.2f, 50, 8.5, 0.31, 0x7A3AB0, 300, 10000, SoulBoneType.EXTERNAL, WINGS, PHOENIX, BLINK, FIRE_BREATH),
+    GHOST_BAT("ghost_bat", BIRD, 0.8f, 0.8f, 16, 4.0, 0.33, 0x50405A, 200, 10, SoulBoneType.HEAD, WINGS, BIRDV, DIVE, BLINK),
+    MANDALA_SERPENT("mandala_serpent", SERPENT, 1.6f, 0.8f, 30, 6.0, 0.28, 0x8A3ADA, 300, 100, SoulBoneType.HEAD, TAIL, SNAKE, POISON_SPIT, BLINK),
+    GOLDEN_CENTIPEDE("golden_centipede", CENTIPEDE, 1.4f, 0.7f, 40, 7.0, 0.31, 0xD2A028, 300, 1000, SoulBoneType.EXTERNAL, LEGS, SNAKE, CHARGE, STING),
+    LAVA_LIZARD("lava_lizard", QUAD, 1.0f, 0.6f, 24, 5.0, 0.32, 0xC03214, 500, 10, SoulBoneType.LEFT_LEG, TAIL, SNAKE, FIRE_BREATH, LEAP),
+    TERROR_BEAR("terror_bear", QUAD, 1.4f, 1.6f, 60, 9.5, 0.27, 0x5A3E18, 500, 1000, SoulBoneType.RIGHT_ARM, SHELL, BEAR, SLAM, CHARGE),
+    ARMORED_PANGOLIN("armored_pangolin", QUAD, 1.0f, 0.8f, 36, 4.5, 0.27, 0x8C6E50, 5000, 10, SoulBoneType.TORSO, SHELL, HOG, SHELL_GUARD, CHARGE),
+    DEEP_WHALE("deep_whale", WHALE, 3.2f, 2.4f, 200, 14.0, 0.9, 0x283C78, 1000, 10000, SoulBoneType.TORSO, TAIL, SEA, SLAM, ROAR),
+    BLOOD_SHARK("blood_shark", FISH, 1.4f, 1.0f, 40, 8.0, 1.1, 0xC02838, 100, 100, SoulBoneType.HEAD, TAIL, SEA, CHARGE),
+    SPIRIT_SEAHORSE("spirit_seahorse", FISH, 0.6f, 0.9f, 14, 3.0, 0.9, 0x5ADCC8, 1000000, 10, SoulBoneType.LEFT_LEG, TAIL, SEA, HEAL_SELF, BLINK),
+    KRAKEN("kraken", SQUID, 2.4f, 2.4f, 140, 11.0, 0.8, 0x782838, 300, 10000, SoulBoneType.EXTERNAL, LEGS, SEA, WEB, POISON_SPIT),
+    ABYSS_RAY("abyss_ray", FISH, 2.0f, 0.5f, 34, 6.0, 1.0, 0x2A3A50, 500, 100, SoulBoneType.EXTERNAL, WINGS, SEA, LIGHTNING),
+    LANTERN_JELLY("lantern_jelly", SQUID, 0.9f, 1.2f, 16, 4.0, 0.6, 0xB48CFF, 800, 10, SoulBoneType.HEAD, LEGS, SEA, LIGHTNING, POISON_SPIT),
+    GOLDEN_KOI("golden_koi", FISH, 0.7f, 0.6f, 12, 2.0, 1.0, 0xFFAA28, 1000000, 10, SoulBoneType.LEFT_LEG, TAIL, SEA, BLINK),
+    SEA_CRAB("sea_crab", CRAB, 1.8f, 1.0f, 70, 9.0, 0.24, 0xC83C28, 300, 1000, SoulBoneType.EXTERNAL, SHELL, SPIDERV, SHELL_GUARD, CHARGE);
+
+    public enum Body { QUAD, BIPED, SERPENT, CENTIPEDE, SPIDER, SCORPION, BIRD, FISH, WHALE, SQUID, CRAB }
 
     /** Каким становится внешняя кость души этого вида. */
     public enum External { WINGS, LEGS, TAIL, HORNS, SHELL }
 
-    public enum Voice { RABBIT, WOLF, CAT, FOX, DEER, HOG, COW, RHINO, BEAR, TURTLE, APE, SNAKE, SPIDERV, BIRDV }
+    public enum Voice { RABBIT, WOLF, CAT, FOX, DEER, HOG, COW, RHINO, BEAR, TURTLE, APE, SNAKE, SPIDERV, BIRDV, DRAGON, PHOENIX, SEA }
 
     public enum Ability {
         LEAP, ROAR, FIRE_BREATH, ICE_BREATH, POISON_SPIT, CHARGE, WEB, SLAM, LIGHTNING, DIVE, BLINK,
@@ -75,8 +107,17 @@ public enum BeastSpecies {
         this.abilities = abilities;
     }
 
+    /** Может достигать миллиона лет (в самом сердце лесов и бездны океана). */
+    public boolean millionCapable() {
+        return this == TITAN_APE || this == SKY_PYTHON || this == DEEP_WHALE || this == SILVER_DRAGON || this == GOLDEN_DRAGON || this == KRAKEN;
+    }
+
     public boolean flying() {
         return body == BIRD;
+    }
+
+    public boolean aquatic() {
+        return body == Body.FISH || body == Body.WHALE || body == Body.SQUID || this == SEA_CRAB;
     }
 
     public boolean has(Ability a) {

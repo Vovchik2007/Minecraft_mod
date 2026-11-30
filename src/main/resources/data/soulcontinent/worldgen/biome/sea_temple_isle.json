@@ -35,6 +35,24 @@
         "weight": 3,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:sea_crab",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "soulcontinent:spirit_seahorse",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "soulcontinent:golden_koi",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
       }
     ],
     "creature": [

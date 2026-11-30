@@ -564,6 +564,19 @@ public enum SkillEffect {
             case LIGHT -> { e.hurt(src.playerAttack(p), e.isInvertedHealAndHarm() ? amount * 1.8f : amount); e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0)); }
             case LIFE -> { e.hurt(src.playerAttack(p), amount * 0.9f); p.heal(amount * 0.2f); }
             case MOON -> { e.hurt(src.playerAttack(p), p.level().isNight() ? amount * 1.4f : amount); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0)); }
+            case WATER -> {
+                e.hurt(src.playerAttack(p), e.isInWaterOrRain() ? amount * 1.35f : amount);
+                Vec3 k = e.position().subtract(p.position()).normalize();
+                e.knockback(0.8, -k.x, -k.z);
+                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+                e.clearFire();
+            }
+            case DRAGON -> {
+                // Драконья мощь: чистый урон + страх (слабость и медлительность)
+                e.hurt(src.playerAttack(p), amount * 1.2f);
+                e.hurt(src.magic(), amount * 0.15f);
+                e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+            }
         }
         // Особая сила кольца мутанта
         com.soulcontinent.entity.Mutation mu = SoulCapability.get(p).ringMutation(ring);
