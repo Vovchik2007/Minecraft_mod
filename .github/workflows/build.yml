@@ -23,13 +23,15 @@ jobs:
         id: srv
         if: success()
         continue-on-error: true
+        env:
+          SC_SMOKETEST: "1"
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
           printf "online-mode=false\nlevel-seed=12345\n" > run/server.properties
-          (sleep 90; echo "forceload add 5366 655 5400 690"; sleep 40; echo "forceload add -1296 -2000 -1280 -1984"; sleep 40; echo "forceload add 1104 1360 1140 1390"; sleep 40; echo "summon soulcontinent:kraken 5300 60 600"; echo "summon soulcontinent:golden_dragon 1104 120 1360"; echo "summon soulcontinent:soul_trader 1104 120 1360"; sleep 60; echo "forceload remove all"; sleep 30; echo stop) | timeout 600 ./gradlew runServer --no-daemon --console=plain > server.log 2>&1 || true
-          grep -E "Done \(|ERROR|Exception|Caused by" server.log | head -80 >> build.log
+          (sleep 400; echo stop) | timeout 600 ./gradlew runServer --no-daemon --console=plain > server.log 2>&1 || true
+          grep -E "SMOKE|Done \(|ERROR|Exception|Caused by" server.log | grep -v netty | head -150 >> build.log
           tail -40 server.log >> build.log
-          grep -q "Done (" server.log
+          grep -q "SMOKE beasts ok" server.log
       - name: Publish build log
         if: always()
         run: |
