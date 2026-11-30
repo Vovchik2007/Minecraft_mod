@@ -172,6 +172,26 @@ public class ContinentMapScreen extends Screen {
             g.drawCenteredString(font, c, 0, 0, l.big() ? 0xFFF4E0 : 0xE8E0D0);
             g.pose().popPose();
         }
+        // Гробницы богов и Остров Бога Моря
+        for (int i = 0; i < com.soulcontinent.world.GodTombs.count(); i++) {
+            float tx = ox + mapX(com.soulcontinent.world.GodTombs.x(i)) * s, ty = oy + mapY(com.soulcontinent.world.GodTombs.z(i)) * s;
+            int col = 0xFF000000 | com.soulcontinent.world.GodTombs.color(com.soulcontinent.world.GodTombs.god(i));
+            g.pose().pushPose();
+            g.pose().translate(tx, ty, 0);
+            g.pose().mulPose(Axis.ZP.rotationDegrees(45));
+            g.fill(-4, -4, 4, 4, 0xFF000000);
+            g.fill(-3, -3, 3, 3, col);
+            g.pose().popPose();
+            if (zoom >= 2.5f) g.drawCenteredString(font, Component.translatable("god.soulcontinent." + com.soulcontinent.world.GodTombs.god(i)), (int) tx, (int) ty + 7, col);
+        }
+        {
+            float ix = ox + mapX(com.soulcontinent.world.ContinentLayoutData.SEA_ISLE_X) * s, iy = oy + mapY(com.soulcontinent.world.ContinentLayoutData.SEA_ISLE_Z) * s;
+            g.fill((int) ix - 1, (int) iy - 6, (int) ix + 2, (int) iy + 6, 0xFFFFD040);
+            g.fill((int) ix - 5, (int) iy - 6, (int) ix + 6, (int) iy - 4, 0xFFFFD040);
+            g.fill((int) ix - 5, (int) iy - 9, (int) ix - 3, (int) iy - 4, 0xFFFFD040);
+            g.fill((int) ix + 4, (int) iy - 9, (int) ix + 6, (int) iy - 4, 0xFFFFD040);
+            if (zoom >= 1.5f) g.drawCenteredString(font, Component.translatable("region.soulcontinent.sea_god_isle"), (int) ix, (int) iy + 8, 0x9FE8FF);
+        }
         // Игроки
         String me = mc.player != null ? mc.player.getGameProfile().getName() : "";
         String hover = null;
